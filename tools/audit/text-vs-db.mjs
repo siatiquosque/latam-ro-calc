@@ -168,8 +168,15 @@ function header(s) {
   if ((m = /^Refino \+?(\d+):$/.exec(s))) return { t: 'eq', n: Number(m[1]) };
   if ((m = /^Refino \+?(\d+) ou mais:$/.exec(s))) return { t: 'ge', n: Number(m[1]) };
   if ((m = /^Grau ([DCBA]) ou mais:?$/.exec(s))) return { t: 'grade', n: GRADE[m[1]] };
+  // Base-level sections. The dump dresses the item on a level-LEVEL character, so they are evaluated there
+  // (the old code skipped the whole description after one of these headers: Cota Evolutiva, Katar Dínamo).
+  if ((m = /^A cada (\d+) níveis de base(?: \(?(?:do (\d+) )?até o (\d+)\)?)?:$/.exec(s))) return { t: 'lvlEvery', n: Number(m[1]), from: m[2] ? Number(m[2]) : 1, to: m[3] ? Number(m[3]) : 999 };
+  if (/^A cada nível (?:de )?base:$/.test(s)) return { t: 'lvlEvery', n: 1, from: 1, to: 999 };
+  if ((m = /^(?:Nv\.|Nível) (?:de )?base (\d+) ou (?:mais|maior):$/.exec(s))) return { t: 'lvlGe', n: Number(m[1]) };
+  if ((m = /^Nv\. (?:de )?base (\d+) ou menos:$/.exec(s)) || (m = /^Nv\. base até (\d+):$/.exec(s))) return { t: 'lvlLe', n: Number(m[1]) };
   return /:$/.test(s) ? { t: 'skip', why: s } : null;
 }
+const AUDIT_LEVEL = 200; // item-audit-dump.spec.ts: model.level
 const PER_REFINE = /^(.*?) por refino$/;
 
 export function parse(desc) {
@@ -227,6 +234,9 @@ function evalRules(rules, r, g) {
       else if (c.t === 'eq') mul *= r === c.n ? 1 : 0;
       else if (c.t === 'range') mul *= Math.max(0, Math.min(r, c.to) - c.from + 1);
       else if (c.t === 'grade') mul *= g >= c.n ? 1 : 0;
+      else if (c.t === 'lvlEvery') mul *= Math.max(0, Math.floor((Math.min(AUDIT_LEVEL, c.to) - c.from + 1) / c.n));
+      else if (c.t === 'lvlGe') mul *= AUDIT_LEVEL >= c.n ? 1 : 0;
+      else if (c.t === 'lvlLe') mul *= AUDIT_LEVEL <= c.n ? 1 : 0;
     }
     if (!mul) continue;
     for (const [k0, v] of bonus) { const k = Array.isArray(k0) ? k0.join('|') : k0; sum[k] = (sum[k] ?? 0) + v * mul; }
@@ -239,7 +249,7 @@ const foldClass = (o) => { if (!('class_all' in o)) return o; const r = { ...o }
 const GNAME = ['', 'D', 'C', 'B', 'A'];
 function condText(conds) {
   if (!conds.length) return 'Sempre (só de equipar)';
-  return conds.map((c) => c.t === 'every' ? (c.n === 1 ? 'A cada refino' : `A cada ${c.n} refinos`) : c.t === 'eq' ? `Só no refino +${c.n}` : c.t === 'ge' ? `Refino +${c.n} ou mais` : c.t === 'range' ? `A cada refino do +${c.from} ao +${c.to}` : `Grau ${GNAME[c.n]} ou mais`).join(' + ');
+  return conds.map((c) => c.t === 'every' ? (c.n === 1 ? 'A cada refino' : `A cada ${c.n} refinos`) : c.t === 'eq' ? `Só no refino +${c.n}` : c.t === 'ge' ? `Refino +${c.n} ou mais` : c.t === 'range' ? `A cada refino do +${c.from} ao +${c.to}` : c.t === 'lvlEvery' ? `A cada ${c.n} níveis de base (${c.from}-${c.to})` : c.t === 'lvlGe' ? `Nível de base ${c.n} ou mais` : c.t === 'lvlLe' ? `Nível de base ${c.n} ou menos` : `Grau ${GNAME[c.n]} ou mais`).join(' + ');
 }
 const GR = { '-': 0, D: 1, C: 2, B: 3, A: 4 };
 const IGN = new Set(['def', 'mdef']);
@@ -255,7 +265,10 @@ for (const id of Object.keys(dump)) {
   const domain = new Set(rules.flatMap((r) => r.bonus.flatMap((b) => (Array.isArray(b[0]) ? b[0] : [b[0]]))).flatMap((k) => (k === 'class_all' ? ['class_normal', 'class_boss'] : [k])));
   const grouped = new Set(); for (const r of rules) for (const b of r.bonus) if (Array.isArray(b[0])) b[0].forEach((x) => grouped.add(x));
   const base0 = e.rows['0|-'] ?? {}; const exp0 = evalRules(rules, 0, 0);
-  const off = { atk: (base0.atk ?? 0) - (exp0.atk ?? 0), matk: (base0.matk ?? 0) - (exp0.matk ?? 0) };
+  // The offset absorbs ATQ/ATQM the text does not state at refine 0, but it must not swallow a base-level
+  // scale (Dínamo: 42 in the DB against 138 in the text at level 200 looked like a constant and came out MATCH).
+  const lvlKeys = new Set(rules.filter((r) => r.conds.some((c) => c.t.startsWith('lvl'))).flatMap((r) => r.bonus.map((b) => b[0])));
+  const off = { atk: lvlKeys.has('atk') ? 0 : (base0.atk ?? 0) - (exp0.atk ?? 0), matk: lvlKeys.has('matk') ? 0 : (base0.matk ?? 0) - (exp0.matk ?? 0) };
   const diffs = {}; const series = {};
   for (const point of Object.keys(e.rows)) {
     const [rf, g] = point.split('|');
