@@ -39,8 +39,8 @@ import { SkyEmperor } from './SkyEmperor';
  *    Moon icons and the size gate in StarEmperor.resolveWrath agree: only a target
  *    aligned by Oposição pays, and this one is not.
  *
- * The 2-unit residual (23.439 simulated) is floor order inside the critical chain and
- * is asserted as such, not hidden in a tolerance wider than that.
+ * The former 2-unit residual was floor order: Kihop lands after the equipment crit
+ * bonus, not before it.
  */
 
 const items = JSON.parse(readFileSync('src/assets/demo/data/item.json', 'utf8'));
@@ -138,14 +138,14 @@ describe('Mestre Celestial — nine basic crits under Kihop, no other buff (kxwD
     for (const [sp, v] of last) expect(r.couple[sp], `SP ${sp}`).toBe(v);
   });
 
+  // Kihop multiplies after the equipment crit bonus: floor(floor(4.326 x 1,7) x 1,85) closes it.
   it('lands the nine identical crits on 23.437 once Kihop multiplies the critical too', () => {
     const rec = packets();
     expect(rec).toHaveLength(9);
     expect(new Set(rec)).toEqual(new Set([23_437]));
     const [min, max] = sim().crit;
     expect(min).toBe(max); // DEX 131 on a level-5 book: no weapon variance left
-    // Two units of floor order inside the critical chain, no more.
-    expect(Math.abs(max - 23_437)).toBeLessThanOrEqual(2);
+    expect(max).toBe(23_437);
     // And the crit is the ×1,85 of the same attack's non-crit max, not a number of its own.
     const [, basicMax] = sim().basic;
     expect(max / basicMax).toBeGreaterThan(2.4); // ×1,70 crit damage × 1,49 crit multiplier, on ATK already ×1,85

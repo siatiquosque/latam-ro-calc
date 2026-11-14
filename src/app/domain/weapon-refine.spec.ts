@@ -37,7 +37,8 @@ const ATK_PER_REFINE: Record<number, number> = { 1: 2, 2: 3, 3: 5, 4: 7, 5: 8 };
 
 /** Where the over-refine bonus starts, and how much each step past it is worth. */
 const OVER_REFINE: Record<number, { from: number; step: number }> = {
-  1: { from: 8, step: 2 },
+  // bROWiki prints "1 ~ 3" for Nv.1 (2: 1~5, 3: 1~8, 4: 1~14); the table said 2 until 0.1.240.
+  1: { from: 8, step: 3 },
   2: { from: 7, step: 5 },
   3: { from: 6, step: 8 },
   4: { from: 5, step: 14 },

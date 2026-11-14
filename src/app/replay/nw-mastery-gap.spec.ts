@@ -157,6 +157,12 @@ function maestriaNecessaria(c: Caso) {
 }
 
 describe('Night Watch residual — direction and size', () => {
+  // OPEN (it.fails): every critical sits 0,3% to 0,5% above the simulator (the ~30 flat ATQ the
+  // blocks below isolate). Exact equality is what closes it; turn into a plain `it` then.
+  it.fails.each(CRITICOS)('$nome: the recorded critical is the simulated one to the unit', (c) => {
+    expect(c.gravado).toBe(simular(c).critico);
+  });
+
   it.each(CRITICOS)('$nome: recorded exceeds simulated by less than 0.5%', (c) => {
     const r = simular(c);
     expect(r.podeCritar).toBe(true);

@@ -77,7 +77,7 @@ const ACTIVES: Record<string, number> = {
   'Powerful Faith': 5, // 1160 Mantra da Força
   'Total Spirit': 15, // Fogueira hits three times, which needs 11+ spheres
 };
-const BUFFS: Record<string, number> = { Clementia: 10, Cantocandidus: 10 }; // 10, 12
+const BUFFS: Record<string, number> = { Clementia: 10, Cantocandidus: 10, Angelus: 10 }; // 10, 12, 9 (on from 9,5 s)
 
 const SKILLS: Record<number, string> = {
   5244: 'Explosion Blaster==1',
@@ -177,13 +177,16 @@ describe('Inquisidor — the brand rotation on thirteen dummies (NQvcAR2gqH)', (
     const r = sim('21068', 'First Brand==4');
     // ZC_PAR_CHANGE at 11,3 s: SP 225 = 37, SP 42 = 313; SP 6 at 9,5 s = 149.376.
     expect(r.pAtk).toBe(37);
-    // Still 900 HP (0,6%) below the window after lossless table normalization
-    // and the intrinsic-equipment VIT correction.
-    // This geared recording has an unresolved HP modifier; see docs/hp-sp.md.
-    expect(r.maxHp).toBe(148_476);
     // Was 5 over until Mantra da Força Nv5 became +30 (client table) instead of +35; the
     // second recording (inq-mao-explosiva-crit.rrf) reads the same 30 in its status window.
     expect(r.atkEquip - 313).toBe(0);
+  });
+
+  // The window's HP máx. (149.376) was read at 9,5 s, the very millisecond Angelus Nv10 switched on
+  // (EFST 9, on until the end): +50 per level, flat, scaled by the HP% pool — the 900 "unresolved"
+  // HP was Angelus (+500 x 1,8).
+  it("HP máx. is the window's 149.376", () => {
+    expect(sim('21068', 'First Brand==4').maxHp).toBe(149_376);
   });
 
   it('offers every level of the nine Inquisidor attack skills', () => {
@@ -206,11 +209,11 @@ describe('Inquisidor — the brand rotation on thirteen dummies (NQvcAR2gqH)', (
         if (p === 70_649) {
           crits++;
           // Exact to three decimals once the job table is the official one (FOR +10 at job 36, not +9).
-          expect(p / r.max).toBeCloseTo(1, 3);
+          expect(Math.floor(r.max)).toBe(p);
         } else {
           rolls++;
           expect(p).toBeGreaterThanOrEqual(r.noCriMin!);
-          expect(p).toBeLessThanOrEqual(r.noCriMax! * 1.001);
+          expect(p).toBeLessThanOrEqual(r.noCriMax!);
         }
       }
     }
@@ -228,9 +231,9 @@ describe('Inquisidor — the brand rotation on thirteen dummies (NQvcAR2gqH)', (
       expect(r.totalHit).toBe(per);
       for (const p of packets(id, view)) {
         // ATQ Equip. equals the window (313) and the stats come from the official job table;
-        // HP máx. is still 0,6% under the window, and Fogueira carries 20% of it.
-        expect(p, `${view}`).toBeGreaterThanOrEqual(r.min * per * 0.996);
-        expect(p, `${view}`).toBeLessThanOrEqual(r.max * per * 1.006);
+        // HP máx. equals the window (149.376, Angelus Nv10 included), so Fogueira's 20% of it is exact too.
+        expect(p, `${view}`).toBeGreaterThanOrEqual(r.min * per);
+        expect(p, `${view}`).toBeLessThanOrEqual(r.max * per);
         compared++;
       }
     }
@@ -246,8 +249,8 @@ describe('Inquisidor — the brand rotation on thirteen dummies (NQvcAR2gqH)', (
     for (const [id, per] of [[5245, 1], [5250, 1], [5252, 3]] as [number, number][]) {
       const r = sim(DEMON, SKILLS[id]);
       for (const p of packets(id, DEMON)) {
-        expect(p).toBeGreaterThanOrEqual(r.min * per * 0.996);
-        expect(p).toBeLessThanOrEqual(r.max * per * 1.006);
+        expect(p).toBeGreaterThanOrEqual(r.min * per);
+        expect(p).toBeLessThanOrEqual(r.max * per);
         compared++;
       }
     }
@@ -272,7 +275,7 @@ describe('Inquisidor — the brand rotation on thirteen dummies (NQvcAR2gqH)', (
     expect(r.totalHit).toBe(5);
     const [p] = packets(5253, DEMON);
     expect(p).toBe(269_315);
-    expect(p).toBeGreaterThanOrEqual(r.min * 5 * 0.996);
-    expect(p).toBeLessThanOrEqual(r.max * 5 * 1.006);
+    expect(p).toBeGreaterThanOrEqual(r.min * 5);
+    expect(p).toBeLessThanOrEqual(r.max * 5);
   });
 });

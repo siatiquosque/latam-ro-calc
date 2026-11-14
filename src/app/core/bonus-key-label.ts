@@ -28,7 +28,7 @@ export const ITEM_BONUS_LABELS: Record<string, string> = {
   noGemCost: 'Anula o consumo de gema',
   movementSpeed: 'Velocidade de movimento %', hpRegenPerSecond: 'Regen. de HP por segundo',
   statusResist: 'Tolerância a efeitos negativos %', wugSkillRatio: 'ATQ base das habilidades de Worg %',
-  def: 'DEF', defPercent: 'DEF %', softDef: 'DEF Leve', softDefPercent: 'DEF Leve %',
+  def: 'DEF', defPercent: 'DEF %', softDef: 'DEF Leve', softDefPercent: 'DEF Leve %', softDefVitPercent: 'DEF Leve (parte VIT) %',
   mdef: 'DEFM', mdefPercent: 'DEFM %', softMdef: 'DEFM Leve', softMdefPercent: 'DEFM Leve %',
   // Tenacidade / Tenacidade Mágica — the LATAM client's own names for the two
   // damage-reduction traits (bROWiki "Talentos"). The engine keys stay res/mres.
@@ -86,7 +86,7 @@ export const BUFF_BONUS_LABELS: Record<string, string> = {
     [`p_element_${key}`, `Dano físico contra ${name}`],
     [`m_element_${key}`, `Dano mágico contra ${name}`],
   ])),
-  pAtk: 'P.ATQ', sMatk: 'S.ATQM', cRate: 'T.CRIT',
+  pAtk: 'P.ATQ', sMatk: 'S.ATQM', cRate: 'T.CRIT', softDefVitPercent: 'DEF Leve (parte VIT) %',
   hit: 'Precisão', cri: 'Crítico', criDmg: 'Dano crítico', perfectHit: 'Precisão perfeita',
   perfectDodge: 'Esquiva Perfeita', flatDmg: 'Dano fixo',
   aspd: 'Vel.Atq', aspdPercent: 'Vel.Atq %', skillAspd: 'Vel.Atq (hab.)',
@@ -124,7 +124,7 @@ export const BUFF_BONUS_LABELS: Record<string, string> = {
   comet: 'Dano Cometa', raid: 'Dano físico recebido', darkClaw: 'Garra Sombria',
   shadowScar: 'Profanação',
   sporeExplosion: 'Dano recebido', quake: 'Dano físico recebido', oleumSanctum: 'Oleum Sanctum',
-  mysticAmp: 'Ampl. Mística', magnumBreakPsedoBonus: 'Impacto Explosivo', magnumBreakClearEDP: 'Limpar EDP',
+  mysticAmp: 'Ampl. Mística', magnumBreakPsedoBonus: 'Impacto Explosivo', magnumBreakClearEDP: 'Limpar EDP', edpNoPoisonWeapon: 'EDP sem arma de veneno', edpWeaponOnly: 'EDP só na arma de veneno',
   ignore_size_penalty: 'Ignora penalidade de tamanho', m_my_element_water: 'Dano Mágico (Água)',
 };
 

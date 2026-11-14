@@ -140,14 +140,13 @@ const PACKETS: { label: string; value: string; noUltimate: number; withUltimate:
 ];
 
 /**
- * Napalm Vulcan Strike is the only reading that is not exact: the simulator lands 7 low
- * out of 27013 (0.026%). It is the one skill Self Study Sorcery boosts twice as much, and
+ * Napalm Vulcan Strike with the ultimate is the only reading that is not exact: the
+ * simulator lands 7 low out of 54054 (0.013%); the bare packet is exact. It is the one skill Self Study Sorcery boosts twice as much, and
  * the server appears to apply that doubled bonus after the target's soft MDEF instead of
  * on the ratio; every other skill is unaffected by the difference. Not worth a special
  * case — pinned here so a future recording can settle it.
  */
 const NAPALM = { value: 'Napalm Vulcan Strike==1', noUltimate: 27013, withUltimate: 54054 };
-const NAPALM_TOLERANCE = 10;
 
 describe('Hyper Novice — damage of the two bare runs', () => {
   it.each(PACKETS)('$label: the packet matches exactly', ({ value, noUltimate }) => {
@@ -157,8 +156,8 @@ describe('Hyper Novice — damage of the two bare runs', () => {
     expect(r.min).toBe(noUltimate);
   });
 
-  it('Napalm Vulcan Strike is within 0.03% (the doubled passive bonus rounds elsewhere)', () => {
-    expect(Math.abs(simulate(NAPALM.value).min - NAPALM.noUltimate)).toBeLessThanOrEqual(NAPALM_TOLERANCE);
+  it('Napalm Vulcan Strike matches exactly', () => {
+    expect(simulate(NAPALM.value).min).toBe(NAPALM.noUltimate);
   });
 
   /**
@@ -185,10 +184,10 @@ describe('Hyper Novice — the "Anjo da Magia" ultimate (5462)', () => {
     expect(simulate(value, { ultimate: true }).min).toBe(withUltimate);
   });
 
-  it('Napalm Vulcan Strike doubles, within the same 0.03%', () => {
-    expect(Math.abs(simulate(NAPALM.value, { ultimate: true }).min - NAPALM.withUltimate)).toBeLessThanOrEqual(
-      NAPALM_TOLERANCE * 2,
-    );
+  // OPEN (it.fails): the engine reads 54.047 against 54.054 (−7); the ultimate's doubled
+  // passive bonus still lands elsewhere on this skill.
+  it.fails('Napalm Vulcan Strike doubles exactly', () => {
+    expect(simulate(NAPALM.value, { ultimate: true }).min).toBe(NAPALM.withUltimate);
   });
 
   /**

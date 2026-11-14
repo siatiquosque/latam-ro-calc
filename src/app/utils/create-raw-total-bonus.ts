@@ -33,6 +33,7 @@ export const createRawTotalBonus = (): EquipmentSummaryModel => {
     defPercent: 0,
     softDef: 0,
     softDefPercent: 0,
+    softDefVitPercent: 0,
     mdef: 0,
     mdefPercent: 0,
     softMdef: 0,

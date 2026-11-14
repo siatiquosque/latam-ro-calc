@@ -1,8 +1,8 @@
 {
  "skill:Palm Strike:boss-medium": {
   "skill": {
-   "min": 146674,
-   "max": 156229,
+   "min": 146680,
+   "max": 156230,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -26,8 +26,8 @@
  },
  "skill:Palm Strike:normal-large": {
   "skill": {
-   "min": 116438,
-   "max": 123794,
+   "min": 116440,
+   "max": 123800,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -51,8 +51,8 @@
  },
  "skill:Tiger Fist:boss-medium": {
   "skill": {
-   "min": 432689,
-   "max": 460875,
+   "min": 432706,
+   "max": 460878,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -76,8 +76,8 @@
  },
  "skill:Tiger Fist:normal-large": {
   "skill": {
-   "min": 343494,
-   "max": 365193,
+   "min": 343498,
+   "max": 365210,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -101,8 +101,8 @@
  },
  "skill:Chain Crush Combo:boss-medium": {
   "skill": {
-   "min": 692302,
-   "max": 737401,
+   "min": 692329,
+   "max": 737405,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -126,8 +126,8 @@
  },
  "skill:Chain Crush Combo:normal-large": {
   "skill": {
-   "min": 549591,
-   "max": 584309,
+   "min": 549596,
+   "max": 584336,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -151,8 +151,8 @@
  },
  "skill:Asura Strike:boss-medium": {
   "skill": {
-   "min": 5894029,
-   "max": 6277943,
+   "min": 5894602,
+   "max": 6278321,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -176,8 +176,8 @@
  },
  "skill:Asura Strike:normal-large": {
   "skill": {
-   "min": 4679070,
-   "max": 4974616,
+   "min": 4679559,
+   "max": 4975284,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -201,8 +201,8 @@
  },
  "skill:Dragon Combo:boss-medium": {
   "skill": {
-   "min": 311534,
-   "max": 331830,
+   "min": 311548,
+   "max": 331832,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -226,8 +226,8 @@
  },
  "skill:Dragon Combo:normal-large": {
   "skill": {
-   "min": 247316,
-   "max": 262938,
+   "min": 247318,
+   "max": 262950,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -251,8 +251,8 @@
  },
  "skill:Fallen Empire:boss-medium": {
   "skill": {
-   "min": 3023836,
-   "max": 3220818,
+   "min": 3023954,
+   "max": 3220836,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -276,8 +276,8 @@
  },
  "skill:Fallen Empire:normal-large": {
   "skill": {
-   "min": 2400502,
-   "max": 2552146,
+   "min": 2400526,
+   "max": 2552260,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -301,8 +301,8 @@
  },
  "skill:Flash Combo:boss-medium": {
   "skill": {
-   "min": 11293668,
-   "max": 11973917,
+   "min": 11293896,
+   "max": 11974000,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -326,8 +326,8 @@
  },
  "skill:Flash Combo:normal-large": {
   "skill": {
-   "min": 8946696,
-   "max": 9470191,
+   "min": 8947094,
+   "max": 9470749,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -351,8 +351,8 @@
  },
  "skill:Lion Howling:boss-medium": {
   "skill": {
-   "min": 865378,
-   "max": 921751,
+   "min": 865412,
+   "max": 921757,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -376,8 +376,8 @@
  },
  "skill:Lion Howling:normal-large": {
   "skill": {
-   "min": 686989,
-   "max": 730387,
+   "min": 686996,
+   "max": 730420,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -401,8 +401,8 @@
  },
  "skill:Sky Blow:boss-medium": {
   "skill": {
-   "min": 368298,
-   "max": 392289,
+   "min": 368313,
+   "max": 392292,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -426,8 +426,8 @@
  },
  "skill:Sky Blow:normal-large": {
   "skill": {
-   "min": 292377,
-   "max": 310845,
+   "min": 292380,
+   "max": 310860,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -451,8 +451,8 @@
  },
  "skill:Earth Shaker:boss-medium": {
   "skill": {
-   "min": 577749,
-   "max": 615386,
+   "min": 577772,
+   "max": 615389,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -476,8 +476,8 @@
  },
  "skill:Earth Shaker:normal-large": {
   "skill": {
-   "min": 458652,
-   "max": 487626,
+   "min": 458657,
+   "max": 487648,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -501,8 +501,8 @@
  },
  "skill:Rampage Blast:boss-medium": {
   "skill": {
-   "min": 1202006,
-   "max": 1280310,
+   "min": 1202076,
+   "max": 1280346,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -526,8 +526,8 @@
  },
  "skill:Rampage Blast:normal-large": {
   "skill": {
-   "min": 954172,
-   "max": 1014458,
+   "min": 954288,
+   "max": 1014516,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -551,8 +551,8 @@
  },
  "skill:Tiger Cannon:boss-medium": {
   "skill": {
-   "min": 7758699,
-   "max": 8263710,
+   "min": 7759002,
+   "max": 8263756,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -576,8 +576,8 @@
  },
  "skill:Tiger Cannon:normal-large": {
   "skill": {
-   "min": 6160643,
-   "max": 6549411,
+   "min": 6160702,
+   "max": 6549706,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -601,8 +601,8 @@
  },
  "skill:Knuckle Arrow:boss-medium": {
   "skill": {
-   "min": 327819,
-   "max": 349175,
+   "min": 327839,
+   "max": 349185,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -626,8 +626,8 @@
  },
  "skill:Knuckle Arrow:normal-large": {
   "skill": {
-   "min": 260228,
-   "max": 276670,
+   "min": 260260,
+   "max": 276686,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -651,8 +651,8 @@
  },
  "skill:Lightning Ride:boss-medium": {
   "skill": {
-   "min": 1081805,
-   "max": 1152270,
+   "min": 1081860,
+   "max": 1152305,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -676,8 +676,8 @@
  },
  "skill:Lightning Ride:normal-large": {
   "skill": {
-   "min": 858745,
-   "max": 913010,
+   "min": 858855,
+   "max": 913055,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -701,8 +701,8 @@
  },
  "skill:Hell Gate:boss-medium": {
   "skill": {
-   "min": 1598632,
-   "max": 1701854,
+   "min": 1598730,
+   "max": 1701903,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -726,8 +726,8 @@
  },
  "skill:Hell Gate:normal-large": {
   "skill": {
-   "min": 1271942,
-   "max": 1351413,
+   "min": 1272096,
+   "max": 1351490,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -751,8 +751,8 @@
  },
  "skill:First Brand:boss-medium": {
   "skill": {
-   "min": 2286211,
-   "max": 2435143,
+   "min": 2286301,
+   "max": 2435157,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -776,8 +776,8 @@
  },
  "skill:First Brand:normal-large": {
   "skill": {
-   "min": 1814932,
-   "max": 1929583,
+   "min": 1814950,
+   "max": 1929670,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -801,8 +801,8 @@
  },
  "skill:Second Faith:boss-medium": {
   "skill": {
-   "min": 4224658,
-   "max": 4499866,
+   "min": 4224824,
+   "max": 4499892,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -826,8 +826,8 @@
  },
  "skill:Second Faith:normal-large": {
   "skill": {
-   "min": 3353788,
-   "max": 3565650,
+   "min": 3353820,
+   "max": 3565810,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -851,8 +851,8 @@
  },
  "skill:Third Punish:boss-medium": {
   "skill": {
-   "min": 5646815,
-   "max": 5646815,
+   "min": 5647040,
+   "max": 5647040,
    "hits": 3,
    "critRate": 43,
    "accuracy": 100
@@ -876,8 +876,8 @@
  },
  "skill:Third Punish:normal-large": {
   "skill": {
-   "min": 4474243,
-   "max": 4474243,
+   "min": 4474384,
+   "max": 4474384,
    "hits": 3,
    "critRate": 43,
    "accuracy": 100
@@ -901,8 +901,8 @@
  },
  "skill:Second Judgement:boss-medium": {
   "skill": {
-   "min": 4844943,
-   "max": 5160558,
+   "min": 4845132,
+   "max": 5160588,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -926,8 +926,8 @@
  },
  "skill:Second Judgement:normal-large": {
   "skill": {
-   "min": 3846207,
-   "max": 4089177,
+   "min": 3846246,
+   "max": 4089360,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -951,8 +951,8 @@
  },
  "skill:Third Consecration:boss-medium": {
   "skill": {
-   "min": 1630284,
-   "max": 1736486,
+   "min": 1630348,
+   "max": 1736496,
    "hits": 5,
    "critRate": 0,
    "accuracy": 100
@@ -976,8 +976,8 @@
  },
  "skill:Third Consecration:normal-large": {
   "skill": {
-   "min": 1294217,
-   "max": 1375975,
+   "min": 1294230,
+   "max": 1376037,
    "hits": 5,
    "critRate": 0,
    "accuracy": 100
@@ -1001,8 +1001,8 @@
  },
  "skill:Second Flame:boss-medium": {
   "skill": {
-   "min": 5465376,
-   "max": 5821409,
+   "min": 5465590,
+   "max": 5821442,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -1026,8 +1026,8 @@
  },
  "skill:Second Flame:normal-large": {
   "skill": {
-   "min": 4338745,
-   "max": 4612828,
+   "min": 4338787,
+   "max": 4613035,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -1051,8 +1051,8 @@
  },
  "skill:Third Flame Bomb:boss-medium": {
   "skill": {
-   "min": 18564739,
-   "max": 19774108,
+   "min": 18565462,
+   "max": 19774218,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -1076,8 +1076,8 @@
  },
  "skill:Third Flame Bomb:normal-large": {
   "skill": {
-   "min": 14737808,
-   "max": 15668810,
+   "min": 14737950,
+   "max": 15669513,
    "hits": 1,
    "critRate": 0,
    "accuracy": 100
@@ -1101,8 +1101,8 @@
  },
  "skill:Explosion Blaster:boss-medium": {
   "skill": {
-   "min": 6223283,
-   "max": 6223283,
+   "min": 6223314,
+   "max": 6223314,
    "hits": 1,
    "critRate": 43,
    "accuracy": 100
@@ -1126,8 +1126,8 @@
  },
  "skill:Explosion Blaster:normal-large": {
   "skill": {
-   "min": 4931125,
-   "max": 4931125,
+   "min": 4931248,
+   "max": 4931248,
    "hits": 1,
    "critRate": 43,
    "accuracy": 100
@@ -1151,8 +1151,8 @@
  },
  "skill:Massive Flame Blaster:boss-medium": {
   "skill": {
-   "min": 9174603,
-   "max": 9174603,
+   "min": 9174649,
+   "max": 9174649,
    "hits": 1,
    "critRate": 43,
    "accuracy": 100
@@ -1176,8 +1176,8 @@
  },
  "skill:Massive Flame Blaster:normal-large": {
   "skill": {
-   "min": 7269655,
-   "max": 7269655,
+   "min": 7269836,
+   "max": 7269836,
    "hits": 1,
    "critRate": 43,
    "accuracy": 100
@@ -1201,8 +1201,8 @@
  },
  "build:b1": {
   "skill": {
-   "min": 22028650,
-   "max": 23417382,
+   "min": 22028770,
+   "max": 23418061,
    "hits": 3,
    "critRate": 0,
    "accuracy": 100
@@ -1226,8 +1226,8 @@
  },
  "build:b2": {
   "skill": {
-   "min": 23365420,
-   "max": 23365420,
+   "min": 23365927,
+   "max": 23365927,
    "hits": 1,
    "critRate": 101,
    "accuracy": 100
@@ -1251,8 +1251,8 @@
  },
  "build:weak": {
   "skill": {
-   "min": 3753076,
-   "max": 3986915,
+   "min": 3753348,
+   "max": 3987412,
    "hits": 3,
    "critRate": 0,
    "accuracy": 100

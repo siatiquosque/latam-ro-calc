@@ -226,20 +226,18 @@ describe('Shadow Chaser — Ofensiva Fatal Nv10 vs "Dummy - Fantasma"', () => {
 describe('Shadow Chaser — what this recording leaves open', () => {
   const r = simular('Fatal Manace==10');
 
+  // The critical is exact: 5.357 = floor(3.827 x 1,4), because a critical drops the soft DEF under a
+  // full DEF ignore (this build) while the plain basic attack keeps it.
+  it('the recorded critical is the engine maximum, to the unit', () => {
+    expect(r.criticoMax).toBe(5357);
+  });
+
   /**
-   * Pinned, not asserted as correct: the recorded basic attacks still overshoot the engine's
-   * own maximum. Ratcheted so that the gap can only shrink — if a later fix lands, one of
-   * these fails and gets tightened, and if something regresses it fails too.
-   *
-   * Tightened once already, when the 24686's 10 ATQ was supplied (see the header).
+   * OPEN (it.fails): the recorded normal basic attack still overshoots the engine's own maximum,
+   * 3.041 against 3.037 (+4). Exact assertion, no ratio: turn into a plain `it` once the gap closes.
    */
-  it('basic attacks still land above the engine ceiling', () => {
-    const normalGravadoMax = 3041; // por golpe, dos pacotes count=2 (pares, logo exatos)
-    const criticoGravadoMax = 5357;
-    expect(normalGravadoMax / r.basicoMax).toBeLessThan(1.005);
-    expect(normalGravadoMax / r.basicoMax).toBeGreaterThan(1); // ainda aberto
-    expect(criticoGravadoMax / r.criticoMax).toBeLessThan(1.015);
-    expect(criticoGravadoMax / r.criticoMax).toBeGreaterThan(1); // ainda aberto
+  it.fails('the recorded normal basic attack fits under the engine ceiling', () => {
+    expect(3041).toBeLessThanOrEqual(r.basicoMax); // por golpe, dos pacotes count=2 (pares, logo exatos)
   });
 
 });

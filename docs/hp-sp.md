@@ -103,8 +103,10 @@ o ponto 236 sob essa ordem de cálculo, não toda a tabela do LATAM.
   o ajuste fixo de SP desses substitutos passou de +4 para +1 após as correções
   da tabela e dos atributos intrínsecos, mantendo os intervalos de HP/SP usados pelo sopro. Esse +1 é
   calibração do fixture, não uma fórmula oficial de poção.
-- `Inquisitor.brand-rotation-replay.spec.ts`: a build equipada fica em
-  148.476 HP contra 149.376 gravados, diferença ainda sem causa confirmada.
+- `Inquisitor.brand-rotation-replay.spec.ts`: a build equipada fecha em
+  149.376 HP, exato. Os 900 que faltavam eram o Angelus Nv10, ligado no mesmo
+  milissegundo da leitura da janela (9,5 s) e até o fim da gravação: +500 fixo
+  antes dos HP%, ou seja, 500 × 1,8.
 - `Biolo.cart-cannon-replay.spec.ts`: a build com Fortaleza fica em 109.881 HP
   contra 109.860 gravados. O resíduo de +21 não é tratado como acerto exato.
 

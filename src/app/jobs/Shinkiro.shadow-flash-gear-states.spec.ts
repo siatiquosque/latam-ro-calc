@@ -207,6 +207,7 @@ describe('Shinkiro — Centelha das Trevas, gravação por estado de equipamento
     expect(f.amotion).toBe(310);
   });
 
+  // The non-crit max is floored to a whole number of hits like the crit (was 3 over).
   it('lands the bare state on the packet, crit and non-crit', () => {
     const pk = packets(BARE.from, BARE.to);
     const s = sim(BARE.at);
@@ -219,8 +220,7 @@ describe('Shinkiro — Centelha das Trevas, gravação por estado de equipamento
     expect(s.cri).toBe(1_690_608);
     // The engine floors the crit to a whole number of hits but not the non-crit, so the
     // no-crit figure lands 3 damage (0,0003%) above a packet that is a multiple of 4.
-    expect(s.noCriMax).toBe(1_070_007);
-    expect(s.noCriMax - 1_070_004).toBeLessThanOrEqual(3);
+    expect(s.noCriMax).toBe(1_070_004);
   });
 
   it('brackets the weapon-only window and hits its crit exactly', () => {

@@ -79,7 +79,8 @@ function modelAt(untilMs: number) {
 const MANTRA = { 'Powerful Faith': 5 };
 const DRAGON = { ...MANTRA, 'Rising Dragon': 10, 'Vigor Explosion': 5 };
 const GEARED = { ...DRAGON, 'Gentle Touch - Alive': 2 };
-const PARTY = { Clementia: 10, Cantocandidus: 10 };
+/** Angelus (EFST 9) is on from 394.501 ms to the end, so every geared state carries it. */
+const PARTY = { Clementia: 10, Cantocandidus: 10, Angelus: 10 };
 
 function sim(t: number, skill: string, actives: Record<string, number>, spheres: number, buffs: Record<string, number> = {}, chances: string[] = []) {
   const m = modelAt(t);
@@ -119,6 +120,7 @@ function sim(t: number, skill: string, actives: Record<string, number>, spheres:
     effMin: ds.effectedSkillDamageMin as number, effMax: ds.effectedSkillDamageMax as number,
     ncMin: ds.skillMinDamageNoCri as number, ncMax: ds.skillMaxDamageNoCri as number,
     atkEquip: ((tot.weapon?.baseWeaponAtk ?? 0) + (tot.weapon?.refineBonus ?? 0) + tot.calc.totalEquipAtk) as number,
+    maxHp: tot.calc.maxHp as number, softDef: tot.calc.softDef as number, softMdef: tot.calc.softMdef as number,
   };
 }
 
@@ -129,9 +131,8 @@ function packets(skillId: number, from: number, to: number): number[] {
     .map((d: any) => d.damage))].sort((x, y) => x - y);
 }
 
-/** Tolerance for comparisons that are not asserted to the exact integer below. */
-const TOLERANCE = 0.0002;
-const near = (simulated: number, server: number) => expect(Math.abs(simulated / server - 1)).toBeLessThan(TOLERANCE);
+/** Exact: the engine's integer is the server's integer. */
+const near = (simulated: number, server: number) => expect(Math.floor(simulated)).toBe(server);
 
 describe('Inquisidor — Mão Explosiva, Estigma, Chamas Secundárias e Fogueira, da gravação nua à build crítica', () => {
   it('has the Mantra da Força Nv5 at +30 ATQ, as the status window reads', () => {
@@ -168,8 +169,8 @@ describe('Inquisidor — Mão Explosiva, Estigma, Chamas Secundárias e Fogueira
     const crit = found[found.length - 1];
     near(r.max, crit);
     for (const plain of found.slice(0, -1)) {
-      expect(plain).toBeGreaterThanOrEqual(r.ncMin * (1 - TOLERANCE));
-      expect(plain).toBeLessThanOrEqual(r.ncMax * (1 + TOLERANCE));
+      expect(plain).toBeGreaterThanOrEqual(r.ncMin);
+      expect(plain).toBeLessThanOrEqual(r.ncMax);
     }
   });
 
@@ -179,9 +180,21 @@ describe('Inquisidor — Mão Explosiva, Estigma, Chamas Secundárias e Fogueira
     const withProc = sim(486_000, SKILLS[BOMB], GEARED, 15, PARTY, [boots]);
     const [low, high] = packets(BOMB, 486_000, 492_000);
     // Three hits per packet; the weapon roll puts both packets inside the effected range.
+    // ZC_PAR_CHANGE: HP máx. 222.200 / DEF 238 / DEFM 221 before 483.565 ms and after 493.561 ms,
+    // 421.313 / 407 / 266 in between (no status of the player's own turns on or off there).
+    expect(without.maxHp).toBe(222_200);
+    expect(withProc.maxHp).toBe(421_313);
     expect(without.effMax * 3).toBeLessThan(low);
-    expect(low).toBeGreaterThanOrEqual(withProc.effMin * 3 * (1 - TOLERANCE));
-    expect(high).toBeLessThanOrEqual(withProc.effMax * 3 * (1 + TOLERANCE));
+    expect(low).toBeGreaterThanOrEqual(withProc.effMin * 3);
+    expect(high).toBeLessThanOrEqual(withProc.effMax * 3);
+  });
+
+  // Angelus adds +5% per level over the VIT half of DEF Leve (softDefVitPercent), so 238 / 407 close.
+  it('soft DEF 238 without and 407 with the VIT proc', () => {
+    const without = sim(486_000, SKILLS[BOMB], GEARED, 15, PARTY);
+    const withProc = sim(486_000, SKILLS[BOMB], GEARED, 15, PARTY, ['Unknown Vitality Boots [1]']);
+    expect([without.softDef, withProc.softDef]).toEqual([238, 407]);
+    expect([without.softMdef, withProc.softMdef]).toEqual([221, 266]);
   });
 
   it("the critical build's 36,4M per hit is the critical, not a missing multiplier", () => {

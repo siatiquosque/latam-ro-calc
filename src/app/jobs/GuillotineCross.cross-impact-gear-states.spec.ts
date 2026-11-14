@@ -174,8 +174,12 @@ describe('Sicário — Lâminas Retalhadoras por estado de equipamento (LfVVfKMZ
     const s = sim(PELADO);
     expect(s.noCriMin).toBe(s.noCriMax); // no weapon → no roll
     expect(s.criMin).toBe(s.criMax);
-    expect(s.noCriMax).toBe(14204); // recorded 14203; the engine's last unit is a rounding step
     expect(s.criMax).toBe(19880); // exact
+  });
+
+  // The non-crit max is floored to the 7-hit grid like the crit (14.203 = 7 x 2.029).
+  it('matches the bare-handed non-critical packet to the unit', () => {
+    expect(sim(PELADO).noCriMax).toBe(14203);
   });
 
   /**
@@ -225,7 +229,11 @@ describe('Sicário — Lâminas Retalhadoras por estado de equipamento (LfVVfKMZ
 
     const s = sim(at, actives);
     expect(s.noCriMax).toBeLessThan(Math.min(...window)); // every packet is a critical
+    // Seven hits: packets and both range ends are multiples of 7, so containment is exact.
+    expect(s.criMin % 7).toBe(0);
+    expect(s.criMax % 7).toBe(0);
     for (const d of window) {
+      expect(d % 7).toBe(0);
       expect(d).toBeGreaterThanOrEqual(s.criMin);
       expect(d).toBeLessThanOrEqual(s.criMax);
     }

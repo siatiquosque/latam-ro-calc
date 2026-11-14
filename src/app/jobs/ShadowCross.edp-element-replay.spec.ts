@@ -270,10 +270,9 @@ describe('EDP — every packet of the two recordings, to the unit', () => {
     ['Quimera · EDP + Adulterar · Lava', { edp: true, potent: true, mob: '20920', file: QUIMERA }, 47392198],
   ];
 
+  // Exact: the packet is the engine's integer, no tolerance.
   it.each(PACKETS)('%s', (_label, state, packet) => {
-    // 0,02% covers the floors the chain takes after the last exact stage; the worst of the
-    // sixteen is 0,008%.
-    expect(Math.abs(packet / simulate(state).crit - 1)).toBeLessThan(0.0002);
+    expect(Math.floor(simulate(state).crit)).toBe(packet);
   });
 });
 

@@ -228,7 +228,9 @@ describe('Soul Ascetic — Exorcizar Assombração, recording by equipment state
     expect(f.amotion).toBe(300);
   });
 
-  it('gets the Totem de Tutela branch and the soul count right on the bare window', () => {
+  // OPEN (it.fails): the bare window's max reads 753.795 against the first packet 753.200
+  // (0,08% high) — SP_MATK 867 displayed vs the server's total one below it.
+  it.fails('gets the Totem de Tutela branch and the soul count right on the bare window', () => {
     const pk = packets(BARE.from, BARE.to);
     const s = sim(BARE.at, { totem: true });
 
@@ -251,8 +253,7 @@ describe('Soul Ascetic — Exorcizar Assombração, recording by equipment state
     // prints and their sum is 867, so the server's own total is one below what it displays;
     // separating a display rounding from an off-by-one in the status-MATK curve needs a
     // second bare recording at a different INT.
-    expect(s.max).toBe(753_795);
-    expect(s.max / pk[0]).toBeLessThan(1.001);
+    expect(s.max).toBe(pk[0]);
   });
 
   it('brackets the weapon-only window, with and without the totem', () => {

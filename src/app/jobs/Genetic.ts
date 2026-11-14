@@ -228,8 +228,10 @@ export class Genetic extends Creator {
 
   private readonly passiveSkillList3rd: PassiveSkillModel[] = [
     {
-      label: 'Sword Mastery',
-      name: 'Sword Mastery',
+      // GN_TRAINING_SWORD (2474). It used to be named `Sword Mastery`, which resolves to the
+      // Swordman's SM_SWORD (2), so the level a replay recorded under 2474 was never read.
+      label: 'Training Sword',
+      name: 'Training Sword',
       inputType: 'dropdown',
       isMasteryAtk: true,
       dropdown: [
@@ -323,7 +325,9 @@ export class Genetic extends Creator {
     const { weapon } = info;
     const weaponType = weapon?.data?.typeName;
 
-    let sum = 0;
+    // Training Sword's `x_<weapon>_atk` (+10 per level) lives in the passive's bonus; nothing
+    // else in this class was reading it.
+    let sum = weaponType ? this.calcHiddenMasteryAtk(info, { prefix: `x_${weaponType}` }).totalAtk : 0;
 
     const axeMastery = this.learnLv('Axe Mastery');
     if (weaponType === 'sword' || weaponType === 'axe' || weaponType === 'twohandAxe') {

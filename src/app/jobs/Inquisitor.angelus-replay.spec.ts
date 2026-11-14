@@ -20,7 +20,8 @@ import { Inquisitor } from './Inquisitor';
  * The engine puts the HP in its flat pool, so the HP% bonuses scale it: with Dragão Ascendente and
  * Chakra do Vigor (+14%) the other recording sees +570, which is 500 x 1,14.
  *
- * Not modelled: the soft DEF the same recording shows rising by floor(VIT x level / 40).
+ * The soft DEF the same recording shows rising by floor(VIT x level / 40) is the +5% per level over the
+ * VIT half of DEF Leve (softDefVitPercent); inq-mao-explosiva pins it at 238 / 407.
  */
 
 const items = JSON.parse(readFileSync('src/assets/demo/data/item.json', 'utf8'));

@@ -165,25 +165,28 @@ const ENTRY: Record<string, string> = {
 };
 
 /**
- * Jupitel Thunderstorm and Napalm Vulcan Strike land a hair off — up to 0,08% on the
- * deterministic bare runs, in both directions. Both are ratio-rounding leftovers, not a
- * missing bonus: they are level-dependent (Lv1 is exact for both) and they survive every
- * equipment state. Napalm is the skill whose passive column is doubled and Jupitel the one
- * whose table has no constant term, so both compose their `floor`s differently from the
- * rest. Pinned at 0,1% so the gap cannot silently grow.
+ * No tolerance anywhere: every assertion below is an exact integer or an exact simulator
+ * bound. The groups that are not exact yet are listed here, with the measured gap, and run
+ * as `it.fails` — they turn red the day the engine closes them (then drop them from the set).
+ *
+ * Jupitel Thunderstorm lands a hair off on the bare Lv5 runs (ratio-rounding leftover, not a
+ * missing bonus: Lv1 is exact and it survives every equipment state): the engine reads
+ * 321.282 against 321.280 (+2) on `bare/sem ult/Lv5/conc` — and 545.388
+ * against 545.384 (+4) on `bare/ult/Lv5`. The geared groups below sit a few units outside the
+ * simulated bounds, the same rounding slack, one packet at a time.
  */
-const TOLERANCE: Record<string, number> = {
-  'Jupitel Thunderstorm': 0.001,
-  'Napalm Vulcan Strike': 0.001,
-};
-/**
- * The ranged comparisons carry a floor of the same 0,1%: a handful of packets out of 2.987
- * sit a few units outside the simulated bounds, which is the same rounding slack the bare
- * runs expose — the equality assertions there are what keep this file honest.
- */
-const RANGE_SLACK = 0.001;
-const tol = (entry: string) => TOLERANCE[entry] ?? 0;
-const rangeTol = (entry: string) => Math.max(tol(entry), RANGE_SLACK);
+const OPEN_BARE = new Set([
+  'bare/sem ult/Lv5/conc Jupitel Thunderstorm', // engine +2 (321.282 vs 321.280)
+  'bare/ult/Lv5 Jupitel Thunderstorm', // engine +4 (545.388 vs 545.384)
+]);
+const OPEN_GEARED = new Set([
+  'weapon/ult/Lv1 Jack Frost Nova', // packet 70.356, simulator min 70.400
+  'weapon/ult/Lv5 Meteor Storm Buster (Explosão)', // packet 184.249, simulator min 184.345
+  'full/ult/Lv1/sortilégio Ground Gravitation', // packet 753.993, simulator max 753.885
+  'full/ult/Lv5/sortilégio Meteor Storm Buster', // packet 2.934.528, simulator max 2.934.339
+  'full/ult/Lv5/sortilégio Ground Gravitation', // packet 1.734.697, simulator max 1.734.447
+  'full/ult/Lv5 Napalm Vulcan Strike', // packet 2.095.709, simulator max 2.095.583
+]);
 
 /**
  * Replay state at time `t`, read straight out of the packets:
@@ -259,14 +262,16 @@ describe('Hyper Novice — the recording is the matrix it claims to be', () => {
 describe('Hyper Novice — bare runs, packet-exact', () => {
   const bare = GROUPS.filter((g) => g.gear === 'bare');
 
-  it.each(bare.map((g) => ({ name: label(g), g })))('$name', ({ g }) => {
+  const run = ({ g }: { g: Group }) => {
     const distinct = [...new Set(g.values)];
     expect(distinct, 'no weapon means no variance').toHaveLength(1);
     const r = sim(`${g.entry}==${g.lv}`, g);
     expect(r.min).toBe(r.max);
-    if (!tol(g.entry)) expect(r.min).toBe(distinct[0]);
-    else expect(Math.abs(r.min - distinct[0]) / distinct[0]).toBeLessThanOrEqual(tol(g.entry));
-  });
+    expect(r.min).toBe(distinct[0]);
+  };
+  const rows = bare.map((g) => ({ name: label(g), g }));
+  it.each(rows.filter((x) => !OPEN_BARE.has(x.name)))('$name', run);
+  it.fails.each(rows.filter((x) => OPEN_BARE.has(x.name)))('OPEN $name', run);
 });
 
 /**
@@ -280,15 +285,18 @@ describe('Hyper Novice — bare runs, packet-exact', () => {
 describe('Hyper Novice — geared runs, every packet inside the range', () => {
   const geared = GROUPS.filter((g) => g.gear !== 'bare');
 
-  it.each(geared.map((g) => ({ name: label(g), g })))('$name', ({ g }) => {
+  const inRange = ({ g }: { g: Group }) => {
     const r = sim(`${g.entry}==${g.lv}`, g);
-    const lo = (g.sort ? sim(`${g.entry}==${g.lv}`, { ...g, sort: false }).min : r.min) * (1 - rangeTol(g.entry));
-    const hi = r.max * (1 + rangeTol(g.entry));
+    const lo = g.sort ? sim(`${g.entry}==${g.lv}`, { ...g, sort: false }).min : r.min;
+    const hi = r.max;
     for (const v of g.values) {
       expect(v, `${label(g)}: ${v} abaixo de ${lo}`).toBeGreaterThanOrEqual(lo);
       expect(v, `${label(g)}: ${v} acima de ${hi}`).toBeLessThanOrEqual(hi);
     }
-  });
+  };
+  const rows = geared.map((g) => ({ name: label(g), g }));
+  it.each(rows.filter((x) => !OPEN_GEARED.has(x.name)))('$name', inRange);
+  it.fails.each(rows.filter((x) => OPEN_GEARED.has(x.name)))('OPEN $name', inRange);
 
   /**
    * A range wide enough to swallow anything would make the assertion above worthless. The

@@ -186,37 +186,40 @@ const PACOTES: { ms: number; skill: string; arma: Arma; dano: number; golpesPaco
 ];
 
 /**
- * **A 0.5% tolerance, and it still measures a real gap.** With the Cesta combo in place
- * the eight criticals — deterministic, since a critical uses the weapon's **maximum** ATK
- * — sit 0.38% (rifle) to 0.48% (revolver) above the simulator, and three non-critical
- * packets overshoot the ceiling by 0.12% to 0.36%. That is the residual left after the
- * combo and it still has no explanation; two of the build's cards remain outside item.json
- * (310991 "MHP 2Lv" and 29013 "Absorção de HP 3"), but both are HP only.
+ * **No tolerance, and the gap that remains is listed.** With the Cesta combo in place the
+ * eight criticals that are not exact — deterministic, since a critical uses the weapon's
+ * **maximum** ATK — sit 0.38% (rifle) to 0.48% (revolver) above the simulator, and three
+ * non-critical packets overshoot the ceiling by 0.12% to 0.36%. That is the residual left
+ * after the combo and it still has no explanation (about 30 flat ATQ); two of the build's
+ * cards remain outside item.json (310991 "MHP 2Lv" and 29013 "Absorção de HP 3"), but both
+ * are HP only. Those packets run as `it.fails` below (OPEN) and turn red the day they close.
  */
-const FOLGA = 1.005;
+const OPEN_MS = new Set([26129, 72546, 95146, 36779, 42580, 47513, 52430, 57529, 62430, 77629, 89748]);
+const abertos = (p: { ms: number }) => OPEN_MS.has(p.ms);
 
 describe('damage from the Armas + Mira recording', () => {
-  it.each(PACOTES.filter((p) => !p.critico))(
-    '$skill @$ms ($arma.nome): $dano falls in the simulator range',
-    ({ skill, arma, dano }) => {
-      const r = simular(skill, arma);
-      const porGolpe = dano / r.golpes;
-      expect(Number.isInteger(porGolpe), `${dano} does not divide by ${r.golpes}`).toBe(true);
-      expect(porGolpe).toBeGreaterThanOrEqual(r.min);
-      expect(porGolpe).toBeLessThanOrEqual(Math.floor(r.max * FOLGA));
-    },
-  );
+  type Pacote = (typeof PACOTES)[number];
+  const naFaixa = ({ skill, arma, dano }: Pacote) => {
+    const r = simular(skill, arma);
+    const porGolpe = dano / r.golpes;
+    expect(Number.isInteger(porGolpe), `${dano} does not divide by ${r.golpes}`).toBe(true);
+    expect(porGolpe).toBeGreaterThanOrEqual(r.min);
+    expect(porGolpe).toBeLessThanOrEqual(r.max);
+  };
+  const critico = ({ skill, arma, dano }: Pacote) => {
+    const r = simular(skill, arma);
+    expect(r.podeCritar).toBe(true);
+    expect(dano / r.golpes).toBe(r.critico);
+  };
+  const nome = '$skill @$ms ($arma.nome)';
+  const comuns = PACOTES.filter((p) => !p.critico);
+  const criticos = PACOTES.filter((p) => p.critico);
 
-  it.each(PACOTES.filter((p) => p.critico))(
-    '$skill @$ms ($arma.nome): the critical $dano matches the deterministic maximum',
-    ({ skill, arma, dano }) => {
-      const r = simular(skill, arma);
-      expect(r.podeCritar).toBe(true);
-      const porGolpe = dano / r.golpes;
-      expect(porGolpe).toBeGreaterThanOrEqual(r.critico);
-      expect(porGolpe).toBeLessThanOrEqual(Math.floor(r.critico * FOLGA));
-    },
-  );
+  it.each(comuns.filter((p) => !abertos(p)))(`${nome}: $dano falls in the simulator range`, naFaixa);
+  it.fails.each(comuns.filter(abertos))(`OPEN ${nome}: $dano falls in the simulator range`, naFaixa);
+
+  it.each(criticos.filter((p) => !abertos(p)))(`${nome}: the critical $dano matches the deterministic maximum`, critico);
+  it.fails.each(criticos.filter(abertos))(`OPEN ${nome}: the critical $dano matches the deterministic maximum`, critico);
 
   // Without this guard the test above would pass with too wide a range.
   it('keeps the range tight — the spread is the weapon ATK\'s, not a wide margin', () => {

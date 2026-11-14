@@ -188,6 +188,11 @@ function resReductionMultiplier(restRes: number): number {
 const MASTERY_NOTE = 'Somado depois de todos os multiplicadores — maestria não é escalada por % de dano.';
 const WEAPON_VARIANCE_NOTE = 'A variação da arma é o que separa o dano mínimo do máximo.';
 
+/** The element table lands as a damage *reduction* when it is below 100%: the game takes
+ *  floor(atk * (1 - m)) off, so what is left is the ceiling of atk * m, not the floor. Above
+ *  100% it adds floor(atk * (m - 1)), the same as floor(atk * m). */
+const applyElementTable = (atk: number, multiplier: number) => multiplier < 1 ? Math.ceil(atk * multiplier - 1e-9) : floor(atk * multiplier);
+
 export class DamageCalculator {
   private readonly EDP_WEAPON_MULTIPLIER = 0.25;
   private readonly MAGNUM_BREAK_WEAPON_MULTIPLIER = 0.2;
@@ -965,8 +970,9 @@ export class DamageCalculator {
    *  this group (race→size→element→monsterType→comet→final-multiplier) — each a real
    *  running-total floor(), same shape as skillFormula's own chain, so decomposing it
    *  doesn't touch the actual arithmetic (see plan: floor()-order hazards). */
-  private getAtkGroupB(params: { totalAtk: number; idPrefix?: string; baseNodeId?: string; }): { total: number; nodes: DamageFormulaNode[]; } {
-    const { totalAtk, idPrefix, baseNodeId } = params;
+  private getAtkGroupB(params: { totalAtk: number; idPrefix?: string; baseNodeId?: string; edpMultiplier?: number; }): { total: number; nodes: DamageFormulaNode[]; } {
+    const { totalAtk: rawAtk, idPrefix, baseNodeId, edpMultiplier = 1 } = params;
+    const totalAtk = rawAtk;
     const race = this.toPercent(this.getRaceMultiplier('p'));
     const size = this.toPercent(this.getSizeMultiplier('p'));
     const element = this.toPercent(this.getElementMultiplier('p'));
@@ -998,6 +1004,10 @@ export class DamageCalculator {
     push('size', 'ATQ x Tamanho', total, ['p_size_all'], size);
     total = floor(total * element); // tested
     push('element', 'ATQ x Elemento', total, ['p_element_all'], element);
+    if (edpMultiplier !== 1) {
+      total *= edpMultiplier;
+      push('edp', 'ATQ x EDP (equip)', total, ['edp'], edpMultiplier);
+    }
     total = floor(total * monsterType); // tested
     push('monsterType', 'ATQ x Classe do monstro', total, ['p_class_all'], monsterType);
     if (monster !== 1) {
@@ -1216,7 +1226,10 @@ export class DamageCalculator {
     const variant = baseWeaponAtk * baseWeaponLevel * 0.05;
 
     let pseudoElementAtk = undefined;
-    if (isEDP) {
+    const { edpWeaponOnly } = this.totalBonus;
+    // EFST 114 (equipment ATQ x4) and EFST 131 (the +25% poison part of the weapon) are independent: a
+    // weapon swap drops one and keeps the other (GX_teste.rrf keeps only 131).
+    if (isEDP || edpWeaponOnly) {
       // Only the +25% bonus is poison; the rest of the weapon ATK keeps its own element
       // ("the rest of the ATK will not have its element changed to poison", iROwiki).
       // 0.1.136-beta briefly carried the whole weapon ATK through the poison line of the
@@ -1226,11 +1239,11 @@ export class DamageCalculator {
       pseudoElementAtk = this.getPurePropertyMultiplier(ElementType.Poison) * this.EDP_WEAPON_MULTIPLIER;
     }
 
-    const { magnumBreakPsedoBonus, magnumBreakClearEDP } = this.totalBonus;
+    const { magnumBreakPsedoBonus, magnumBreakClearEDP, edpNoPoisonWeapon } = this.totalBonus;
     if (magnumBreakPsedoBonus) {
       const pseudoFire = this.getPurePropertyMultiplier(ElementType.Fire) * this.MAGNUM_BREAK_WEAPON_MULTIPLIER;
       pseudoElementAtk = pseudoFire;
-    } else if (magnumBreakClearEDP) {
+    } else if (magnumBreakClearEDP || (isEDP && edpNoPoisonWeapon && !edpWeaponOnly)) {
       pseudoElementAtk = 0;
     }
 
@@ -1239,11 +1252,18 @@ export class DamageCalculator {
     const statBonus = (baseWeaponAtk * mainState) / 200;
 
     const formula = (_variant: number, overUpg: number) => {
-      const upgradeBonus = refineBonus + (this.isIncludingOverUpgrade() ? overUpg : 0);
-
+      // rAthena (battle_calc_base_weapon_attack, renewal), in its order: atkmin/atkmax are cut to
+      // an integer first; the over-refine roll `rnd() % over + 1` is added next (1..over, so at
+      // least 1, and a critical or Maximize Power still gets it); the size penalty closes the
+      // weapon part.
       let total = baseWeaponAtk + highUpgradeBonus + _variant + (this.totalBonus['weaponAtk'] || 0);
       total += statBonus;
-      total += upgradeBonus;
+      total += refineBonus;
+      // With EDP / Magnum Break the cut waits for the end: ShadowCross.edp-element-replay.spec.ts
+      // fits sixteen exact critical packets to 0,02% with the poison bonus applied on the
+      // fractional value, and cutting first is 0,11% off.
+      if (pseudoElementAtk == null) total = floor(round(total, 3));
+      if (this.isIncludingOverUpgrade()) total += overUpg;
       if (pseudoElementAtk != null) {
         total = total + total * pseudoElementAtk;
       }
@@ -1257,7 +1277,7 @@ export class DamageCalculator {
     // (see 400053 Morrigane Ilusional, 313366 Encanto de Poder).
     const weaPercent = (this.totalBonus['weaponAtkPercent'] || 100) / 100;
 
-    const totalMin = formula(-variant, 0) * weaPercent;
+    const totalMin = formula(-variant, overUpgradeBonus > 0 ? 1 : 0) * weaPercent;
     const totalMax = formula(variant, 0) * weaPercent;
     const totalMaxOver = formula(variant, overUpgradeBonus) * weaPercent;
 
@@ -1386,29 +1406,12 @@ export class DamageCalculator {
 
     // const equipAtk = this.getEquipAtk();
     // const equipAtkFromEDP = isEDP ? equipAtk * (this.EDP_EQUIP_MULTIPLIER - 1) : 0;
-    const bMinResult = this.getAtkGroupB({ totalAtk: weaMin + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase' });
-    const bMaxResult = this.getAtkGroupB({ totalAtk: weaMax + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase' });
-    const bMaxOverResult = this.getAtkGroupB({ totalAtk: weaMaxOver + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase' });
-    let bMin = bMinResult.total;
-    let bMax = bMaxResult.total;
-    let bMaxOver = bMaxOverResult.total;
-    if (isEDP) {
-      // EDP's x4 multiplier on group B is its own real, attributable step — exposed as
-      // a node (keys: ['edp']) rather than folded silently, since it's driven by an
-      // actual equip/consumable bonus.
-      const applyEdp = (result: { total: number; nodes: DamageFormulaNode[]; }) => {
-        const newTotal = result.total * this.EDP_EQUIP_MULTIPLIER;
-        if (result.nodes.length) {
-          const prevId = result.nodes[result.nodes.length - 1].id;
-          result.nodes.push({ id: `${prevId}_edp`, label: 'ATQ x EDP (equip)', value: newTotal, keys: ['edp'], inputs: [prevId], kind: 'stage' });
-        }
-        return newTotal;
-      };
-      bMin = applyEdp(bMinResult);
-      bMax = applyEdp(bMaxResult);
-      bMaxOver = applyEdp(bMaxOverResult);
-    }
-
+    const bMinResult = this.getAtkGroupB({ totalAtk: weaMin + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase', edpMultiplier: isEDP ? this.EDP_EQUIP_MULTIPLIER : 1 });
+    const bMaxResult = this.getAtkGroupB({ totalAtk: weaMax + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase', edpMultiplier: isEDP ? this.EDP_EQUIP_MULTIPLIER : 1 });
+    const bMaxOverResult = this.getAtkGroupB({ totalAtk: weaMaxOver + extraAtk, idPrefix: 'groupB', baseNodeId: 'atkBase', edpMultiplier: isEDP ? this.EDP_EQUIP_MULTIPLIER : 1 });
+    const bMin = bMinResult.total;
+    const bMax = bMaxResult.total;
+    const bMaxOver = bMaxOverResult.total;
     const pAtkMultiplier = 1 + this.traitBonus.pAtk / 100;
 
     // ATQ stays one combined figure, except for two pieces worth calling out on their
@@ -1419,10 +1422,10 @@ export class DamageCalculator {
     // folds silently into whichever row ends up last, so the total still reconciles.
     const buildAtkSteps = (aVal: number, bVal: number): DamageFormulaStep[] => {
       const steps: DamageFormulaStep[] = [];
-      let running = statusAtk + floor(bVal * propertyMultiplier);
+      let running = statusAtk + applyElementTable(bVal, propertyMultiplier);
       steps.push({ label: 'ATQ', value: running, keys: ['atk'] });
       if (aVal !== 0) {
-        running = statusAtk + floor((aVal + bVal) * propertyMultiplier);
+        running = statusAtk + applyElementTable(aVal + bVal, propertyMultiplier);
         steps.push({ label: `ATQ +${this.fmtCalc(this.totalBonus.atkPercent || 0)}%`, value: running, keys: ['atkPercent'] });
       }
       if (pAtkMultiplier !== 1) {
@@ -1497,8 +1500,8 @@ export class DamageCalculator {
       // that stage do two things at once — add ATQ Status *and* apply the element — so its
       // "Adicional" chip reported the sum of both and visibly failed to match the ATQ Status
       // chip sitting right next to it. Splitting it out is not new math: `bValElement` is
-      // the same floor(bVal * propertyMultiplier) subexpression the stage always used.
-      const bValElement = floor(bVal * propertyMultiplier);
+      // the same applyElementTable(bVal, propertyMultiplier) subexpression the stage always used.
+      const bValElement = applyElementTable(bVal, propertyMultiplier);
       if (propertyMultiplier !== 1) {
         nodes.push({
           id: 'atkElemental',
@@ -1516,7 +1519,7 @@ export class DamageCalculator {
       nodes.push({ id: 'atk', label: 'ATQ', value: running, keys: ['atk'], inputs: ['statusAtk', lastBId], kind: 'stage' });
       let prevId = 'atk';
       if (aVal !== 0) {
-        running = statusAtk + floor((aVal + bVal) * propertyMultiplier);
+        running = statusAtk + applyElementTable(aVal + bVal, propertyMultiplier);
         const atkPercent = this.totalBonus.atkPercent || 0;
         nodes.push({
           id: 'atkPercentStage',
@@ -1568,9 +1571,9 @@ export class DamageCalculator {
       return nodes;
     };
 
-    const totalMin = (statusAtk + floor((aMin + bMin) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
-    const totalMax = (statusAtk + floor((aMax + bMax) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
-    const totalMaxOver = (statusAtk + floor((aMaxOver + bMaxOver) * propertyMultiplier)) * pAtkMultiplier + masteryAtk;
+    const totalMin = (statusAtk + applyElementTable(aMin + bMin, propertyMultiplier)) * pAtkMultiplier + masteryAtk;
+    const totalMax = (statusAtk + applyElementTable(aMax + bMax, propertyMultiplier)) * pAtkMultiplier + masteryAtk;
+    const totalMaxOver = (statusAtk + applyElementTable(aMaxOver + bMaxOver, propertyMultiplier)) * pAtkMultiplier + masteryAtk;
 
     return {
       totalMin,
@@ -1731,7 +1734,24 @@ export class DamageCalculator {
       total = floor(total * rangedMultiplier); // tested
       push(`${isMelee ? 'Corpo a corpo' : 'À distância'} ${this.fmtCalc(ranged)}%`, total, [isMelee ? 'melee' : 'range']);
       emit('ranged', `${isMelee ? 'Corpo a corpo' : 'À distância'} ${this.fmtCalc(ranged)}%`, total, [isMelee ? 'melee' : 'range'], { multiplier: rangedMultiplier });
-      total = floor(total * baseSkillMultiplier); // tested
+      // TEN (RES) cuts the ATQ itself, BEFORE the skill ratio, and rounds UP. Pinned to the
+      // integer on two classes that share this chain: eight Inquisidor Explosão Brusca packets
+      // on four Quimeras (RES 187–471, DEF ignored) and the eight Shadow Cross Quimera packets
+      // are exact only with ceil(ATQ × TEN) ahead of the ratio; floor, round, or the old
+      // post-ratio position all leave a one-point step (x ratio) on the table.
+      if (!isHDefToSDef || isIgnoreRes) {
+        total = Math.ceil(total * resReduction - 1e-9);
+        push('Redução TEN', total, ['pene_res']);
+        if (graphNodes) graphNodes.push({ id: 'restRes', label: 'TEN restante', value: restRes, keys: ['monster_res', 'pene_res'], inputs: [], kind: 'input' });
+        emit('resReduction', 'Redução TEN', total, ['pene_res'], { extraInputs: ['restRes'], multiplier: resReduction });
+      }
+      // Shadow Cross (Katar): the sixteen packets of ShadowCross.edp-element-replay.spec.ts only come out to
+      // the unit when the ratio keeps its fraction (and so does the DEF step below) and the cut
+      // is taken after Katar and after the equipment bonus. Other weapons keep the cut here.
+      // Katar: the client folds Perícia com Katar Avançada into the skill ratio and floors that
+      // combined ratio (4407% × 1.2 → 5288%), then applies it to ATK once. Applying ×1.2 to the
+      // damage afterwards overshot every lvl-205 Cross Impact recording by 10–13 (GX5/GX6/GX7).
+      total = advanceKatar !== 0 ? total * this.toPercent(floor(floor(baseSkillDamage) * advKatarMultiplier)) : floor(total * baseSkillMultiplier); // tested
       push(`Hab. Base ${this.fmtCalc(baseSkillDamage)}%`, total, ['flatDmg', `flat_${skillName}`]);
       emit('baseSkillDmg', `Hab. Base ${this.fmtCalc(baseSkillDamage)}%`, total, ['flatDmg', `flat_${skillName}`], { multiplier: baseSkillMultiplier, calc: ratioCalc });
       const flatDamage = floor((skillData.flatDamage?.(formulaParams) ?? 0) * this.getPropertyMultiplier(element || weaponPropertyAtk));
@@ -1740,17 +1760,11 @@ export class DamageCalculator {
         push(`Bônus fixo da habilidade +${this.fmtCalc(flatDamage)}`, total);
         emit('skillFlatDamage', `Bônus fixo da habilidade +${this.fmtCalc(flatDamage)}`, total);
       }
-      // DEF (res / hard def / soft def) is applied right after the skill ratio,
+      // Hard DEF / soft DEF are applied right after the skill ratio,
       // BEFORE the per-skill equipment bonus — verified against in-game replay
       // (Focused Arrow Strike on a soft-def target). Subtracting soft def after
       // equipSkillMultiplier overstated damage (the bonus re-amplified the def).
-      if (!isHDefToSDef || isIgnoreRes) {
-        total = floor(total * resReduction);
-        push('Redução TEN', total, ['pene_res']);
-        if (graphNodes) graphNodes.push({ id: 'restRes', label: 'TEN restante', value: restRes, keys: ['monster_res', 'pene_res'], inputs: [], kind: 'input' });
-        emit('resReduction', 'Redução TEN', total, ['pene_res'], { extraInputs: ['restRes'], multiplier: resReduction });
-      }
-      total = floor(total * hardDef);
+      total = advanceKatar !== 0 ? total * hardDef : floor(total * hardDef);
       push('Redução DEF', total, ['p_pene_race_all', 'p_pene_class_all']);
       if (graphNodes) graphNodes.push({ id: 'reducedHardDef', label: 'DEF restante', value: reducedHardDef, keys: ['p_pene_race_all', 'p_pene_class_all'], inputs: [], kind: 'input' });
       emit('defReduction', 'Redução DEF', total, ['p_pene_race_all', 'p_pene_class_all'], { extraInputs: ['reducedHardDef'], multiplier: hardDef });
@@ -1763,7 +1777,7 @@ export class DamageCalculator {
       // calcBasicCriDamage already applied it, and where rAthena applies ASC_KATAR —
       // inside battle_calc_weapon_attack, before battle_calc_defense.
       if (advanceKatar !== 0) {
-        total = floor(total * advKatarMultiplier);
+        total = floor(total);
         push(`Perícia com Katar Avançada ${this.fmtCalc(advanceKatar)}%`, total, ['advKatar']);
         emit('advKatar', `Perícia com Katar Avançada ${this.fmtCalc(advanceKatar)}%`, total, ['advKatar'], { multiplier: advKatarMultiplier });
       }
@@ -1914,7 +1928,7 @@ export class DamageCalculator {
         minNoCriTrace.push({ label: `Dano extra +${this.fmtCalc(extraDmgCri)}`, value: minNoCriFormula });
         pushGraphStage(minNoCriGraph, 'extraDmg', `Dano extra +${this.fmtCalc(extraDmgCri)}`, minNoCriFormula);
       }
-      rawMinNoCri = this.applyAuraReduction(minNoCriFormula);
+      rawMinNoCri = this.applyAuraReduction(this._class.calcSkillDmgByTotalHit({ info: this.infoForClass, finalDamage: minNoCriFormula, skill: skillData }));
       if (rawMinNoCri !== minNoCriFormula) {
         minNoCriTrace.push({ label: this.auraReductionLabel, value: rawMinNoCri });
         pushGraphStage(minNoCriGraph, 'auraReduction', this.auraReductionLabel, rawMinNoCri);
@@ -1925,7 +1939,7 @@ export class DamageCalculator {
         maxNoCriTrace.push({ label: `Dano extra +${this.fmtCalc(extraDmgCri)}`, value: maxNoCriFormula });
         pushGraphStage(maxNoCriGraph, 'extraDmg', `Dano extra +${this.fmtCalc(extraDmgCri)}`, maxNoCriFormula);
       }
-      rawMaxNoCri = this.applyAuraReduction(maxNoCriFormula);
+      rawMaxNoCri = this.applyAuraReduction(this._class.calcSkillDmgByTotalHit({ info: this.infoForClass, finalDamage: maxNoCriFormula, skill: skillData }));
       if (rawMaxNoCri !== maxNoCriFormula) {
         maxNoCriTrace.push({ label: this.auraReductionLabel, value: rawMaxNoCri });
         pushGraphStage(maxNoCriGraph, 'auraReduction', this.auraReductionLabel, rawMaxNoCri);
@@ -2485,15 +2499,18 @@ export class DamageCalculator {
     const extraDmg = this._class.getAdditionalDmg(this.infoForClass) * this.criMultiplier;
     const extraBasic = this._class.getAdditionalBasicDmg(this.infoForClass);
 
-    const { finalDmgReduction, basicSoftDef, resReduction } = this.getPhisicalDefData();
+    // A critical drops the soft DEF with the rest of it under a full DEF ignore (the Shadow Chaser
+    // recording: 5.357 = floor(3.827 x 1,4), the 50 soft DEF never leaves the critical), while the
+    // plain basic attack keeps it.
+    const { finalDmgReduction, finalSoftDef, resReduction } = this.getPhisicalDefData();
     const hardDef = finalDmgReduction;
-    const softDef = basicSoftDef;
+    const softDef = finalSoftDef;
 
     // Critical basic damage applies both PVP reduction layers at the final stage.
     const pvpParts = this.getPvpReductionParts({ dmgType: 'physical', isSkill: false, isMelee: !isRangeType, attackElement: this.basicPropertyAtk });
     const pvpMult = pvpParts.defender * pvpParts.woe;
 
-    const formula = (totalAtk: number, isCalcDef = true, atkNodes?: DamageFormulaNode[]) => {
+    const formula = (totalAtk: number, isCalcDef = true, atkNodes?: DamageFormulaNode[], applyClassAtk = false) => {
       const graphNodes = atkNodes ? [...atkNodes] : undefined;
       let lastStageId = graphNodes?.filter((node) => node.kind === 'stage').at(-1)?.id;
       const emit = (id: string, label: string, value: number, keys?: string[], multiplier?: number, inputs: string[] = []) => {
@@ -2502,10 +2519,15 @@ export class DamageCalculator {
         lastStageId = id;
       };
       const addInput = (id: string, label: string, value: number, keys?: string[]) => graphNodes?.push({ id, label, value, keys, inputs: [], kind: 'input' });
-      const lastAtkValue = graphNodes?.filter((node) => node.kind === 'stage').at(-1)?.value;
-      if (lastAtkValue != null && floor(lastAtkValue) !== totalAtk) emit('basicCriAtkAdjust', 'ATQ (ajuste de classe)', totalAtk);
-      let total = floor(totalAtk * bonusCriDmgMultiplier);
+      let total = floor(floor(totalAtk) * bonusCriDmgMultiplier);
       if (bonusCriDmgMultiplier !== 1) emit('basicCriEquip', `Dano crítico (equip) ${this.fmtCalc(criDmg)}%`, total, ['criDmg'], bonusCriDmgMultiplier);
+      // The class ATK adjustment (Kihop) lands after the equipment crit bonus: the Sky Emperor
+      // recording reads 23.437 only in this order (the other order gives 23.439).
+      if (applyClassAtk) {
+        const adjusted = floor(this._class.modifyFinalAtk(total, this.infoForClass));
+        if (adjusted !== total) emit('basicCriAtkAdjust', 'ATQ (ajuste de classe)', adjusted);
+        total = adjusted;
+      }
       total = floor(total * rangedMultiplier);
       emit('basicCriRange', isRangeType ? `À distância ${this.fmtCalc(rangedDmg)}%` : `Corpo a corpo ${this.fmtCalc(rangedDmg)}%`, total, [isRangeType ? 'range' : 'melee'], rangedMultiplier);
       if (isCalcDef) total = total * dmgMultiplier;
@@ -2540,10 +2562,8 @@ export class DamageCalculator {
     // `kxwDtYXuhh` recording lands nine basic crits on 23.437 and the engine answered
     // 11.914, the crit of an ATK Kihop had never multiplied
     // (SkyEmperor.basic-crit-kihop.spec.ts).
-    const classAtk = (totalAtk: number) => floor(this._class.modifyFinalAtk(totalAtk, this.infoForClass));
-
-    const minResult = formula(classAtk(totalMaxAtk), true, maxAtkNodes);
-    const maxResult = formula(classAtk(totalMaxAtkOver), true, maxOverAtkNodes);
+    const minResult = formula(totalMaxAtk, true, maxAtkNodes, true);
+    const maxResult = formula(totalMaxAtkOver, true, maxOverAtkNodes, true);
     const extraResult = formula(extraBasic, false);
     const criMinBeforeAura = minResult.damage + extraDmg * pvpMult + extraResult.damage;
     const criMaxBeforeAura = maxResult.damage + extraDmg * pvpMult + extraResult.damage;

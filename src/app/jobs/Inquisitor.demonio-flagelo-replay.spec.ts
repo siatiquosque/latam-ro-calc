@@ -102,8 +102,9 @@ describe('Inquisidor — Flagelo do Mal contra o Demônio, com a Garra e com a M
   it('keeps the Demônio over the Humano by the recorded margin, with the mace too', () => {
     const margin = (w: typeof KNUCKLE) => crit(w, DEMON) / crit(w, HUMAN);
     const recorded = (w: typeof KNUCKLE) => recordedCrit(w, DEMON) / recordedCrit(w, HUMAN);
-    expect(margin(KNUCKLE)).toBeCloseTo(recorded(KNUCKLE), 3);
-    expect(margin(MACE)).toBeCloseTo(recorded(MACE), 3);
+    // Both criticals of each pair are exact above, so the margin is exact too.
+    expect(margin(KNUCKLE)).toBe(recorded(KNUCKLE));
+    expect(margin(MACE)).toBe(recorded(MACE));
     expect(recorded(MACE)).toBeGreaterThan(1.05);
   });
 

@@ -21,6 +21,8 @@ it('the same build without its weapon reproduces Fogueira 5 at 8.364.528 damage'
   expect(summary.dmg.skillMaxDamage).toBe(8364528);
   expect(summary.dmg.basicMinDamage).toBe(8140);
   expect(summary.dmg.basicMaxDamage).toBe(8140);
-  expect(summary.dmg.criMinDamage).toBe(15576);
-  expect(summary.dmg.criMaxDamage).toBe(15576);
+  // 15.649: the critical drops the 73 soft DEF under the full DEF ignore (was 15.576, a pinned engine
+  // value, before the Shadow Chaser recording showed the critical never loses it).
+  expect(summary.dmg.criMinDamage).toBe(15649);
+  expect(summary.dmg.criMaxDamage).toBe(15649);
 });

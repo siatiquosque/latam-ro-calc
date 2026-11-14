@@ -244,7 +244,7 @@ describe('Cientista — Pyroclastic: 100 + 10 x nível da habilidade + nível do
     const cenario = (mob: string, extra: any[]) => sim(f.replay, { mob, traits: { pow: 51, con: 0 }, actives: { Defense: 5 }, extra });
     const razaoDe = (extra: any[]) => cenario(MEDIO, extra).meio / cenario(PEQUENO, extra).meio;
 
-    expect(Number(razaoDe([{ atk: PYRO_MUSTY }]).toFixed(4))).toBe(1.2893);
+    expect(Number(razaoDe([{ atk: PYRO_MUSTY }]).toFixed(4))).toBe(1.287);
     // Inside the weapon group the ratio climbs, because Pequeno would then lose 25% of the buff.
     expect(razaoDe([{ weaponAtk: PYRO_MUSTY }])).toBeGreaterThan(1.38);
   });
@@ -411,13 +411,13 @@ describe('Cientista — "Alquimiro" (uoyYvxyRYP)', () => {
    * That is what rules out, for Canhão de Prótons in general, every candidate proportional
    * to the weapon that `Genetic.cart-cannon-gear-states.spec.ts` still needs on the Bioquímico.
    *
-   * ABERTO, e pequeno: under Cultivar Bárbaro the per-hit packets run ~1% above the roll's
-   * centre where the single-hit states run ~1% below it, and three of the eighteen overshoot
+   * ABERTO, e pequeno: under Cultivar Bárbaro the per-hit packets run ~0,7% above the roll's
+   * centre where the single-hit states run ~1% below it, and one of the eighteen overshoots
    * the ceiling by up to 0,5%. "Enquanto invocado, aumenta o dano de Canhão de Prótons" is
    * modelled as the second hit and nothing else; the recording says the summon is worth a
    * little more than doubling. Pinned here as measured — too small to place from 24 packets.
    */
-  it('os pacotes caem dentro da rolagem; Cultivar Bárbaro fica ~1% acima do meio', () => {
+  it('os pacotes caem dentro da rolagem; Cultivar Bárbaro fica ~0,7% acima do meio', () => {
     const meus = f.meus();
     const antes = meus.filter((d) => d.t < 20000);
     const tempera = meus.filter((d) => d.t > 20000 && d.t < 27000);
@@ -437,8 +437,8 @@ describe('Cientista — "Alquimiro" (uoyYvxyRYP)', () => {
     const porGolpe = barbaro.map((d) => d.v / 2);
     const fora = porGolpe.filter((g) => g > comBarbaro.max);
     expect(porGolpe.every((g) => g >= comBarbaro.min)).toBe(true);
-    expect(fora.length).toBe(3);
+    expect(fora.length).toBe(1);
     expect(Math.max(...fora) / comBarbaro.max - 1).toBeLessThan(0.005);
-    expect(Number(((media(porGolpe) / comBarbaro.meio - 1) * 100).toFixed(1))).toBe(1.0);
+    expect(Number(((media(porGolpe) / comBarbaro.meio - 1) * 100).toFixed(1))).toBe(0.7);
   });
 });

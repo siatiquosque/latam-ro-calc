@@ -211,6 +211,11 @@ describe('Sicário — Lâminas Retalhadoras, gravação de KZGX (R58WLWhJPQ)', 
     const r = sim(janela, alvo);
     expect(r.totalHit).toBe(1);
     expect(r.canCri).toBe(true);
+    // Seven hits, so the packet is a multiple of 7 and so are both ends of the simulated range:
+    // containment on that grid is exact, with no rounding slack on either side.
+    expect(dano % 7).toBe(0);
+    expect(r.criMin % 7).toBe(0);
+    expect(r.criMax % 7).toBe(0);
     expect(dano).toBeGreaterThanOrEqual(r.criMin);
     expect(dano).toBeLessThanOrEqual(r.criMax);
     expect(r.criMax / r.criMin).toBeLessThan(1.15);

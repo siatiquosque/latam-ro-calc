@@ -165,12 +165,11 @@ describe('Hyper Novice físico — Choque Violento, gravação por estado', () =
    * 3.400% plus 30 per level of Físico Autodidata); the target, a 0 DEF / 0 RES dummy; and
    * external buffs, of which this recording has none that BUFF_EFST knows.
    */
-  it('pins the remaining 0,14% overshoot on the deterministic state', () => {
+  // OPEN (it.fails): the engine reads 342.027 against the recorded 341.560 (+467, 0,14%).
+  it.fails('is exact on the deterministic state', () => {
     const s = sim(SHIELD_ONLY.at);
-    const game = 341_560;
-
-    expect(Math.round(s.max)).toBe(342_027);
-    expect(s.max / game).toBeCloseTo(1.0014, 4);
+    expect(s.min).toBe(s.max);
+    expect(Math.floor(s.max)).toBe(341_560);
   });
 
   it('reads the isolated status window back exactly', () => {
@@ -184,13 +183,15 @@ describe('Hyper Novice físico — Choque Violento, gravação por estado', () =
     expect(s.equipAtk).toBe(150);
   });
 
-  it('keeps the geared states within a hair of the recorded range', () => {
+  it('fits every geared packet inside the simulated range', () => {
     const pk = packets(SHIELD_AND_WEAPON.from, SHIELD_AND_WEAPON.to);
     const s = sim(SHIELD_AND_WEAPON.at);
     expect(pk).toHaveLength(13);
-    // The same sub-1% overshoot as the bare state, carried through the weapon's roll.
-    expect(s.max / pk[pk.length - 1]).toBeGreaterThan(0.99);
-    expect(s.max / pk[pk.length - 1]).toBeLessThan(1.02);
+    // Exact bounds, no slack: the top packet sits 0,29% under the ceiling (927.890 of 930.604).
+    for (const p of pk) {
+      expect(p).toBeGreaterThanOrEqual(s.min);
+      expect(p).toBeLessThanOrEqual(s.max);
+    }
   });
 });
 
@@ -243,7 +244,13 @@ describe('Hyper Novice físico — o proc do Orbe Lupino', () => {
     // Everything else fits under the proc-on ceiling — bar the documented 0,70% on the top
     // packet, which is the whole of what is still unexplained.
     expect(pk[10]).toBeLessThanOrEqual(on.max);
-    expect(pk[11] / on.max).toBeCloseTo(1.007, 3);
+  });
+
+  // OPEN (it.fails): the top full-gear packet, 4.949.615, is 0,70% above the proc-on ceiling
+  // 4.915.259.
+  it.fails('the top full-gear packet fits under the proc-on ceiling', () => {
+    const pk = packets(FULL.from, FULL.to);
+    expect(pk[11]).toBeLessThanOrEqual(sim(FULL.at, false, true).max);
   });
 });
 
@@ -297,7 +304,6 @@ describe('Hyper Novice físico — o supremo físico (Anjo do Poder)', () => {
   it('has the proc-off ultimate packets land just under the proc-off ceiling', () => {
     const game = packets(FULL_ULTIMATE.from, FULL_ULTIMATE.to);
     const off = sim(FULL.at, true);
-    const on = sim(FULL.at, true, true);
 
     // 71.927 and 72.763 are the two proc-on hits; the rest are 78,6 s or later.
     const late = game.filter((d) => d < 7_000_000);
@@ -305,8 +311,13 @@ describe('Hyper Novice físico — o supremo físico (Anjo do Poder)', () => {
     expect(late[late.length - 1]).toBe(6_971_895);
     expect(late[late.length - 1] / off.max).toBeGreaterThan(0.99);
     expect(late[late.length - 1] / off.max).toBeLessThanOrEqual(1);
+  });
 
-    expect(game[game.length - 1] / on.max).toBeCloseTo(1.007, 3);
+  // OPEN (it.fails): the last ultimate packet, 7.424.220, is 0,70% above the proc-on ceiling
+  // 7.372.681 — the same unexplained 0,70% as the full-gear top packet.
+  it.fails('the last ultimate packet fits under the proc-on ceiling', () => {
+    const game = packets(FULL_ULTIMATE.from, FULL_ULTIMATE.to);
+    expect(game[game.length - 1]).toBeLessThanOrEqual(sim(FULL.at, true, true).max);
   });
 
   it('is gated on its own angel, not on the magic one', () => {

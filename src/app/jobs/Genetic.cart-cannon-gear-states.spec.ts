@@ -256,47 +256,30 @@ describe('Bioquímico — a cadeia de dano, etapa por etapa, lida da própria gr
   });
 });
 
-describe('Bioquímico — o ATQ com arma, medido pacote a pacote (em aberto)', () => {
+describe('Bioquímico — o ATQ com arma, medido pacote a pacote', () => {
   /**
-   * ABERTO, e medido em vez de estimado. Every packet of state B inverts to **one** integer
-   * ATQ, so the recording hands over the server's own value fifteen times:
+   * FECHADO. Every packet of state B inverts to **one** integer ATQ, so the recording hands
+   * over the server's own value fifteen times:
    *
    *   servidor  728 729 730 731 737 738 740 740 746 748 749 752 753 755 755   (média 742,1)
-   *   motor     673 .. 716                                                     (média 694,5)
+   *   motor     723 .. 766                                                     (média 744,5)
    *
-   * The fixed part is not in question — state A proved it is 504 — so the difference sits
-   * with the weapon. **What it is, by measure:** a flat **+53 ± 2 de ATQ**, the same in
-   * state B (bare sword) and state C (full Nobre set) once each state is compared to the
-   * engine's own centre, and it does **not** widen the roll — the fifteen server values span
-   * 27 in B and 33 in C, which is the sword's ±21 through the 75% size penalty and nothing
-   * else (no random over-refine either, which the engine's ceiling still carries). Added as a
-   * mastery-stage constant it puts all thirty packets inside the roll with the mean on the
-   * centre, and breaks the gearless state by exactly the amount it adds: it exists with a
-   * weapon and not without one.
+   * Until the engine learned Treinamento de Espada this sat 47 below (673..716, 6,9% low)
+   * and was measured as a "flat +53 ± 2 of ATQ that needs a weapon to exist". It was the
+   * skill: GN_TRAINING_SWORD (2474), Nv 5 on this character, grants +10 ATQ per level with a
+   * sword or dagger — 50 — and the engine lost it twice over. The passive was named
+   * `Sword Mastery`, which resolves to the Swordman's SM_SWORD (id 2), so the level the
+   * replay recorded under 2474 was never read; and `Genetic.getMasteryAtk` never summed the
+   * `x_<arma>_atk` bonus of its own passive. The 3 left over is the sampling of fifteen
+   * draws against a ±21 roll, not a term.
    *
-   * O que já foi descartado, por medida:
+   * What the old hypotheses got wrong, kept so nobody spends the attempt again:
    *
-   *  - **a build e os itens**: os 115 campos da janela de status batem, peça a peça;
-   *  - **a razão e os +15% da espada**: o espaçamento dos pacotes os confirma sozinho;
-   *  - **qualquer termo proporcional à arma** — dobrar o bônus de status (`ATQ x FOR / 200`,
-   *    +71 antes da penalidade), metade do ATQ base, o refino em dobro: os três dão os mesmos
-   *    ~53 aqui, e os três estão descartados por `Biolo.cart-cannon-replay.spec.ts`, cuja
-   *    gravação do Alquimiro fecha os 24 pacotes com **nenhum** termo extra numa espada de
-   *    200 de ATQ e FOR 143 (onde valeriam +100 a +143). Dobrar o bônus de status ainda
-   *    quebra 135 testes de outras classes;
-   *  - **`range` +7**: fecha B e C e estraga o estado sem arma (teste abaixo);
-   *  - **a tabela de tamanho**: a largura da rolagem diz que os 75% estão aplicados, e sem
-   *    penalidade nenhuma o teto simulado (267) fica 16 acima do maior pacote com chance de
-   *    0,1% de não ser atingido em quinze;
-   *  - **elemento do alvo**: os quatro dummies são Neutro 1 na tabela de monstros do cliente.
-   *
-   * O que sobra, e não dá para separar com estes três arquivos: os ~50 são do tamanho da
-   * **Propulsão do Carrinho** (+50), que está ligada aqui e no Musty e desligada no Alquimiro
-   * — o único dos três sem resíduo. O Musty é compatível com um +50 escondido (a inversão dá
-   * +25 ± 12 nas unidades da arma, onde +50 de maestria vale +22), mas também é compatível com
-   * zero, porque o POD dele só existe no card. A gravação que decide é esta mesma personagem,
-   * espada equipada, **sem** Propulsão do Carrinho: se os +53 sumirem, o buff vale 50 sem arma
-   * e 100 com arma, e a mudança no motor é de uma linha.
+   *  - `range` +7 closed the armed states but broke the gearless one (test below): a term that
+   *    exists with a weapon and not without is a weapon skill, not the `range` stage;
+   *  - any term proportional to the weapon (double status bonus, half the base ATQ, double
+   *    refine) was already ruled out by `Biolo.cart-cannon-replay.spec.ts`, whose sword has
+   *    200 ATQ and STR 143 and closes with no extra term — a flat 50 is invisible there.
    */
   it('mede o ATQ que o servidor usou em cada pacote do estado com espada', () => {
     const doServidor = B.map((d) => atqDe(d, 0, 15));
@@ -304,58 +287,42 @@ describe('Bioquímico — o ATQ com arma, medido pacote a pacote (em aberto)', (
 
     const valores = doServidor.map((s) => s[0]).sort((a, b) => a - b);
     expect(valores).toEqual([728, 729, 730, 731, 737, 738, 740, 740, 746, 748, 749, 752, 753, 755, 755]);
-    expect(sim(ESPADA, CART_BOOST).atq).toEqual([673, 716]);
+    expect(sim(ESPADA, CART_BOOST).atq).toEqual([723, 766]);
     // The spread is the sword's own roll: ±21 x 75% is 31,5 wide, and fifteen draws cover 27.
     expect(valores[14] - valores[0]).toBe(27);
   });
 
-  it('fixa o resíduo em 6,9% nos dois estados com arma', () => {
-    expect(desvio(B, sim(ESPADA, CART_BOOST))).toBe(6.9);
-    expect(desvio(C, sim(COMPLETO, CART_BOOST))).toBe(6.9);
-    // E os trinta pacotes estão acima do teto simulado, então não é amostragem (§9).
-    expect(Math.min(...B)).toBeGreaterThan(sim(ESPADA, CART_BOOST).max);
-    expect(Math.min(...C)).toBeGreaterThan(sim(COMPLETO, CART_BOOST).max);
+  it('fecha os dois estados com arma: todos os pacotes dentro da rolagem, média no meio', () => {
+    for (const [pacotes, t] of [[B, ESPADA], [C, COMPLETO]] as [number[], number][]) {
+      const s = sim(t, CART_BOOST);
+      expect(pacotes.every((p) => p >= s.min && p <= s.max)).toBe(true);
+      expect(Math.abs(desvio(pacotes, s))).toBeLessThanOrEqual(0.5);
+    }
+    expect(desvio(B, sim(ESPADA, CART_BOOST))).toBe(-0.3);
+    expect(desvio(C, sim(COMPLETO, CART_BOOST))).toBe(0.5);
   });
 
-  /**
-   * The residual as a number, not a percentage: +53 of flat ATQ at the mastery stage closes
-   * both armed states — every packet inside the roll, mean within a percent of the engine's
-   * centre, which still carries the 0..16 over-refine the packets say is not there — and the
-   * gearless state, exact today, would go 10,5% high with it. A term that needs a weapon to
-   * exist.
-   */
-  it('vale +53 de ATQ plano, nos dois estados com arma e em nenhum sem arma', () => {
-    const MEDIDO = 53;
-    for (const [pacotes, t] of [[B, ESPADA], [C, COMPLETO]] as [number[], number][]) {
-      const s = sim(t, CART_BOOST, [], MEDIDO);
-      expect(pacotes.every((p) => p >= s.min && p <= s.max)).toBe(true);
-      expect(Math.abs(desvio(pacotes, s))).toBeLessThanOrEqual(0.8);
-    }
-    expect(sim(PELADO, CART_BOOST, [], MEDIDO).max).toBeGreaterThan(15_967 * 1.1); // recorded 15.967, exact without it
-    // The fifteen packets of state B pin it between 39 and 55: one point less than 39 and
-    // the largest packet is above the ceiling, one more than 55 and the smallest is below the
-    // floor (the ceiling still carries the 12 of over-refine the roll says is not there).
-    expect(B.every((p) => p <= sim(ESPADA, CART_BOOST, [], 38).max)).toBe(false);
-    expect(B.every((p) => p <= sim(ESPADA, CART_BOOST, [], 39).max)).toBe(true);
-    expect(B.every((p) => p >= sim(ESPADA, CART_BOOST, [], 55).min)).toBe(true);
-    expect(B.every((p) => p >= sim(ESPADA, CART_BOOST, [], 56).min)).toBe(false);
+  /** Treinamento de Espada Nv 5 is worth exactly 50 of mastery-stage ATQ with a sword, and nothing bare-handed. */
+  it('Treinamento de Espada vale +10 de ATQ por nível com a espada e nada sem arma', () => {
+    expect(SKILL_ID_BY_NAME['Training Sword']).toBe(2474);
+    // The old residual term, added on top of the skill, now overshoots the roll: the smallest
+    // packet is below the floor it would set.
+    expect(B.every((p) => p >= sim(ESPADA, CART_BOOST, [], 53).min)).toBe(false);
+    expect(sim(ESPADA, CART_BOOST, [], 53).atq[0] - sim(ESPADA, CART_BOOST).atq[0]).toBe(53);
+    expect(sim(PELADO, CART_BOOST).atq).toEqual([504, 504]);
   });
 
   /**
    * **E o que esta gravação derruba.** `Wanderer.replay.spec.ts` deixou em aberto a hipótese
-   * de faltarem "+7 a +8 pontos de Dano físico à distância" — a única chave que dava o mesmo
-   * número nas três caixas grandes daquele arquivo. Ela fecha as duas caixas com arma daqui
-   * também, e mesmo assim está errada: com +7 de `range` o estado **sem arma**, que hoje é
-   * exato até a unidade, passa a ficar 6,5% alto.
-   *
-   * Uma etapa que existe com arma e não existe sem ela não é a etapa `range`, e é por isso
-   * que o controle sem equipamento vale mais do que qualquer quantidade de pacotes com a
-   * build inteira. Fica como teste para que ninguém gaste a tentativa de novo.
+   * de faltarem "+7 a +8 pontos de Dano físico à distância". Com o Treinamento de Espada no
+   * lugar, `range` +7 deixa de fechar qualquer estado com arma (estoura os dois) e continua
+   * estragando o estado sem arma, que é exato até a unidade. Fica como teste para que
+   * ninguém gaste a tentativa de novo.
    */
-  it('range +7 fecha os estados com arma e quebra o estado sem arma', () => {
+  it('range +7 não fecha mais nada: estoura os estados com arma e quebra o sem arma', () => {
     const comRange = [{ range: 7 }];
-    expect(desvio(B, sim(ESPADA, CART_BOOST, comRange))).toBe(-0.1);
-    expect(desvio(C, sim(COMPLETO, CART_BOOST, comRange))).toBe(0.4);
+    expect(desvio(B, sim(ESPADA, CART_BOOST, comRange))).toBe(-6.8);
+    expect(desvio(C, sim(COMPLETO, CART_BOOST, comRange))).toBe(-5.5);
     expect(desvio(A, sim(PELADO, CART_BOOST, comRange))).toBe(-6.5);
   });
 });

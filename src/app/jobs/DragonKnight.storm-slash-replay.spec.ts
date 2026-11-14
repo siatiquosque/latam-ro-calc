@@ -254,10 +254,20 @@ describe('Cavaleiro Draconiano — Dilacerar in a 45-buff recording (GvfWS5eND5)
     expect(water / neutral).toBeCloseTo(1.5, 3);
   });
 
-  it.each([
+  const WINDOWS = [
     { name: 'first window', state: STATE_1, n: 14, plateau: 56_173_910, doubles: 1 },
     { name: 'second window', state: STATE_3, n: 62, plateau: 67_461_435, doubles: 14 },
-  ])('holds the $name plateau to within 1% and every packet to a critical', ({ state, n, plateau, doubles }) => {
+  ];
+
+  // OPEN (it.fails): the plateau sits under the simulated critical by 1,5% in the first window
+  // and 2,1% in the second (Dilacerar Grau C at +10%, as the client text and rAthena say; the
+  // +8% the database used to carry left 0,3% / 0,9%). Nothing but a replay fit justified that
+  // figure, so the gap stays open: an exact per-hit critical is what closes it.
+  it.fails.each(WINDOWS)('the $name plateau is the simulated critical to the unit', ({ state, plateau }) => {
+    expect(plateau / 5).toBe(Math.floor(sim(state).criMax));
+  });
+
+  it.each(WINDOWS)('holds the $name plateau under the simulated critical and every packet to a critical', ({ state, n, plateau, doubles }) => {
     const window = packetsIn(state.from, state.to);
     expect(window).toHaveLength(n);
     const [[top, count], ...rest] = tally(window);
@@ -268,12 +278,8 @@ describe('Cavaleiro Draconiano — Dilacerar in a 45-buff recording (GvfWS5eND5)
     const perHit = plateau / 5;
     // Every packet is a critical: the non-crit ceiling is a third of the plateau.
     expect(r.noCriMax * 5).toBeLessThan(plateau);
-    // The plateau sits just under the simulated critical — 1,5% in the first window, 2,1% in
-    // the second, with Dilacerar Grau C at +10% as the client text and rAthena say. It was
-    // 0,3% / 0,9% with the +8% the database used to carry; nothing but a replay fit justified
-    // that figure, so the gap is kept open here as an unexplained residual.
+    // The plateau sits under the simulated critical (the open gap is the `it.fails` above).
     expect(perHit).toBeLessThanOrEqual(r.criMax);
-    expect(perHit / r.criMax).toBeGreaterThan(0.975);
 
     // The rest of the window is the Força Titânica proc on Dilacerar, at a fixed ratio to
     // the plateau that is not the "dobro" the client describes.

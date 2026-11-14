@@ -95,6 +95,8 @@ export interface EquipmentSummaryModel {
   defPercent: number;
   softDef: number;
   softDefPercent: number;
+  /** % over the VIT part of DEF Leve only (VIT / 2), as Angelus does — not over AGI, level or flat DEF Leve. */
+  softDefVitPercent: number;
   mdef: number;
   mdefPercent: number;
   softMdef: number;
@@ -435,6 +437,8 @@ export interface EquipmentSummaryModel {
   forceCri?: number;
   magnumBreakPsedoBonus?: number;
   magnumBreakClearEDP?: number;
+  edpNoPoisonWeapon?: number;
+  edpWeaponOnly?: number;
   vctBySkill?: number;
   // [key: string]: number;
 }

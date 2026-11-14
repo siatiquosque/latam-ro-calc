@@ -21,7 +21,7 @@ const statKeys = [
   'magicHealHp', 'magicHealSp', 'hpRestoreOnKill', 'spRestoreOnKill', 'spCostPercent', 'noGemCost',
   'hpRegenPerSecond', 'spRegenPerSecond', 'petrificationResist', 'freezeResist',
   'p_monster', 'm_monster', 'submonster',
-  'def', 'defPercent', 'softDef', 'softDefPercent', 'mdef', 'mdefPercent', 'softMdef', 'softMdefPercent',
+  'def', 'defPercent', 'softDef', 'softDefPercent', 'softDefVitPercent', 'mdef', 'mdefPercent', 'softMdef', 'softMdefPercent',
   'aspd', 'aspdPercent', 'skillAspd', 'skillAspdPercent', 'decreaseSkillAspdPercent',
   'atk', 'x_atk', 'cannonballAtk', 'atkPercent', 'matk', 'matkPercent', 'allStatus',
   'str', 'int', 'dex', 'luk', 'vit', 'agi', 'allTrait', 'pAtk', 'sMatk',

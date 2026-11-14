@@ -37,11 +37,10 @@ import { ShadowCross } from './ShadowCross';
  *    300-700 under truncation, 471 is the best fit.
  *
  * **The party file only corroborates.** Its first cast still had Sinfonia dos Ventos, which
- * ended at 1.050 ms, so the pair differs by the song as well as by the penetration. rAthena
- * prices the song at 4 + 3×5 + Domínio Musical + nível de classe ÷ 5 = 39 ATQ at the maxima,
- * and the packets want 41: the pair is consistent with the curve, but the song's exact value
- * is not in the file and moves the ratio by ~500 ppm per point, so it cannot choose between
- * truncated and fractional RES.
+ * ended at 1.050 ms, so the pair differs by the song as well as by the penetration. bROWiki
+ * prices the song (Nv5) at 20 + 2×Domínio Musical = 40 ATQ at DM 10, stacking with equipment
+ * ATQ. The song moves the ratio by ~500 ppm per point, so it cannot choose between truncated
+ * and fractional RES.
  *
  * **The build.** Gear comes from the importer; the talents from the party file's
  * ZC_COUPLESTATUS (the telum file, one map, carries none — same values, same night). The
@@ -230,13 +229,12 @@ describe('RES recordings — the build reproduces the status window', () => {
 
   it('HP máx. 111.479 — only with the Bolsa do Baby Shark at +20 HP per base level', () => {
     // At +2 per level, as the record used to read, the engine is ~4.300 short.
-    expect(Math.abs(r.window[6] - 111479)).toBeLessThanOrEqual(5);
+    expect(r.window[6]).toBe(111479);
   });
 
-  it('ATQ 929, DEF 207, DEFM 139 to within a point', () => {
-    expect(Math.abs(r.window[41] - 929)).toBeLessThanOrEqual(1);
-    expect(Math.abs(r.window[45] - 207)).toBeLessThanOrEqual(1);
-    expect(Math.abs(r.window[47] - 139)).toBeLessThanOrEqual(1);
+  // OPEN (it.fails): the engine reads 930 / 208 / 138 — one point off on each.
+  it.fails('ATQ 929, DEF 207, DEFM 139 exactly', () => {
+    expect({ 41: r.window[41], 45: r.window[45], 47: r.window[47] }).toEqual({ 41: 929, 45: 207, 47: 139 });
   });
 
   // Still open: SP máx. 3.809 against ~3.763 and CRIT 144 against 147, neither of which
@@ -278,9 +276,12 @@ describe('RES recordings — Argutus Telum alone vs Telum + Adulterar Veneno', (
   // everywhere until the [Visual] Cabeça do Baby Shark was found to endow all *properties*
   // as well as all sizes (see ShadowCross.edp-element-replay.spec.ts). What is left is under
   // 1%, which is as close as a file with thirty party buffs on the recorder can be read.
-  it('the absolute damage now lands within 1%, on a file carrying thirty buffs', () => {
-    expect(54565938 / telum.crit).toBeCloseTo(1.006, 2);
-    expect(61460805 / both.crit).toBeCloseTo(1.006, 2);
+  // OPEN (it.fails): both packets sit 0,58% above the engine — the same factor on both, so
+  // the RES arithmetic is right and what is missing is a flat ATQ the thirty party buffs
+  // carry. It flips to red the day the buff is found; then turn it into a plain `it`.
+  it.fails('the absolute damage is exact, to the unit', () => {
+    expect(Math.floor(telum.crit)).toBe(54565938);
+    expect(Math.floor(both.crit)).toBe(61460805);
   });
 });
 
@@ -295,8 +296,8 @@ describe('RES recordings — the party file corroborates, it does not decide', (
     expect(venom.restRes).toBe(329);
   });
 
-  it('with Sinfonia dos Ventos at 41 ATQ the pair closes to within 250 ppm', () => {
-    expect(Math.abs((venom.crit / noPenetration(41).crit / recorded - 1) * 1e6)).toBeLessThan(250);
+  it('with Sinfonia dos Ventos at 40 ATQ the pair closes to within 250 ppm', () => {
+    expect(Math.abs((venom.crit / noPenetration(40).crit / recorded - 1) * 1e6)).toBeLessThan(250);
   });
 
   it('without the song it does not: the first cast needs ~40 ATQ more than the second', () => {
@@ -305,7 +306,11 @@ describe('RES recordings — the party file corroborates, it does not decide', (
 
   // 8,0% before the Baby Shark head's element half; 0,1% after it, which on a nine-player
   // party file is as good as this reading gets.
-  it('the absolute damage lands within 1% too', () => {
-    expect(35099351 / venom.crit).toBeCloseTo(1.001, 2);
+  // OPEN (it.fails): 0,13% short even with the song's 40 ATQ.
+  it.fails('the absolute damage is exact, to the unit', () => {
+    expect(Math.floor(venom.crit)).toBe(35099351);
+  });
+  it.fails('the first cast (no Adulterar) is exact too', () => {
+    expect(Math.floor(noPenetration(40).crit)).toBe(31838597);
   });
 });

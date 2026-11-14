@@ -1062,7 +1062,7 @@
       "reliability": "guaranteed",
       "status": "feasible",
       "constraintsMet": true,
-      "worstMargin": 0.008307,
+      "worstMargin": 0.008335,
       "piecesChanged": [
         "armor",
         "garment",

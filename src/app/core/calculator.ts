@@ -1970,10 +1970,10 @@ export class Calculator {
    *  run them a second time with a ticked proc's bonuses folded in (see effectedState). */
   private computeDefenses(bonus: EquipmentSummaryModel, status: StatusSummary): DefenseSummary {
     const { level } = this.model;
-    const { def = 0, defPercent = 0, softDef = 0, softDefPercent = 0, res = 0, mres = 0 } = bonus;
+    const { def = 0, defPercent = 0, softDef = 0, softDefPercent = 0, softDefVitPercent = 0, res = 0, mres = 0 } = bonus;
     const { totalVit, totalAgi, totalSta, totalWis } = status;
 
-    const rawSoftDef = floor(totalVit / 2 + totalAgi / 5 + level / 2);
+    const rawSoftDef = floor((totalVit / 2) * this.toPercent(100 + softDefVitPercent) + totalAgi / 5 + level / 2);
     const finalSoftDef = floor((rawSoftDef + softDef) * this.toPercent(100 + softDefPercent));
 
     const { headUpperRefine, armorRefine, shieldRefine, garmentRefine, bootRefine } = this.model;

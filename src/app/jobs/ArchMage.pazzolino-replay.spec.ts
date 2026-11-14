@@ -62,7 +62,9 @@ describe('Magus ground spells — packets, not displayed white hit labels', () =
       traits: { pow: 0, sta: 39, wis: 39, spl: 100, con: 0, crt: 0 } });
   });
 
-  it.each([
+  // OPEN (it.fails): each recorded packet sits 0,001–0,004% above the engine's ceiling
+  // (e.g. Tornado Storm 3.687.935 vs 3.687.892); turn into plain `it.each` once it closes.
+  it.fails.each([
     { name: 'Tornado Storm', id: 5227, ticks: 10, displayed: 1, damage: 3_687_935 },
     { name: 'Mystery Illusion', id: 5217, ticks: 13, displayed: 1, damage: 8_883_008 },
     { name: 'Floral Flare Road', id: 5229, ticks: 10, displayed: 2, damage: 5_056_160 },
@@ -74,7 +76,7 @@ describe('Magus ground spells — packets, not displayed white hit labels', () =
     const calculated = sim(`${name}==5`);
     expect(calculated.hits).toBe(ticks);
     expect(damage).toBeGreaterThanOrEqual(calculated.min);
-    expect(damage / calculated.max).toBeLessThan(1.00004);
+    expect(damage).toBeLessThanOrEqual(calculated.max);
   });
 
   it('also counts Stratum Tremor as ten 0.4-second ticks over four seconds', () => {
@@ -121,17 +123,18 @@ describe('Flecha Escarlate — separate arrow and explosion packets', () => {
     expect(states).toEqual([[5_710_489, 8_030_386], [5_710_489, 16_060_772], [11_421_239, 32_122_256]]);
   });
 
-  it('matches the direct arrow closely and makes Climax double only the explosion', () => {
+  // OPEN (it.fails): Crimson Arrow max reads 5.710.409 against the recorded 5.710.489 (−80).
+  it.fails('matches the direct arrow exactly and makes Climax double only the explosion', () => {
     const plain = sim('Crimson Arrow==5');
     const climax = sim('Crimson Arrow==5', { ...ACTIVES, Climax: 4 });
     expect(plain.hits).toBe(1);
-    expect(Math.abs(plain.max - 5_710_489)).toBeLessThan(100);
+    expect(plain.max).toBe(5_710_489);
     expect(climax.max).toBe(plain.max);
     expect(climax.explosion / plain.explosion).toBeCloseTo(2, 3);
     expect(plain.dpsInput).toBe(plain.max + plain.explosion);
     expect(climax.dpsInput).toBe(climax.max + climax.explosion);
-    expect(Math.abs(plain.explosion - 8_030_386)).toBeLessThan(150);
-    expect(Math.abs(climax.explosion - 16_060_772)).toBeLessThan(300);
+    expect(plain.explosion).toBe(8_030_386);
+    expect(climax.explosion).toBe(16_060_772);
   });
 
   it('Pazzolino screenshot confirms the same explosion-to-arrow ratio on a second damage state', () => {
