@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { decodeReplay } from 'rrfparser';
-import { ElementType } from 'src/app/constants';
 import { JobBuffs } from 'src/app/constants/job-buffs';
 import { Calculator } from 'src/app/core/calculator';
 import { CalculatorController, collectBuffBonuses, collectConsumables } from 'src/app/core/calculator-controller';
