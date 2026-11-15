@@ -81,7 +81,7 @@ import { MonsterModel } from '../../app/models/monster.model';
 import { BETELGEUSE_HP_OPTIONS, normalizeBetelgeuseHp, withBetelgeuseHp } from '../../app/constants/betelgeuse-hp';
 import { BaseStateCalculator } from 'src/app/core/base-state-calculator';
 import { Calculator } from 'src/app/core/calculator';
-import { OFF_HAND_RIVAL, OffHandSlot, resolveOffHandEviction } from 'src/app/core/off-hand-slots';
+import { OFF_HAND_NEEDS_WEAPON, OFF_HAND_RIVAL, OffHandSlot, resolveOffHandEviction } from 'src/app/core/off-hand-slots';
 import { applyGuaranaCandy, CalcChainInput, CalculatorController, collectAspdPotionSources, collectBuffBonuses, collectChanceSources, collectConsumables, withoutWeaponlessTalismans } from 'src/app/core/calculator-controller';
 import { customOptionScripts, ensureCustomAttachment } from 'src/app/core/custom-attachments';
 import { CalcStorage } from 'src/app/core/calc-storage';
@@ -95,7 +95,7 @@ import { canUsedByClass } from 'src/app/utils/can-used-by-class';
 import { stackRange } from 'src/app/utils/skill-stack';
 import { SLOTS_BY_KEY } from 'src/app/app-config/equipment-slots';
 import { SlotListBag } from '../../app/layout/pages/ro-calculator/equipment-grid/slot-list-bag.model';
-import { compactRotationForShare, defaultAtkSkill, firstRealSkill, isBasicAttack, isOffensiveSkill, pruneRotationForClass, splitSkillValue } from 'src/app/core/rotation';
+import { compactRotationForShare, defaultAtkSkill, findRotationSkill, firstRealSkill, isBasicAttack, isOffensiveSkill, pruneRotationForClass, splitSkillValue } from 'src/app/core/rotation';
 import { MAX_ROTATION_TABS, activeRotationTab, addRotationTab, mapRotationTabs, readRotationTabs, removeRotationTab, selectRotationTab, syncRotationTabs } from 'src/app/core/rotation-tabs';
 import { RotationScheduleStep } from 'src/app/core/rotation-schedule';
 import { optimizeRotation } from 'src/app/core/rotation-optimize';
@@ -667,12 +667,16 @@ export class CalculatorSession extends Store<number> {
    * build's weapon loaded, so `hiddenMap.shield` is already its verdict, settled by the
    * debounced item pass; the compared weapon never passes through a `Weapon`, so the
    * screen asks the item itself.
+   *
+   * An empty main hand frees the off hand rather than taking it: `isAllowShield()` has
+   * always said yes to a build with no weapon, and the engine counts a shield equipped on
+   * one. Answering no here was what kept the shield card off the screen the picker opens
+   * in (card JyzsGnX6LBTsVMnCW4d2).
    */
   private weaponFreesOffHand(side: 'main' | 'compare'): boolean {
-    const weaponId = this.wears(side, ItemTypeEnum.weapon);
-    if (!weaponId) return false;
+    if (side === 'main') return !this.hiddenMap.shield;
 
-    return side === 'main' ? !this.hiddenMap.shield : itemAllowsShield(this.items?.[weaponId]);
+    return itemAllowsShield(this.items?.[this.wears(side, ItemTypeEnum.weapon)]);
   }
 
   /**
@@ -692,6 +696,7 @@ export class CalculatorSession extends Store<number> {
   private isOffHandShown(side: 'main' | 'compare', slot: OffHandSlot): boolean {
     if (side === 'compare' && !this.isEnableCompare) return false;
     if (slot === ItemTypeEnum.leftWeapon && !this.isAllowLeftWeaponByClass) return false;
+    if (OFF_HAND_NEEDS_WEAPON[slot] && !this.wears(side, ItemTypeEnum.weapon)) return false;
 
     return this.weaponFreesOffHand(side) && !this.wears(side, OFF_HAND_RIVAL[slot]);
   }
@@ -711,6 +716,20 @@ export class CalculatorSession extends Store<number> {
 
   get isCompareLeftWeaponShown(): boolean {
     return this.isOffHandShown('compare', ItemTypeEnum.leftWeapon);
+  }
+
+  /**
+   * Whether the shield card stays on screen only to say why the main build cannot fill it:
+   * its weapon takes both hands.
+   *
+   * A two-handed weapon empties the shield and used to take the card with it, which read
+   * as the slot not existing at all — which is how the board filed it ("falta colocar o
+   * escudo", card JyzsGnX6LBTsVMnCW4d2). The card stays and the grid explains. The rival
+   * holding the hand is not this: that one the user can simply take off, and the row it
+   * belongs to is already on screen.
+   */
+  get isShieldBlockedByWeapon(): boolean {
+    return !!this.model?.[ItemTypeEnum.weapon] && !this.weaponFreesOffHand('main');
   }
 
   /**
@@ -1422,13 +1441,17 @@ await ((_event?: unknown) => {
     for (const [index, value] of (this.model.rotation ?? []).entries()) {
       if (isBasicAttack(value)) continue;
       const { name, level } = splitSkillValue(value);
+      const skill = findRotationSkill(this.atkSkills, value);
+      // The engine keys `skillStacks` by the catalog entry's own `name`, which is not
+      // always the name in front of `==` — see findRotationSkill.
+      const stackKey = skill?.name ?? name;
       const stack = this.model.rotationStacks?.[index];
       // Keyed on the count the engine will actually use, not on what was saved: a tile
       // added today carries the default as a concrete number while one restored from a
       // token carries none, and a count saved at Nv5 clamps down at Nv1 — all of which
       // reach the same solve.
-      const { count } = stackRange(this.atkSkills.find((entry) => entry.name === name), Number(level) || 0,
-        Number.isFinite(stack) ? stack : originalStacks?.[name]);
+      const { count } = stackRange(skill, Number(level) || 0,
+        Number.isFinite(stack) ? stack : originalStacks?.[stackKey]);
       const cacheKey = `${value}:${count}`;
       if (solved.has(cacheKey)) {
         const cached = solved.get(cacheKey);
@@ -1437,11 +1460,16 @@ await ((_event?: unknown) => {
         continue;
       }
       calc.setSkillStacks(Number.isFinite(stack)
-        ? { ...(originalStacks ?? {}), [name]: stack }
+        ? { ...(originalStacks ?? {}), [stackKey]: stack }
         : originalStacks);
       const summary = this.controller.solveSkill(calc, input, value).getTotalSummary();
       // Solved here, on the pass that has the calculator on this very skill: a proc that
       // fires on using it is priced off the same state the tile itself reports.
+      //
+      // Keyed on the value's own name, deliberately, rather than on `stackKey`: a row
+      // that is the second half of one cast then fires no procs of its own. Chuva de
+      // Meteoritos' explosion is not a second use of the skill, so pricing 5455's
+      // skill-use procs on both of its rows would charge one cast twice.
       const casts = rotationAutoCasts({ calc, summary, triggerSkillId: SKILL_ID_BY_NAME[name] ?? 0 });
       summaryByIndex.set(index, summary);
       autoCastsByIndex.set(index, casts);
@@ -1559,8 +1587,9 @@ await ((_event?: unknown) => {
   }
 
   onSkillStackChange(change: { index: number; stack: number }) {
-    const { name, level } = splitSkillValue(this.model.rotation?.[change.index] ?? '');
-    const skill = this.atkSkills.find((entry) => entry.name === name);
+    const value = this.model.rotation?.[change.index] ?? '';
+    const { level } = splitSkillValue(value);
+    const skill = findRotationSkill(this.atkSkills, value);
     if (!skill || !Number.isInteger(change.stack)) return;
     // Clamped at this tile's own level: a ground skill scatters more hits the higher it
     // is cast, so the bound is read the way the row's picker reads it.
@@ -1782,6 +1811,12 @@ await ((_event?: unknown) => {
    * this just wires the pure builders to the bound view fields.
    */
   private applySummaryTables(): void {
+    // Nothing has been solved yet, so there is nothing to shape and every builder below
+    // would index an undefined summary. An item pass that clears a slot and bails reaches
+    // here before the first calculation — booting a preset whose two-handed weapon evicts
+    // its own shield is the one the board found (card JyzsGnX6LBTsVMnCW4d2).
+    if (!this.totalSummary) return;
+
     // While comparing, feed the compared build's summary so each table row carries a
     // `*2` value and the misc-detail template can render the "main → simulado" arrow.
     const cmp = this.isComparing ? this.totalSummary2 : undefined;
@@ -3914,6 +3949,30 @@ await ((_event?: unknown) => {
 
   onConsumableChange() {
     this.updateItemEvent.next(1);
+  }
+
+  /**
+   * The stat foods chosen for one stat (the stick and/or the dish of `consumableList2[index]`).
+   *
+   * `model.consumables2` is a flat set of food ids rather than one entry per stat, because
+   * a stick and a dish of the same stat are different in-game buffs and are eaten together.
+   * The per-stat controls read and write their own slice of that set.
+   */
+  statFoodSelection(index: number): number[] {
+    return this.statFoodIds(index).filter((id) => this.model.consumables2.includes(id));
+  }
+
+  setStatFoodSelection(index: number, ids: number[]) {
+    const group = this.statFoodIds(index);
+    const picked = ids ?? [];
+    this.model.consumables2 = [
+      ...this.model.consumables2.filter((id) => !group.includes(id)),
+      ...group.filter((id) => picked.includes(id)),
+    ];
+  }
+
+  private statFoodIds(index: number): number[] {
+    return (this.consumableList2[index] ?? []).map((option) => Number(option.value));
   }
 
   onSkillClassChange(i?: number) {

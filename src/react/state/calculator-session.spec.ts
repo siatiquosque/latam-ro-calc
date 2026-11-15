@@ -149,6 +149,26 @@ describe('plain calculator session', () => {
     expect(session.totalSummary.monster.spawn).toBe('jor_back2,jor_back3');
     session.dispose();
   });
+
+  // Board card EaFyaPWUTldpRPFX7YMs: the stat-food picker holds a set of ids, so one stat's
+  // control must write its own two foods and leave every other stat's alone.
+  it('keeps a stat’s stick and dish together without disturbing the other stats', () => {
+    const { session } = makeSession();
+    session.model.consumables2 = [12431];  // Carne ao Vinho, the VIT dish
+    session.setStatFoodSelection(0, [14616, 12429]);  // Palitos de FOR + Churrasco de Selvagem
+    expect(session.statFoodSelection(0)).toEqual([14616, 12429]);
+    expect(session.model.consumables2).toEqual([12431, 14616, 12429]);
+
+    session.setStatFoodSelection(0, [12429]);
+    expect(session.statFoodSelection(0)).toEqual([12429]);
+    expect(session.model.consumables2).toEqual([12431, 12429]);
+
+    session.setStatFoodSelection(0, []);
+    expect(session.statFoodSelection(0)).toEqual([]);
+    expect(session.model.consumables2).toEqual([12431]);
+    expect(session.statFoodSelection(2)).toEqual([12431]);
+  });
+
   it('restores Algoz with base 99, every job through 70 and named Sonic Blow controls', async () => {
     const { session, storage } = makeSession();
     storage.setItem('ro-set', JSON.stringify({ class: 4013, level: 200, jobLevel: 68, str: 130, pow: 50, weapon: 1250,
@@ -274,6 +294,71 @@ describe('plain calculator session', () => {
     // Uma arma de duas mãos dos dois lados fecha a linha de novo.
     session.model2 = { rawOptionTxts: [], weapon: 2019 };
     expect(session.isCompareShieldShown).toBe(false);
+    session.dispose();
+  });
+
+  /**
+   * Card `JyzsGnX6LBTsVMnCW4d2`: "falta colocar o escudo". The slot was there all along —
+   * it was the empty main hand that hid it, because the row asked for a weapon before it
+   * would grant the hand. A shield needs no weapon: `isAllowShield()` has always said yes
+   * to a build with nothing equipped, and the engine counts a shield worn on one. The
+   * off-hand *weapon* keeps that term, because a second weapon does need a first.
+   */
+  it('offers the shield with no weapon equipped, and still asks the off-hand weapon for one', async () => {
+    const { session, storage } = makeSession();
+    // 4254 is the Shadow Cross: a class that dual wields, so both rows are in play.
+    storage.setItem('ro-set', JSON.stringify({ class: 4254, level: 200, jobLevel: 1 }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.model.weapon).toBeFalsy();
+    expect(session.hiddenMap.shield).toBe(false);
+    expect(session.isShieldShown).toBe(true);
+    expect(session.isLeftWeaponShown).toBe(false);
+    session.dispose();
+  });
+
+  /**
+   * The class rule and the weapon rule are separate: a Shadow Cross may put a weapon in
+   * the off hand, and a katar still takes both of its hands.
+   */
+  it('denies the shield to a dual-wielding class holding a katar', async () => {
+    const KATAR = 1250, SHIELD = 2101;
+    const { session, storage } = makeSession();
+    storage.setItem('monster', '1038');
+    storage.setItem('ro-set', JSON.stringify({ class: 4254, level: 200, jobLevel: 1, weapon: KATAR, shield: SHIELD }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.isAllowLeftWeaponByClass).toBe(true);
+    expect(session.hiddenMap.shield).toBe(true);
+    expect(session.isShieldShown).toBe(false);
+    // Rule three of the card: the shield does not quietly stay on a two-handed build.
+    expect(session.model.shield).toBeFalsy();
+    session.dispose();
+  });
+
+  /**
+   * Every firearm takes both hands, the Revólver included — the one the board's screenshot
+   * caught still offering a shield. rAthena files all five as `Both_Hand` in
+   * `db/re/item_db_equip.yml`.
+   */
+  it.each([
+    ['revólver', 13100],
+    ['rifle', 13150],
+    ['metralhadora', 28225],
+    ['espingarda', 13154],
+    ['lança-granadas', 28226],
+  ] as const)('denies the Insurgente’s shield with a %s', async (_name, weapon) => {
+    const { session, storage } = makeSession();
+    storage.setItem('monster', '1038');
+    storage.setItem('ro-set', JSON.stringify({ class: 4215, level: 200, jobLevel: 1, weapon, shield: 2101 }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.hiddenMap.shield).toBe(true);
+    expect(session.isShieldShown).toBe(false);
+    expect(session.model.shield).toBeFalsy();
     session.dispose();
   });
   /**
@@ -690,6 +775,76 @@ describe('rotation tabs', () => {
   });
 });
 
+/**
+ * The Acertos a rotation row keeps, through the real session.
+ *
+ * A catalog entry's `name` is the engine's key and several entries can share it, told
+ * apart only by `value`: Chuva de Meteoritos ships as two rows, and the explosion's value
+ * is "Meteor Storm Buster (Explosão)==10" on an entry whose `name` is plain "Meteor Storm
+ * Buster". Resolving that row by the name in front of `==` found nothing, and finding
+ * nothing is indistinguishable from "this skill has no counter", so the picker offered
+ * 1..6 and then dropped every pick above 1 — card ArW4NZ4HUERKHTYBeksi, reported by
+ * Frimel. Both rows are checked, so the next by-name shortcut fails on the one that
+ * already worked too.
+ */
+describe('the Acertos a rotation row keeps', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  /** Hiperaprendiz (4307) with one Chuva de Meteoritos row, at the level asked for. */
+  async function booted(value: string) {
+    const made = makeSession();
+    made.storage.setItem('ro-set', JSON.stringify({ class: 4307, level: 250, jobLevel: 50,
+      selectedAtkSkill: value, rotation: [value] }));
+    made.session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+    made.session.viewReady();
+    await vi.advanceTimersByTimeAsync(300);
+    return made;
+  }
+
+  const ROWS = [
+    { row: 'queda', skill: 'Meteor Storm Buster' },
+    { row: 'explosão', skill: 'Meteor Storm Buster (Explosão)' },
+  ];
+
+  // Nv10 offers six meteoritos and Nv4 four, so the pick is exercised at two different
+  // ceilings rather than only at the top one. Both are written out rather than computed:
+  // restating the engine's own rule here would make this spec follow a wrong rule instead
+  // of catching it, and the ceiling has its own pin against the client's table in
+  // scattered-hits.spec.ts.
+  describe.each(ROWS)('$row', ({ skill }) => {
+    it.each([[10, 3, [1, 2, 3, 4, 5, 6]], [4, 2, [1, 2, 3, 4]]] as const)(
+      'keeps the pick the player made at Nv%i', async (level, pick, offered) => {
+        const { session } = await booted(`${skill}==${level}`);
+
+        expect(session.rotationView?.entries[0].stackOptions.map(option => option.value)).toEqual([...offered]);
+
+        session.onSkillStackChange({ index: 0, stack: pick });
+        await vi.advanceTimersByTimeAsync(300);
+
+        expect(session.model.rotationStacks?.[0]).toBe(pick);
+        expect(session.rotationView?.entries[0].stackCount).toBe(pick);
+
+        session.dispose();
+      });
+
+    it('prices every meteorito the player picked, not just the first', async () => {
+      const { session } = await booted(`${skill}==10`);
+      const one = session.rotationView!.entries[0].damage;
+
+      session.onSkillStackChange({ index: 0, stack: 3 });
+      await vi.advanceTimersByTimeAsync(300);
+
+      // Each meteorito is its own packet against the target's DEFM, so three of them are
+      // three times one — the picker is worth nothing if the damage does not follow it.
+      expect(one).toBeGreaterThan(0);
+      expect(session.rotationView!.entries[0].damage).toBe(one * 3);
+
+      session.dispose();
+    });
+  });
+});
 
 /**
  * Saving, through the real session. "Salvar" forks into substituir / nova simulação once
