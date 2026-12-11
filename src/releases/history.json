@@ -1,5 +1,18 @@
 [
   {
+    "v": "0.1.241-beta",
+    "date": "11-12-2026",
+    "logs": [
+      "Os Disfarces (pergaminhos de transformação) também podem ser usados nas builds do MCP, como consumíveis, com os mesmos bônus da calculadora."
+    ],
+    "logs_es": [
+      "Los pergaminos de transformación también se pueden usar en las builds del MCP, como consumibles, con los mismos bonos de la calculadora."
+    ],
+    "logs_en": [
+      "The transformation scrolls can also be used in MCP builds, as consumables, with the same bonuses as the calculator."
+    ]
+  },
+  {
     "v": "0.1.240-beta",
     "date": "11-12-2026",
     "logs": [
