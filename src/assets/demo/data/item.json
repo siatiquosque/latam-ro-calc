@@ -396030,5 +396030,244 @@
       "all"
     ],
     "script": {}
+  },
+  "12658": {
+    "id": 12658,
+    "aegisName": "Trans_Scroll_Devi",
+    "name": "Transformation Scroll (Deviruchi)",
+    "unidName": "Transformation Scroll (Deviruchi)",
+    "resName": "Trans_Scroll_Devi",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "hit": [
+        "5"
+      ],
+      "aspd": [
+        "1"
+      ]
+    }
+  },
+  "12661": {
+    "id": 12661,
+    "aegisName": "Trans_Scroll_Marduk",
+    "name": "Transformation Scroll (Marduk)",
+    "unidName": "Transformation Scroll (Marduk)",
+    "resName": "Trans_Scroll_Marduk",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "matk": [
+        "25"
+      ]
+    }
+  },
+  "12662": {
+    "id": 12662,
+    "aegisName": "Trans_Scroll_Banshee",
+    "name": "Transformation Scroll (Banshee)",
+    "unidName": "Transformation Scroll (Banshee)",
+    "resName": "Trans_Scroll_Banshee",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "matk": [
+        "25"
+      ]
+    }
+  },
+  "12663": {
+    "id": 12663,
+    "aegisName": "201205_cash_Trans_Scroll_Poring",
+    "name": "Transformation Scroll (Poring)",
+    "unidName": "Transformation Scroll (Poring)",
+    "resName": "201205_cash_Trans_Scroll_Poring",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "criDmg": [
+        "5"
+      ]
+    }
+  },
+  "22750": {
+    "id": 22750,
+    "aegisName": "낡은마법진",
+    "name": "Scaraba Trans. Scroll",
+    "unidName": "Scaraba Trans. Scroll",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "hit": [
+        "10"
+      ],
+      "aspd": [
+        "2"
+      ]
+    }
+  },
+  "22751": {
+    "id": 22751,
+    "aegisName": "낡은마법진",
+    "name": "Transformation Scroll (Wanderer)",
+    "unidName": "Transformation Scroll (Wanderer)",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "hit": [
+        "10"
+      ],
+      "aspd": [
+        "2"
+      ]
+    }
+  },
+  "22752": {
+    "id": 22752,
+    "aegisName": "낡은마법진",
+    "name": "Transformation Scroll (Gazeti)",
+    "unidName": "Transformation Scroll (Gazeti)",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "range": [
+        "30"
+      ]
+    }
+  },
+  "22753": {
+    "id": 22753,
+    "aegisName": "낡은마법진",
+    "name": "Transformation Scroll (Kobold Archer)",
+    "unidName": "Transformation Scroll (Kobold Archer)",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "range": [
+        "30"
+      ]
+    }
+  },
+  "22754": {
+    "id": 22754,
+    "aegisName": "낡은마법진",
+    "name": "Transformation Scroll (Necromancer)",
+    "unidName": "Transformation Scroll (Necromancer)",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "matk": [
+        "50"
+      ]
+    }
+  },
+  "22755": {
+    "id": 22755,
+    "aegisName": "낡은마법진",
+    "name": "Transformation Scroll (Wind Ghost)",
+    "unidName": "Transformation Scroll (Wind Ghost)",
+    "resName": "낡은마법진",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3333,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 1,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "script": {
+      "matk": [
+        "50"
+      ]
+    }
   }
 }

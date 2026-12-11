@@ -23,6 +23,11 @@ type ConsumableId = number;
  *  Battle Pill (12791) so the two don't stack. */
 const SUPERIOR_BATTLE_PILL = 12792;
 const REGULAR_BATTLE_PILL = 12791;
+/** Transformation scrolls (Disfarce de ...). The client runs them all on one status
+ *  (SC_MONSTER_TRANSFORM), so reading a second one replaces the first. */
+export const TRANSFORMATION_SCROLL_IDS: ReadonlySet<number> = new Set([
+  12658, 12661, 12662, 12663, 22750, 22751, 22752, 22753, 22754, 22755,
+]);
 /** HP Increase Potion (L) — consumed flag is needed by the HP/SP step. */
 const HP_INCREASE_POTION_L = 12424;
 const SP_INCREASE_POTION_L = 12427;
@@ -52,8 +57,12 @@ export function collectConsumables(
   const usedSupBattlePill = consumables.includes(SUPERIOR_BATTLE_PILL);
   const usedHpL = consumables.includes(HP_INCREASE_POTION_L);
 
+  const lastScroll = consumables.filter((id) => TRANSFORMATION_SCROLL_IDS.has(id)).at(-1);
+
   const ids = [...consumables, ...(model.consumables2 ?? []), ...(model.aspdPotions ?? [])]
     .filter(Boolean)
+    // only the last transformation scroll picked is active
+    .filter((id: ConsumableId) => !TRANSFORMATION_SCROLL_IDS.has(id) || id === lastScroll)
     // when the superior pill is on, drop the regular pill so they don't stack
     .filter((id: ConsumableId) => !usedSupBattlePill || id !== REGULAR_BATTLE_PILL);
 

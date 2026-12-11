@@ -53,6 +53,14 @@ describe('collectConsumables', () => {
     expect(sel.sources).toEqual({ consumable_14616: { str: 15 }, consumable_12429: { str: 20 } });
   });
 
+  // The client runs every Disfarce on SC_MONSTER_TRANSFORM, so a second one replaces the first.
+  it('keeps only the last transformation scroll picked', () => {
+    const scrolls = { 22752: { script: { range: ['30'] } }, 22754: { script: { matk: ['50'] } } } as Record<number, { script?: any }>;
+    const sel = collectConsumables({ consumables: [22752, 22754], consumables2: [], aspdPotions: [] }, scrolls);
+    expect(sel.scripts).toEqual([{ matk: ['50'] }]);
+    expect(sel.sources).toEqual({ consumable_22754: { matk: 50 } });
+  });
+
   it('ignores falsy ids and tolerates missing arrays', () => {
     const sel = collectConsumables({ consumables: [0, 100] as any, consumables2: undefined as any, aspdPotions: undefined as any }, items);
     expect(sel.scripts).toEqual(['a']);
