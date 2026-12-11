@@ -1,0 +1,8 @@
+✓ Lockfile passes supply-chain policies (verified 40d ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +1
++
+Error:   × installing dependencies
+  ╰─▶ Failed to create directory at "D:\\Developer\\latam-ro-calc-sync\
+      \node_modules": workspace hoist directory is not a real directory
+

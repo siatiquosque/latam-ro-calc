@@ -2,7 +2,9 @@
 
 import { strictShape } from '../engine/strict-object';
 import { z } from 'zod';
+import { MAX_RELIEVE_LEVEL } from 'src/app/constants/monster-relieve';
 import { CompareState } from 'src/app/core/compare-state';
+import { ShareBattle } from 'src/app/core/share-codec';
 import { collectConsumables } from 'src/app/core/calculator-controller';
 import { round } from 'src/app/utils';
 import { Dataset } from '../data/dataset';
@@ -27,7 +29,10 @@ import { introducesHeadConflict } from '../engine/validate';
 import { createBuildContext } from './context';
 
 // A bare id is the common slip; read it as the monster it names.
-export const targetSchema = z.preprocess((value) => (typeof value === 'number' ? { monsterId: value } : value), strictShape({ monsterId: z.number().int().optional().describe('Id do monstro alvo. Veja search_monsters.') }, 'target')).describe('Alvo {"monsterId": id}.').optional();
+export const targetSchema = z.preprocess((value) => (typeof value === 'number' ? { monsterId: value } : value), strictShape({
+  monsterId: z.number().int().optional().describe('Id do monstro alvo. Veja search_monsters. Sem ele, vale o alvo que o link da build trouxer.'),
+  relieveLevel: z.number().int().min(0).max(MAX_RELIEVE_LEVEL).optional().describe('Nível de Aliviar sob o qual o alvo está (0 = desligado). Só os chefes que lançam a habilidade o aceitam.'),
+}, 'target')).describe('Alvo {"monsterId": id}.').optional();
 
 type TargetArg = z.infer<typeof targetSchema>;
 
@@ -61,15 +66,16 @@ export type OptimizeSlotArgs = {
 
 export type ParseShareLinkArgs = { share: string; raw?: boolean };
 
-export type ShareLinkArgs = { build: BuildInput; compare?: { slots: string[]; gear: Record<string, any> }; short?: boolean };
+export type ShareLinkArgs = { build: BuildInput; target?: TargetArg; effects?: string[]; compare?: { slots: string[]; gear: Record<string, any> }; short?: boolean };
 
 export type ItemDescriptionArgs = { id: number };
 
 export function createCalculationOperations(dataset: Dataset, config: AnalysisRuntime, shortener?: Shortener) {
 
-  const { normalizeShare, resolveTarget } = createBuildContext(config, shortener);
+  const { normalizeShare, resolveTarget, resolveBattle } = createBuildContext(config, shortener);
 
-const shareOf = (rb: ResolvedBuild, compare?: CompareState | null) => buildShareUrl(toPreset(rb.model, rb.char), config.appOrigin, compare, rb.customItems);
+const shareOf = (rb: ResolvedBuild, compare?: CompareState | null, battle?: ShareBattle | null) =>
+  buildShareUrl(toPreset(rb.model, rb.char), config.appOrigin, compare, rb.customItems, battle);
 
 function resolveCandidates(
   dataset: Dataset,
@@ -98,9 +104,13 @@ function resolveCandidates(
 async function calculate({ build, target, effects, include }: CalculateArgs) {
       const input = await normalizeShare(build, shortener);
       const rb = resolveBuild(input, dataset);
-      const { id: targetId, monster } = resolveTarget(dataset, target?.monsterId);
-      const calc = solve(rb, dataset, monster, effects ?? []);
-      return projectResult(calc, rb, { include, targetId, share: shareOf(rb), effects });
+      const battle = resolveBattle(dataset, rb, target, effects);
+      const calc = solve(rb, dataset, battle.monster, battle.effects, battle.relieveLevel);
+      // The link opens on the same target with the same procs ticked — by name, and only
+      // the ones this build really offers.
+      const ticked = calc.chanceList.map((chance) => chance.name).filter((name) => battle.effects.includes(name));
+      const share = shareOf(rb, null, { monster: battle.id, relieveLevel: battle.relieveLevel, betelgeuseHp: battle.betelgeuseHp, effects: ticked });
+      return projectResult(calc, rb, { include, targetId: battle.id, share, effects: battle.effects, relieveLevel: battle.relieveLevel });
     }
 
 async function damageTable({ build, monsterIds }: DamageTableArgs) {
@@ -348,14 +358,32 @@ async function parseShareLink({ share, raw }: ParseShareLinkArgs) {
       compare,
       /** Re-emit this (with overrides) into any other tool. */
       ...(raw ? { buildInput: { preset: decoded.preset, customItems: (decoded.items ?? []).map((item) => ({ ...item })) } } : {}),
+      /** What the link was simulated against. `calculate` picks it up when handed the link itself. */
+      ...(decoded.battle
+        ? {
+            battle: compact({
+              target: decoded.battle.monster ? compact({ monsterId: decoded.battle.monster, name: dataset.monsters[decoded.battle.monster]?.name }) : undefined,
+              relieveLevel: decoded.battle.relieveLevel,
+              betelgeuseHp: decoded.battle.betelgeuseHp,
+              effects: decoded.battle.effects,
+              compareEffects: decoded.battle.compareEffects,
+            }),
+          }
+        : {}),
       ...(rb.warnings.length ? { warnings: rb.warnings } : {}),
     };
   }
 
-async function shareLink({ build, compare, short }: ShareLinkArgs) {
+async function shareLink({ build, target, effects, compare, short }: ShareLinkArgs) {
     const rb = resolveBuild(await normalizeShare(build, shortener), dataset);
     const state: CompareState | null = compare ? { itemNames: compare.slots, model2: compare.gear } : null;
-    const url = shareOf(rb, state);
+    // Nothing is solved here, so there is no default target to state: the link carries a
+    // battle context only when the caller, or the link the build came from, named one.
+    const named = target?.monsterId !== undefined || rb.battle?.monster !== undefined;
+    const battle = named ? resolveBattle(dataset, rb, target, effects) : null;
+    const url = shareOf(rb, state, battle
+      ? { monster: battle.id, relieveLevel: battle.relieveLevel, betelgeuseHp: battle.betelgeuseHp, effects: battle.effects, compareEffects: rb.battle?.compareEffects }
+      : { effects: effects ?? rb.battle?.effects, compareEffects: rb.battle?.compareEffects });
     const finalUrl = short ? await shortenShareUrl(url, config.shortenerUrl, undefined, shortener) : url;
     return compact({
         url: finalUrl,

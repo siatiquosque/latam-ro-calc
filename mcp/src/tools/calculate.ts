@@ -129,13 +129,15 @@ export function registerBridgeTools(server: McpServer, dataset: Dataset, shorten
     inputSchema: { share: z.string(), raw: z.boolean().optional().describe('Inclui `buildInput`, o preset bruto (cerca de 5 KB). Raramente útil: as ferramentas aceitam o próprio `share`.') },
   }, (args) => operations.parseShareLink(args).then(json));
 
-  registerJsonTool<{ build: BuildInput; compare?: { slots: string[]; gear: Record<string, any> }; short?: boolean }>(server, 'share_link', {
+  registerJsonTool<{ build: BuildInput; target?: TargetArg; effects?: string[]; compare?: { slots: string[]; gear: Record<string, any> }; short?: boolean }>(server, 'share_link', {
     title: 'Gerar link do simulador',
     // The short form of a link is stored by the shortener (same input, same link): the only thing here that writes.
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    description: 'Transforma uma build em um link que abre o simulador web já preenchido. Opcionalmente com uma comparação armada e/ou encurtado.',
+    description: 'Transforma uma build em um link que abre o simulador web já preenchido, no alvo e com os efeitos de proc indicados. Opcionalmente com uma comparação armada e/ou encurtado.',
     inputSchema: {
       build: compactBuildSchema,
+      target: targetSchema,
+      effects: z.array(z.string()).optional().describe('Efeitos de proc que o link abre marcados (veja `availableEffects` de `calculate`).'),
       compare: z
         .object({
           slots: z.array(z.string()).min(1).describe('Slots a comparar, ex.: ["weapon"].'),

@@ -1,0 +1,584 @@
+
+ RUN  v5.0.3 D:/Developer/latam-ro-calc-sync
+
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ShadowChaser.copied-autocast.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/mcp/src/tools/random-pools.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/cordao-lt-combo-migration.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ShadowChaser.copied-autocast.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/mcp/src/tools/random-pools.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/healing.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/cordao-lt-combo-migration.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/espada-magica-thanatos-fa.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/unset-refine-bonus.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ShadowCross.res-penetration-replay.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/layout/pages/ro-calculator/battle-hud/battle-hud.logic.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/bruxo-column-skills.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/AssassinCross.soul-destroyer.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/SkyEmperor.basic-crit-kihop.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/espolio-de-celia.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/constants/soul-of-heaven-and-earth.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/NightWatch.supressao-gear-states.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/replay/replay-traits.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/cachecol-schmidt-sets.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/healing.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/espada-magica-thanatos-fa.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/taekwon-branch.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/botas-da-fonte.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/flat-skill-bonuses.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/AssassinCross.soul-destroyer-replay.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/goibne-ilusional-set.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/sapato-quimera.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/unset-refine-bonus.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ShadowCross.res-penetration-replay.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/eden-sura-knuckle-bonuses.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/layout/pages/ro-calculator/battle-hud/battle-hud.logic.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/diadema-radiante-combo.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/react/views/heal-hud-ui.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/Warlock.jack-frost-hits.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/temporal-luk-set.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/bruxo-column-skills.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/AssassinCross.soul-destroyer.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/SkyEmperor.basic-crit-kihop.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/snow-flower-sets.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/metallic-fury.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/espolio-de-celia.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/skill-level-label-ptbr.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/Shinkiro-Shiranui.characterization.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/constants/soul-of-heaven-and-earth.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/NightWatch.supressao-gear-states.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/replay/replay-traits.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/cachecol-schmidt-sets.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/share-codec.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/baby-shark-event-bonus.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/taekwon-branch.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/botas-da-fonte.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/flat-skill-bonuses.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/AssassinCross.soul-destroyer-replay.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/goibne-ilusional-set.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/sapato-quimera.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/manto-esquecidos-combo.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/eden-sura-knuckle-bonuses.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/carta-gerente-combo.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/diadema-radiante-combo.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ArchMage.scattered-hits.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/react/views/heal-hud-ui.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/Warlock.jack-frost-hits.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/coroa-scaraba-combo.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/temporal-luk-set.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/shadow-chaser-stone-previews.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/snow-flower-sets.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/own-element-magic-bonus-key.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/metallic-fury.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/skill-level-label-ptbr.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/Shinkiro-Shiranui.characterization.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/NightWatch.characterization.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/share-codec.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/baby-shark-event-bonus.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/sacramentum-buff.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/manto-esquecidos-combo.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/browiki-pools.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/carta-gerente-combo.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/ArchMage.scattered-hits.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/coroa-scaraba-combo.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/__tests__/shadow-chaser-stone-previews.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/utils/calc-skill-aspd.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/own-element-magic-bonus-key.spec.ts.
+[vitest-pool]: Failed to terminate forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/constants/enchant_item/mad-bunny-lt-enchants.spec.ts. Error: kill EPERM
+    at ChildProcess.kill (node:internal/child_process:511:26)
+    at ForksPoolWorker.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:11127:8)
+    at file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:118
+    at Traces.$ (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/traces.js:143:27)
+    at PoolRunner.stop (file:///D:/Developer/latam-ro-calc/node_modules/.pnpm/vitest@5.0.3_@types+node@26_2b9e11229db2bc87bf7afafdb3f4ea5c/node_modules/vitest/dist/chunks/index.DpLw24bj.js:10968:23)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'kill'
+}
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/jobs/NightWatch.characterization.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/sacramentum-buff.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/core/browiki-pools.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/utils/calc-skill-aspd.spec.ts.
+[vitest-pool]: Timeout terminating forks worker for test files D:/Developer/latam-ro-calc-sync/src/app/constants/enchant_item/mad-bunny-lt-enchants.spec.ts.
+ ❯ mcp/src/engine/optimize-reference-score.spec.ts (1 test | 1 failed) 126822ms
+   ❯ optimize_build on the reference builds (1)
+     × ends on the pinned score and solve count 126820ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  mcp/src/engine/optimize-reference-score.spec.ts > optimize_build on the reference builds > ends on the pinned score and solve count
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "b1": {
+-     "final": 505716365,
++     "final": 531153294,
+      "solves": 600,
+    },
+    "b2": {
+      "final": 186891193,
+      "solves": 600,
+    },
+    "fogueira": {
+-     "final": 148933919,
++     "final": 156679738,
+      "solves": 600,
+    },
+    "weak": {
+-     "final": 426999179,
++     "final": 508173376,
+      "solves": 600,
+    },
+  }
+
+ ❯ mcp/src/engine/optimize-reference-score.spec.ts:31:20
+     29|     }
+     30|     if (process.env['UPDATE_GOLDEN'] || !existsSync(goldenPath)) { wri…
+     31|     expect(actual).toEqual(JSON.parse(readFileSync(goldenPath, 'utf8')…
+       |                    ^
+     32|   }, 300_000);
+     33| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 556 passed | 16 skipped (573)
+      Tests  1 failed | 12256 passed | 44 expected fail | 37 skipped (12338)
+   Start at  10:58:09
+   Duration  236.41s (tests 67%, import 24%, transform 7%, worker 1%)
+
+    Isolate  573 workers spawned · ~592ms startup each (spawn + environment, per file)
+             at least ~14.15s faster with isolate: false — reuses workers across files instead of one per file
+

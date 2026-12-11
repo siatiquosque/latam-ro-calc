@@ -1,5 +1,5 @@
 import { ElementType } from '../constants/element-type.const';
-import { IntensificationFn } from '../constants/share-active-skills';
+import { ImproveConcentrationFn, IntensificationFn } from '../constants/share-active-skills';
 import { BeastBaneFn, DemonBane, DoubleAttackFn, FaithFn, HiltBindingFn, ImproveDodgeFn, IncreaseSPRecoveryFn, SnatcherFn } from '../constants/share-passive-skills';
 import { InfoForClass } from '../models/info-for-class.model';
 import { genSkillList } from '../utils';
@@ -220,6 +220,10 @@ export class SuperNovice extends CharacterBase {
       vct: 0,
       cd: 0,
       isMelee: true,
+      // Not in the Superaprendiz tree: an item grants it ("Habilita [Ofensiva Fatal] nv.N"), and
+      // that grant is the item script's `enable_skill__2284`, the level it is granted at.
+      verifyItemFn: ({ totalBonus, skillLevel }) =>
+        (totalBonus?.['enable_skill__2284'] ?? 0) >= skillLevel ? '' : `Equipamento que habilite [Ofensiva Fatal] nv.${skillLevel}`,
       levelList: [
         { label: 'Fatal Manace Nv7', value: 'Fatal Manace==7' },
         { label: 'Fatal Manace Nv10', value: 'Fatal Manace==10' },
@@ -242,6 +246,10 @@ export class SuperNovice extends CharacterBase {
       acd: 1,
       totalHit: ({ skillLevel: lv }) => 2 + lv,
       isMatk: true,
+      // Not in the Superaprendiz tree: an item grants it ("Habilita [Onda Psíquica] nv.N"), and
+      // that grant is the item script's `enable_skill__2449`, the level it is granted at.
+      verifyItemFn: ({ totalBonus, skillLevel }) =>
+        (totalBonus?.['enable_skill__2449'] ?? 0) >= skillLevel ? '' : `Equipamento que habilite [Onda Psíquica] nv.${skillLevel}`,
       levelList: [
         { label: 'Psychic Wave Nv1', value: 'Psychic Wave==1' },
         { label: 'Psychic Wave Nv2', value: 'Psychic Wave==2' },
@@ -352,25 +360,10 @@ export class SuperNovice extends CharacterBase {
     // Telecinesia — boosts Ghost-element damage, so it only does anything alongside
     // Impacto Espiritual above; the two were added together.
     IntensificationFn(),
-    {
-      name: 'Improve Concentration',
-      label: 'Improve Con',
-      inputType: 'dropdown',
-      isEquipAtk: true,
-      dropdown: [
-        { label: '-', value: 0, isUse: false },
-        { label: 'Nv 1', value: 1, isUse: true, bonus: { agiBoost: 3, dexBoost: 3 } },
-        { label: 'Nv 2', value: 2, isUse: true, bonus: { agiBoost: 4, dexBoost: 4 } },
-        { label: 'Nv 3', value: 3, isUse: true, bonus: { agiBoost: 5, dexBoost: 5 } },
-        { label: 'Nv 4', value: 4, isUse: true, bonus: { agiBoost: 6, dexBoost: 6 } },
-        { label: 'Nv 5', value: 5, isUse: true, bonus: { agiBoost: 7, dexBoost: 7 } },
-        { label: 'Nv 6', value: 6, isUse: true, bonus: { agiBoost: 8, dexBoost: 8 } },
-        { label: 'Nv 7', value: 7, isUse: true, bonus: { agiBoost: 9, dexBoost: 9 } },
-        { label: 'Nv 8', value: 8, isUse: true, bonus: { agiBoost: 10, dexBoost: 10 } },
-        { label: 'Nv 9', value: 9, isUse: true, bonus: { agiBoost: 11, dexBoost: 11 } },
-        { label: 'Nv 10', value: 10, isUse: true, bonus: { agiBoost: 12, dexBoost: 12 } },
-      ],
-    },
+    // The Superaprendiz learns the whole first-class tree, Concentrar included, so it is
+    // one of his own active effects. Same factory as the shared `JobBuffs` row, which the
+    // panel hides for him (`supersededBuffNames`).
+    ImproveConcentrationFn(),
     {
       name: 'Cart Boost',
       label: 'Cart Boost',

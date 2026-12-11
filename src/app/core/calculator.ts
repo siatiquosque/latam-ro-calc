@@ -211,6 +211,13 @@ export class Calculator {
   private learnedSkillIdMap = new Map<number, number>();
   private usedSkillIdSet = new Set<number>();
   private equipAtkSkillBonus: Record<string, Record<string, any>> = {};
+  /** Attribution-only rows for the bonus-breakdown modal, keyed like the maps above.
+   *  A job whose bonus is solved in `setAdditionalBonus` — after the summation that
+   *  builds `totalEquipStatus` — has nowhere honest to declare itself: writing into
+   *  `equipAtkSkillBonus` would be summed again on the next pass and double the
+   *  contribution. These rows are merged into `getItemSummary()` and never summed.
+   *  Rebuilt per pass by `prepareAllItemBonus`, so they cannot go stale. */
+  private displayBonusSources: Record<string, Record<string, number>> = {};
   private buffMasteryAtkBonus: Record<string, Record<string, any>> = {};
   private buffEquipAtkBonus: Record<string, Record<string, any>> = {};
   private masteryAtkSkillBonus: Record<string, any> = {};
@@ -433,6 +440,7 @@ export class Calculator {
       // it here too, or the modal keeps listing a contribution the damage never got —
       // see CharacterBase.clearSupersededBonusSource.
       bonusSources: this.equipAtkSkillBonus,
+      displaySources: this.displayBonusSources,
     };
   }
 
@@ -1425,6 +1433,7 @@ export class Calculator {
 
     for (const effect of itemAutoCastEffectScripts(item.script)) {
       if (itemRefine < (effect.minimumRefine ?? 0)) continue;
+      if ((this.model.weaponRefine ?? 0) < (effect.minimumWeaponRefine ?? 0)) continue;
       if (effect.requiredEquippedItemIds?.length && !effect.requiredEquippedItemIds.some((id) => this.isEquipItemId(id))) continue;
       const shieldRefine = this.model.shieldRefine ?? 0;
       const duration = effect.durationSeconds + (effect.durationPerShieldRefineEvery
@@ -1525,6 +1534,7 @@ export class Calculator {
     this._chanceList = [];
     this._resolvedItemAutoCasts = [];
     this._resolvedItemAutoCastPending = [];
+    this.displayBonusSources = {};
     this.equipCombo.clear();
     const resolvedAutoCastItems = new Set<number>();
 
@@ -1687,14 +1697,24 @@ export class Calculator {
     // Palitos de FOR at the same time. Everything else stays in the main bucket, so a
     // stick's non-stat lines still merge with the rest.
     const cashStatBonus: Record<string, number> = {};
+    // A third kind is no food at all: Pó Místico's SOR runs on SC_MYSTICPOWDER. It competes
+    // with neither group and the all-stat consumable does not eat into it — recording
+    // se-betelgeuse-firmamento-240 holds Bolinho Divino, Palitos de SOR and Pó Místico at
+    // once and the game reports all of the powder's +10.
+    const ownStatusBonus: Record<string, number> = {};
     for (const cons of this.consumableBonuses) {
       const cashStatFood = cons?.__cashStatFood;
+      const ownStatusStat = cons?.__ownStatusStat;
       const effective = cons?.__customItem
         ? this.calcItemStatus({ itemType: 'consumable' as ItemTypeEnum, itemRefine: 0, item: cons.__customItem })
-        : cashStatFood ?? cons;
+        : cashStatFood ?? ownStatusStat ?? cons;
       for (const [attr, value] of Object.entries(effective ?? {})) {
         const valNum = Number(value);
         const isMain = mainStatuses.includes(attr as any);
+        if (ownStatusStat && isMain) {
+          ownStatusBonus[attr] = (ownStatusBonus[attr] || 0) + valNum;
+          continue;
+        }
         const bucket = cashStatFood && isMain ? cashStatBonus : consumableBonus;
         if (isMain && bucket[attr]) {
           bucket[attr] = Math.max(bucket[attr], valNum);
@@ -1720,6 +1740,7 @@ export class Calculator {
         updateTotalStatus(attr as any, newVal);
       }
     }
+    for (const [attr, value] of Object.entries(ownStatusBonus)) updateTotalStatus(attr as any, value);
 
     const allStatus = this.totalEquipStatus.allStatus ?? 0;
     for (const status of mainStatuses) {
@@ -2154,6 +2175,46 @@ export class Calculator {
     };
   }
 
+  /**
+   * What a heal reads off this build, as plain values — the Cura panel's whole input.
+   *
+   * A snapshot and nothing more: the formula, the skill tables and the rotation live in
+   * modules that load with the panel (see `heal-rotation-view.ts`), so the startup bundle
+   * carries only this. Nothing here writes to the calculator, and no figure reaches the
+   * damage pipeline: `healPower` and `healReceived` stay the display-only keys
+   * healing-stats.spec.ts registered them as.
+   *
+   * The Curar level is the build's own — a Nv 0-10 dropdown every Acolyte-line build
+   * owns (`constants/share-passive-skills/heal.ts`), persisted in the model and carried
+   * in the share link — rather than a second level the panel could disagree with.
+   *
+   * `weaponMatk` is the same sum `getWeaponMatk` calls `rawWeaponMATK`, without the
+   * variance it then spreads into a min/max: a heal has no roll, and bROWiki's Cura B asks
+   * for exactly the weapon's own ATQM plus what the refine added.
+   */
+  getHealInputs() {
+    const { baseWeaponMatk, baseWeaponLevel, refineBonus, highUpgradeBonus } = this.weaponData.data;
+    const status = this.dmgCalculator.status;
+
+    return {
+      baseLevel: this.model.level,
+      int: status.totalInt,
+      crt: status.totalCrt,
+      healLevel: this.skillState?.learnedLevel('Heal') || 0,
+      // Mediale Votum heals a share of the target's HP máx.; this is the target the panel
+      // assumes until one is typed in, which is this character healing themselves.
+      maxHp: this.maxHp,
+      meditatio: this.skillState?.learnedLevel('Meditation') || 0,
+      offertorium: this.skillState?.activeLevel('Offertorium') || 0,
+      weaponMatk: baseWeaponMatk + refineBonus + highUpgradeBonus,
+      weaponLevel: baseWeaponLevel,
+      // A copy: the sheet is rebuilt in place by the next pass, and the panel reads this
+      // one when it renders.
+      equip: { ...this.totalEquipStatus },
+      status,
+    };
+  }
+
   getItemSummary() {
     const obj = {};
     for (const [itemType, itemData] of this.equipItem) {
@@ -2166,6 +2227,8 @@ export class Calculator {
       ...obj,
       ...this.equipAtkSkillBonus,
       ...this.masteryAtkSkillBonus,
+      // Bonuses solved too late to be declared above — see displayBonusSources.
+      ...this.displayBonusSources,
       // job buffs (Bênção, Aumentar Agilidade, …) — name-keyed numeric maps, so the
       // bonus-breakdown modal can attribute their contribution like any other source
       ...this.buffEquipAtkBonus,

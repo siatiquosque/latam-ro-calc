@@ -2921,3 +2921,474 @@ Group_0 é um grupo vazio que remove opções; grupos vazios ou indefinidos não
 | 1270007 | S_Sword_M_Earring | 2 | shadow-generic | Não encontrado |
 | 1270008 | S_Sword_M_Pendant | 2 | shadow-generic | Não encontrado |
 | 1270006 | S_Sword_M_Shoes | 2 | shadow-generic | Não encontrado |
+| 24906 | S_SHC_EC_Earring | 2 | shadow-generic | Não encontrado |
+| 24907 | S_SHC_EC_Pendant | 2 | shadow-generic | Não encontrado |
+| 24908 | S_SHC_SI_Armor | 2 | shadow-generic | Não encontrado |
+| 24909 | S_SHC_SI_Shoes | 2 | shadow-generic | Não encontrado |
+| 24910 | S_WH_GS_Earring | 2 | shadow-generic | Não encontrado |
+| 24911 | S_WH_GS_Pendant | 2 | shadow-generic | Não encontrado |
+| 24912 | S_WH_CB_Armor | 2 | shadow-generic | Não encontrado |
+| 24913 | S_WH_CB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24914 | S_SS_SR_Earring | 2 | shadow-generic | Não encontrado |
+| 24915 | S_SS_SR_Pendant | 2 | shadow-generic | Não encontrado |
+| 24916 | S_SS_KR_Armor | 2 | shadow-generic | Não encontrado |
+| 24917 | S_SS_KR_Shoes | 2 | shadow-generic | Não encontrado |
+| 24918 | S_DK_SS_Earring | 2 | shadow-generic | Não encontrado |
+| 24919 | S_DK_SS_Pendant | 2 | shadow-generic | Não encontrado |
+| 24920 | S_DK_HS_Armor | 2 | shadow-generic | Não encontrado |
+| 24921 | S_DK_HS_Shoes | 2 | shadow-generic | Não encontrado |
+| 24922 | S_TR_RW_Earring | 2 | shadow-generic | Não encontrado |
+| 24923 | S_TR_RW_Pendant | 2 | shadow-generic | Não encontrado |
+| 24924 | S_TR_MF_Armor | 2 | shadow-generic | Não encontrado |
+| 24925 | S_TR_MF_Shoes | 2 | shadow-generic | Não encontrado |
+| 24926 | S_NW_SO_Earring | 2 | shadow-generic | Não encontrado |
+| 24927 | S_NW_SO_Pendant | 2 | shadow-generic | Não encontrado |
+| 24928 | S_NW_WB_Armor | 2 | shadow-generic | Não encontrado |
+| 24929 | S_NW_WB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24936 | S_MT_MS_Earring | 2 | shadow-generic | Não encontrado |
+| 24937 | S_MT_MS_Pendant | 2 | shadow-generic | Não encontrado |
+| 24938 | S_MT_PR_Armor | 2 | shadow-generic | Não encontrado |
+| 24939 | S_MT_PR_Shoes | 2 | shadow-generic | Não encontrado |
+| 24940 | S_BO_EP_Earring | 2 | shadow-generic | Não encontrado |
+| 24941 | S_BO_EP_Pendant | 2 | shadow-generic | Não encontrado |
+| 24942 | S_BO_MD_Armor | 2 | shadow-generic | Não encontrado |
+| 24943 | S_BO_MD_Shoes | 2 | shadow-generic | Não encontrado |
+| 24944 | S_HN_VJ_Earring | 2 | shadow-generic | Não encontrado |
+| 24945 | S_HN_VJ_Pendant | 2 | shadow-generic | Não encontrado |
+| 24946 | S_HN_TB_Armor | 2 | shadow-generic | Não encontrado |
+| 24947 | S_HN_TB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24948 | S_IG_OC_Earring | 2 | shadow-generic | Não encontrado |
+| 24949 | S_IG_OC_Pendant | 2 | shadow-generic | Não encontrado |
+| 24950 | S_IG_RF_Armor | 2 | shadow-generic | Não encontrado |
+| 24951 | S_IG_RF_Shoes | 2 | shadow-generic | Não encontrado |
+| 24952 | S_IQ_EB_Earring | 2 | shadow-generic | Não encontrado |
+| 24953 | S_IQ_EB_Pendant | 2 | shadow-generic | Não encontrado |
+| 24954 | S_IQ_BFB_Armor | 2 | shadow-generic | Não encontrado |
+| 24955 | S_IQ_BFB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24956 | S_SU_CS_Earring | 2 | shadow-generic | Não encontrado |
+| 24957 | S_SU_CS_Pendant | 2 | shadow-generic | Não encontrado |
+| 24958 | S_SU_HB_Armor | 2 | shadow-generic | Não encontrado |
+| 24959 | S_SU_HB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24967 | S_CD_AR_Earring | 2 | shadow-generic | Não encontrado |
+| 24968 | S_CD_AR_Pendant | 2 | shadow-generic | Não encontrado |
+| 24969 | S_CD_DF_Armor | 2 | shadow-generic | Não encontrado |
+| 24970 | S_CD_DF_Shoes | 2 | shadow-generic | Não encontrado |
+| 24971 | S_AG_FB_Earring | 2 | shadow-generic | Não encontrado |
+| 24972 | S_AG_FB_Pendant | 2 | shadow-generic | Não encontrado |
+| 24973 | S_AG_SH_Armor | 2 | shadow-generic | Não encontrado |
+| 24974 | S_AG_SH_Shoes | 2 | shadow-generic | Não encontrado |
+| 24975 | S_SKE_NS_Earring | 2 | shadow-generic | Não encontrado |
+| 24976 | S_SKE_NS_Pendant | 2 | shadow-generic | Não encontrado |
+| 24977 | S_SKE_SB_Armor | 2 | shadow-generic | Não encontrado |
+| 24978 | S_SKE_SB_Shoes | 2 | shadow-generic | Não encontrado |
+| 24979 | S_EM_CO_Earring | 2 | shadow-generic | Não encontrado |
+| 24980 | S_EM_CO_Pendant | 2 | shadow-generic | Não encontrado |
+| 24981 | S_EM_LS_Armor | 2 | shadow-generic | Não encontrado |
+| 24982 | S_EM_LS_Shoes | 2 | shadow-generic | Não encontrado |
+| 24983 | S_ABC_AF_Earring | 2 | shadow-generic | Não encontrado |
+| 24984 | S_ABC_AF_Pendant | 2 | shadow-generic | Não encontrado |
+| 24985 | S_ABC_FA_Armor | 2 | shadow-generic | Não encontrado |
+| 24986 | S_ABC_FA_Shoes | 2 | shadow-generic | Não encontrado |
+| 24987 | S_SOA_TOWB_Earring | 2 | shadow-generic | Não encontrado |
+| 24988 | S_SOA_TOWB_Pendant | 2 | shadow-generic | Não encontrado |
+| 24989 | S_SOA_TOFG_Armor | 2 | shadow-generic | Não encontrado |
+| 24990 | S_SOA_TOFG_Shoes | 2 | shadow-generic | Não encontrado |
+| 24999 | S_Spell_M_Earring | 2 | shadow-generic | Não encontrado |
+| 610085 | Frontier_SHC_Katar | 3 | weapon-generic | Não encontrado |
+| 1270023 | S_DK_DS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270024 | S_DK_DS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270025 | S_DK_MB_Armor | 2 | shadow-generic | Não encontrado |
+| 1270026 | S_DK_MB_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270027 | S_BO_AC_Earring | 2 | shadow-generic | Não encontrado |
+| 1270028 | S_BO_AC_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270029 | S_BO_TH_Armor | 2 | shadow-generic | Não encontrado |
+| 1270030 | S_BO_TH_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270031 | S_SU_HRC_Earring | 2 | shadow-generic | Não encontrado |
+| 1270032 | S_SU_HRC_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270033 | S_SU_BSP_Armor | 2 | shadow-generic | Não encontrado |
+| 1270034 | S_SU_BSP_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270035 | S_MT_TL_Earring | 2 | shadow-generic | Não encontrado |
+| 1270036 | S_MT_TL_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270037 | S_MT_SC_Armor | 2 | shadow-generic | Não encontrado |
+| 1270038 | S_MT_SC_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270039 | S_IG_RS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270040 | S_IG_RS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270041 | S_IG_SS_Armor | 2 | shadow-generic | Não encontrado |
+| 1270042 | S_IG_SS_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270043 | S_SOA_TS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270044 | S_SOA_TS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270045 | S_SOA_MS_Armor | 2 | shadow-generic | Não encontrado |
+| 1270046 | S_SOA_MS_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270079 | S_SHC_CR_Earring | 2 | shadow-generic | Não encontrado |
+| 1270080 | S_SHC_CR_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270081 | S_SHC_ST_Armor | 2 | shadow-generic | Não encontrado |
+| 1270082 | S_SHC_ST_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270083 | S_IQ_TP_Earring | 2 | shadow-generic | Não encontrado |
+| 1270084 | S_IQ_TP_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270085 | S_IQ_FB_Armor | 2 | shadow-generic | Não encontrado |
+| 1270086 | S_IQ_FB_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270087 | S_HN_MC_Earring | 2 | shadow-generic | Não encontrado |
+| 1270088 | S_HN_MC_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270089 | S_HN_DB_Armor | 2 | shadow-generic | Não encontrado |
+| 1270090 | S_HN_DB_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270091 | S_AG_CI_Earring | 2 | shadow-generic | Não encontrado |
+| 1270092 | S_AG_CI_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270093 | S_AG_VST_Armor | 2 | shadow-generic | Não encontrado |
+| 1270094 | S_AG_VST_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270095 | S_ABC_DB_Earring | 2 | shadow-generic | Não encontrado |
+| 1270096 | S_ABC_DB_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270097 | S_ABC_FR_Armor | 2 | shadow-generic | Não encontrado |
+| 1270098 | S_ABC_FR_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270099 | S_SKE_MS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270100 | S_SKE_MS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270101 | S_SKE_DB_Armor | 2 | shadow-generic | Não encontrado |
+| 1270102 | S_SKE_DB_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270115 | S_CD_FP_Earring | 2 | shadow-generic | Não encontrado |
+| 1270116 | S_CD_FP_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270117 | S_CD_EP_Armor | 2 | shadow-generic | Não encontrado |
+| 1270118 | S_CD_EP_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270119 | S_EM_DS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270120 | S_EM_DS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270121 | S_EM_TP_Armor | 2 | shadow-generic | Não encontrado |
+| 1270122 | S_EM_TP_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270123 | S_SS_KK_Earring | 2 | shadow-generic | Não encontrado |
+| 1270124 | S_SS_KK_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270125 | S_SS_KF_Armor | 2 | shadow-generic | Não encontrado |
+| 1270126 | S_SS_KF_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270130 | S_WH_WH_Earring | 2 | shadow-generic | Não encontrado |
+| 1270131 | S_WH_WH_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270132 | S_WH_AT_Armor | 2 | shadow-generic | Não encontrado |
+| 1270133 | S_WH_AT_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270134 | S_TR_MS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270135 | S_TR_MS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270136 | S_TR_RB_Armor | 2 | shadow-generic | Não encontrado |
+| 1270137 | S_TR_RB_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270138 | S_NW_MS_Earring | 2 | shadow-generic | Não encontrado |
+| 1270139 | S_NW_MS_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270140 | S_NW_NF_Armor | 2 | shadow-generic | Não encontrado |
+| 1270141 | S_NW_NF_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270175 | S_AT_APF_Armor | 2 | shadow-generic | Não encontrado |
+| 1270176 | S_AT_APF_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270177 | S_AT_PSP_Earring | 2 | shadow-generic | Não encontrado |
+| 1270178 | S_AT_PSP_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270179 | S_AT_SNO_Armor | 2 | shadow-generic | Não encontrado |
+| 1270180 | S_AT_SNO_Shoes | 2 | shadow-generic | Não encontrado |
+| 1270181 | S_AT_TPA_Earring | 2 | shadow-generic | Não encontrado |
+| 1270182 | S_AT_TPA_Pendant | 2 | shadow-generic | Não encontrado |
+| 1270200 | S_EarthFlare_Weapon | 2 | shadow-generic | Não encontrado |
+| 1270201 | S_EarthFlare_Shield | 2 | shadow-generic | Não encontrado |
+| 1270202 | S_M_EarthFlare_Weapon | 2 | shadow-generic | Não encontrado |
+| 1270203 | S_M_EarthFlare_Shield | 2 | shadow-generic | Não encontrado |
+| 500120 | Falx | 3 | weapon-generic | Não encontrado |
+| 500134 | Sky_Napalm_Sword | 3 | weapon-generic | Não encontrado |
+| 500136 | Sky_Thorns_Sword | 3 | weapon-generic | Não encontrado |
+| 510185 | Repeat_Dagger_AD | 3 | weapon-generic | Não encontrado |
+| 510189 | Solid_Whinger | 3 | weapon-generic | Não encontrado |
+| 510191 | D_Glacier_N_Knife | 3 | weapon-generic | Não encontrado |
+| 510192 | Frontier_ABC_Dagger | 3 | weapon-generic | Não encontrado |
+| 510193 | Dimen_AT_Knife | 3 | weapon-generic | Não encontrado |
+| 510199 | Sky_Chasing_Dagger | 3 | weapon-generic | Não encontrado |
+| 510205 | Khopesh | 3 | weapon-generic | Não encontrado |
+| 510211 | ABI_WH_Knife | 3 | weapon-generic | Não encontrado |
+| 510212 | ABI_ABC_Knife | 3 | weapon-generic | Não encontrado |
+| 520047 | F_Ein_AXE | 3 | weapon-generic | Não encontrado |
+| 520048 | Poenitentia_Securis | 3 | weapon-generic | Não encontrado |
+| 520050 | Vivatus_F_N_Axe | 3 | weapon-generic | Não encontrado |
+| 520052 | Axe_Furious | 3 | weapon-generic | Não encontrado |
+| 520055 | Frontier_AT_Axe | 3 | weapon-generic | Não encontrado |
+| 520060 | 26_5_Axe_AT | 3 | weapon-generic | Não encontrado |
+| 530072 | Frontier_IG_Spear | 3 | weapon-generic | Não encontrado |
+| 530074 | Espetar | 3 | weapon-generic | Não encontrado |
+| 530076 | Sky_Imperial_Spear | 3 | weapon-generic | Não encontrado |
+| 530087 | 26_5_Lance_IG | 3 | weapon-generic | Não encontrado |
+| 540110 | Frontier_EM_Book | 3 | weapon-generic | Não encontrado |
+| 540111 | Frontier_SKE_Book | 3 | weapon-generic | Não encontrado |
+| 540114 | Elemental_Spirits | 3 | weapon-generic | Não encontrado |
+| 540115 | Book_Of_Crimson_M | 3 | weapon-generic | Não encontrado |
+| 540119 | Judgment_Day | 3 | weapon-generic | Não encontrado |
+| 540122 | Sky_Moon_Book | 3 | weapon-generic | Não encontrado |
+| 540125 | Sky_Elemental_Book | 3 | weapon-generic | Não encontrado |
+| 550176 | Frontier_CD_Rod | 3 | weapon-generic | Não encontrado |
+| 550177 | Frontier_HN_Rod | 3 | weapon-generic | Não encontrado |
+| 550178 | Frontier_SH_Foxtail | 3 | weapon-generic | Não encontrado |
+| 550187 | Sky_Chulho_Foxtail | 3 | weapon-generic | Não encontrado |
+| 550190 | Sky_Arbi_Rod | 3 | weapon-generic | Não encontrado |
+| 550194 | Sky_Deadsoul_Staff | 3 | weapon-generic | Não encontrado |
+| 550195 | Was | 3 | weapon-generic | Não encontrado |
+| 550196 | Garlic_Foxtail | 3 | weapon-generic | Não encontrado |
+| 550197 | Sky_Seonang_Wand | 3 | weapon-generic | Não encontrado |
+| 560081 | Frontier_IQ_Claw | 3 | weapon-generic | Não encontrado |
+| 560086 | Sky_Destroy_Knuckle | 3 | weapon-generic | Não encontrado |
+| 560088 | Faithful_Bandage | 3 | weapon-generic | Não encontrado |
+| 570087 | Frontier_TR_Vilolin | 3 | weapon-generic | Não encontrado |
+| 570090 | Geige | 3 | weapon-generic | Não encontrado |
+| 570093 | Sky_Music_Viollin | 3 | weapon-generic | Não encontrado |
+| 580087 | Frontier_TR_Rope | 3 | weapon-generic | Não encontrado |
+| 580090 | Needle_Whip | 3 | weapon-generic | Não encontrado |
+| 580093 | Sky_Music_Whip | 3 | weapon-generic | Não encontrado |
+| 590103 | Poenitentia_Scipione | 3 | weapon-generic | Não encontrado |
+| 590104 | Mocadas_Garz | 3 | weapon-generic | Não encontrado |
+| 590106 | Vivatus_F_N_Hall | 3 | weapon-generic | Não encontrado |
+| 590107 | Frontier_BO_Hall | 3 | weapon-generic | Não encontrado |
+| 590111 | Submarine_Anchor | 3 | weapon-generic | Não encontrado |
+| 590112 | Jack_O_Rush | 3 | weapon-generic | Não encontrado |
+| 590116 | Sky_Glacier_Mace | 3 | weapon-generic | Não encontrado |
+| 590117 | Hall_Furious | 3 | weapon-generic | Não encontrado |
+| 590121 | ABI_BO_Mace | 3 | weapon-generic | Não encontrado |
+| 590122 | ABI_MT_Mace | 3 | weapon-generic | Não encontrado |
+| 590124 | 26_5_Mace_MT | 3 | weapon-generic | Não encontrado |
+| 600071 | Frontier_DK_T_Sword | 3 | weapon-generic | Não encontrado |
+| 610089 | Vida_Nocturno | 3 | weapon-generic | Não encontrado |
+| 610093 | Sky_Slasher_Katar | 3 | weapon-generic | Não encontrado |
+| 620057 | D_Glacier_N_Axe | 3 | weapon-generic | Não encontrado |
+| 620058 | Frontier_MT_T_Axe | 3 | weapon-generic | Não encontrado |
+| 620059 | Dimen_AT_Axe | 3 | weapon-generic | Não encontrado |
+| 630060 | Face_W_Q_Horn | 3 | weapon-generic | Não encontrado |
+| 630066 | Sky_Dragon_Spear | 3 | weapon-generic | Não encontrado |
+| 640064 | Frontier_AG_Staff | 3 | weapon-generic | Não encontrado |
+| 640065 | Frontier_SOA_Staff | 3 | weapon-generic | Não encontrado |
+| 640067 | Wepawet | 3 | weapon-generic | Não encontrado |
+| 650058 | Frontier_SS_Humma | 3 | weapon-generic | Não encontrado |
+| 650061 | Humma_Rhythm | 3 | weapon-generic | Não encontrado |
+| 650062 | Sky_Frost_Humma | 3 | weapon-generic | Não encontrado |
+| 700119 | Frontier_WH_Bow | 3 | weapon-generic | Não encontrado |
+| 700121 | Beargun_Crossbow | 3 | weapon-generic | Não encontrado |
+| 700125 | Sky_Crescive_Bow | 3 | weapon-generic | Não encontrado |
+| 700127 | Demonic_Wing | 3 | weapon-generic | Não encontrado |
+| 810049 | Frontier_NW_Rifle | 3 | weapon-generic | Não encontrado |
+| 830047 | Sky_Nightshot_Gatling | 3 | weapon-generic | Não encontrado |
+| 840039 | Agent_Launcher | 3 | weapon-generic | Não encontrado |
+| 28145 | Sky_Rush_Axe | 3 | weapon-generic | Não encontrado |
+| 300482 | R_Recycle_Card | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001360 | R_Saphir_Hall_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001361 | R_ElectricFox_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001362 | R_Rutilus_Stick_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001363 | R_Circuit_Board_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001364 | R_Boost_Lance_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001365 | R_Blasti_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001366 | R_Beam_Claymore_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001367 | R_Cannon_Rapier_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001368 | R_AC_B44_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001369 | R_Virtual_Bow_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001370 | R_HR_S55_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001371 | R_MH_P89_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001372 | R_Kuroiro_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001373 | R_Meuchler_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001374 | R_Burning_Knuckle_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001375 | R_Ultio_Spes_OS | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001377 | R_Auto_BC_R | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001378 | R_Auto_B_R | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001379 | R_Auto_Armor_A | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001380 | R_Auto_Engine_A | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001381 | R_Auto_Leg_A | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001382 | R_Auto_BC_L | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001383 | R_Auto_B_L | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001384 | R_Auto_Armor_B | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001385 | R_Auto_Engine_B | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001386 | R_Auto_Leg_B | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001387 | R_Ep172_1h_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001388 | R_Ep172_1h_Wand | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001389 | R_Ep172_1h_Book | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001390 | R_Ep172_1h_Sword2 | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001391 | R_Ep172_Bh_Bow | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001392 | R_Ep172_Bh_Bow2 | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001393 | R_Ep172_Bh_knuck | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001394 | R_Ep172_1h_Spear | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001395 | R_Ep172_Bh_Spear | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001396 | R_Ep172_1h_Dagger | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001397 | R_Ep172_Bh_Katar | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001398 | R_Ep172_Bh_Staff | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001399 | R_Ep172_1h_Book2 | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001400 | R_Ep172_1h_Dagger2 | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001401 | R_Ep172_1h_Whip | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001402 | R_Ep172_1h_Inst | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001403 | R_Ep172_Bh_Huuma | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001404 | R_Ep172_1h_Hammer | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001405 | R_Ep172_1h_Foxtail | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001406 | R_Ep172_1h_Rifle | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001407 | R_Ep172_1h_Shotgun | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001408 | R_Ep172_1h_Gatling | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001409 | R_Ep172_1h_Grenade | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001410 | R_Ep172_1h_Axe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001411 | R_Ep172_Bh_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001412 | R_Ep172_Bh_Bow3 | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001500 | R_Adulter_F_A_Bow | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001501 | R_Adulter_F_T_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001502 | R_Adulter_F_Lance | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001503 | R_Adulter_F_G_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001504 | R_Adulter_F_G_Spear | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001505 | R_Adulter_F_Axe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001506 | R_Adulter_F_Mace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001507 | R_Adulter_F_Lapier | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001508 | R_Adulter_F_Hall | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001509 | R_Adulter_F_Cakram | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001510 | R_Adulter_F_Katar | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001511 | R_Adulter_F_Dagger | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001512 | R_Adulter_F_C_Bow | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001513 | R_Adulter_F_T_Staff | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001514 | R_Adulter_F_Rod | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001515 | R_Adulter_F_M_Book | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001516 | R_Adulter_F_P_Book | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001517 | R_Adulter_F_Bible | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001518 | R_Adulter_F_Wand | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001519 | R_Adulter_F_Knuckle | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001520 | R_Adulter_F_Claw | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001521 | R_Adulter_F_Ballista | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001522 | R_Adulter_F_Violin | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001523 | R_Adulter_F_C_Rope | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001524 | R_Adulter_F_Harp | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001525 | R_Adulter_F_Ribbon | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001526 | R_Adulter_F_Humma | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001527 | R_Adulter_F_C_Humma | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001528 | R_Adulter_F_Revolver | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001529 | R_Adulter_F_Shotgun | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001530 | R_Adulter_F_Rifle | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001531 | R_Adulter_F_Gatling | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001532 | R_Adulter_F_Launcher | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001533 | R_Adulter_F_Moon_B | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001534 | R_Adulter_F_Star_B | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001535 | R_Adulter_F_S_Stick | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001536 | R_Adulter_F_D_Wand | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001537 | R_Adulter_F_F_Wand | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001538 | R_Adulter_F_F_model | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001539 | R_Gray_W_Suits | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001540 | R_Gray_W_Robe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001541 | R_Gray_W_Muffler | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001542 | R_Gray_W_Manteau | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001543 | R_Gray_W_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001544 | R_Gray_W_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001545 | R_Gray_W_Pendant | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001546 | R_Gray_W_Ring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001547 | R_Gray_W_Earing | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001548 | R_Gray_W_Necklace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001689 | R_Snowflower_Armor | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001690 | R_Snowflower_Manteau | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001691 | R_Snowflower_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001692 | R_Snowflower_Pendant | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001693 | R_Snowflower_Necklace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001694 | R_Snowflower_Robe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001695 | R_Snowflower_Muffler | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001696 | R_Snowflower_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001697 | R_Snowflower_Ring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001698 | R_Snowflower_Earring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001699 | R_Glacier_T_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001700 | R_Glacier_Lance | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001701 | R_Glacier_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001702 | R_Glacier_B_Sword | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001703 | R_Glacier_Spear | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001704 | R_Glacier_T_Axe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001705 | R_Glacier_Axe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001706 | R_Glacier_Mace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001707 | R_Glacier_M_Mace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001708 | R_Glacier_R_Knife | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001709 | R_Glacier_B_Knife | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001710 | R_Glacier_Knuckle | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001711 | R_Glacier_Katar | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001712 | R_Glacier_Bow | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001713 | R_Glacier_Violin | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001714 | R_Glacier_Whip | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001715 | R_Glacier_Humma | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001716 | R_Glacier_Book | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001717 | R_Glacier_Wand | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001718 | R_Glacier_Staff | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001719 | R_Glacier_Foxtail | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001720 | R_Glacier_Revolver | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001721 | R_Glacier_Rifle | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001722 | R_Glacier_Shotgun | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001723 | R_Glacier_Gatling | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1001724 | R_Glacier_Launcher | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002109 | R_Glacier_Armor | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002110 | R_Glacier_Manteau | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002111 | R_Glacier_Ring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002112 | R_Glacier_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002113 | R_Glacier_Robe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002114 | R_Glacier_Muffler | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002115 | R_Glacier_Earring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002116 | R_Glacier_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002117 | R_Glacier_Pendant | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002118 | R_Glacier_Necklace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002119 | R_Glacier_Guard | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002243 | R_Entwined_Armor | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002244 | R_Entwined_Robe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002245 | R_Entwined_Manteau | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002246 | R_Entwined_Muffler | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002247 | R_Entwined_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002248 | R_Dimension_B_Greave | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002249 | R_Dimension_H_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002250 | R_Dimension_S_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002251 | R_Dimension_M_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002252 | R_Dimension_E_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002253 | R_Entwined_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002473 | R_Gaebolg_Armor | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002474 | R_Gaebolg_Robe | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002475 | R_Gaebolg_Manteau | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002476 | R_Gaebolg_Muffler | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002477 | R_Gaebolg_Boots | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002478 | R_Gaebolg_Shoes | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002479 | R_Gaebolg_Ring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002480 | R_Gaebolg_Glove | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002481 | R_Gaebolg_Earring | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 1002482 | R_Gaebolg_Necklace | 0 | explicit-table | [Group_0](https://github.com/rathena/rathena/blob/d4b8e7b8f16061cc2496d377ac8f777ce72a4f39/db/re/item_reform.yml) / R_Ep17_Box (sem rolagens) |
+| 21064 | Hs_Kn_Two_Hand_Sword | 3 | weapon-generic | Não encontrado |
+| 500057 | Hs_Cr_Sword | 3 | weapon-generic | Não encontrado |
+| 500058 | Hs_Cr_Guardian_Sword | 3 | weapon-generic | Não encontrado |
+| 500059 | Hs_Am_Sword | 3 | weapon-generic | Não encontrado |
+| 500060 | Hs_Nv_Sword | 3 | weapon-generic | Não encontrado |
+| 510079 | Hs_Am_Dagger | 3 | weapon-generic | Não encontrado |
+| 510080 | Hs_Asc_Dagger | 3 | weapon-generic | Não encontrado |
+| 510081 | Hs_Asc_Dagger2 | 3 | weapon-generic | Não encontrado |
+| 510082 | Hs_Asc_Knife | 3 | weapon-generic | Não encontrado |
+| 510083 | Hs_Asc_Knife2 | 3 | weapon-generic | Não encontrado |
+| 510084 | Hs_Rg_Knife | 3 | weapon-generic | Não encontrado |
+| 510085 | Hs_Rg_Dagger | 3 | weapon-generic | Não encontrado |
+| 510086 | Hs_Ht_Knife | 3 | weapon-generic | Não encontrado |
+| 510087 | Hs_Nj_Dagger | 3 | weapon-generic | Não encontrado |
+| 510088 | Hs_Nj_Dagger2 | 3 | weapon-generic | Não encontrado |
+| 510089 | Hs_Nj_Knife | 3 | weapon-generic | Não encontrado |
+| 510090 | Hs_Nj_Knife2 | 3 | weapon-generic | Não encontrado |
+| 520022 | Hs_Bs_Axe | 3 | weapon-generic | Não encontrado |
+| 530036 | Hs_Cr_Spear | 3 | weapon-generic | Não encontrado |
+| 540061 | Hs_Sa_Elemental_Book | 3 | weapon-generic | Não encontrado |
+| 540062 | Hs_Sa_Book | 3 | weapon-generic | Não encontrado |
+| 540063 | Hs_Pr_Bible | 3 | weapon-generic | Não encontrado |
+| 540064 | Hs_Sg_Star_Book | 3 | weapon-generic | Não encontrado |
+| 540065 | Hs_Sg_Gladiator_Book | 3 | weapon-generic | Não encontrado |
+| 540066 | Hs_Sg_Book | 3 | weapon-generic | Não encontrado |
+| 550096 | Hs_Wz_Wand | 3 | weapon-generic | Não encontrado |
+| 550097 | Hs_Sa_Wand | 3 | weapon-generic | Não encontrado |
+| 550098 | Hs_Pr_Holy_Wand | 3 | weapon-generic | Não encontrado |
+| 550099 | Hs_Pr_Wand | 3 | weapon-generic | Não encontrado |
+| 550100 | Hs_Sl_Stick | 3 | weapon-generic | Não encontrado |
+| 550101 | Hs_Sl_Wand | 3 | weapon-generic | Não encontrado |
+| 550102 | Hs_Sl_Soul_Wand | 3 | weapon-generic | Não encontrado |
+| 550103 | Hs_Su_Min_Puppy_Pool | 3 | weapon-generic | Não encontrado |
+| 550104 | Hs_Su_Puppy_Pool | 3 | weapon-generic | Não encontrado |
+| 550105 | Hs_Su_Puppy_Pool_Model | 3 | weapon-generic | Não encontrado |
+| 550106 | Hs_Nv_Rod | 3 | weapon-generic | Não encontrado |
+| 550107 | Hs_Nv_Wand | 3 | weapon-generic | Não encontrado |
+| 560039 | Hs_Mo_Knuckle | 3 | weapon-generic | Não encontrado |
+| 560040 | Hs_Mo_Claw | 3 | weapon-generic | Não encontrado |
+| 570034 | Hs_Ba_Violin | 3 | weapon-generic | Não encontrado |
+| 570035 | Hs_Ba_Guitar | 3 | weapon-generic | Não encontrado |
+| 580035 | Hs_Dc_Rope | 3 | weapon-generic | Não encontrado |
+| 580036 | Hs_Dc_Whip | 3 | weapon-generic | Não encontrado |
+| 590050 | Hs_Bs_Mace | 3 | weapon-generic | Não encontrado |
+| 590051 | Hs_Am_Mace | 3 | weapon-generic | Não encontrado |
+| 590052 | Hs_Mo_Mace | 3 | weapon-generic | Não encontrado |
+| 600032 | Hs_Kn_Zweihander | 3 | weapon-generic | Não encontrado |
+| 610043 | Hs_Asc_Katar | 3 | weapon-generic | Não encontrado |
+| 620021 | Hs_Bs_Giant_Axe | 3 | weapon-generic | Não encontrado |
+| 630020 | Hs_Kn_Lance | 3 | weapon-generic | Não encontrado |
+| 640038 | Hs_Wz_Staff | 3 | weapon-generic | Não encontrado |
+| 640039 | Hs_Wz_Magical_Staff | 3 | weapon-generic | Não encontrado |
+| 650030 | Hs_Nj_Humma | 3 | weapon-generic | Não encontrado |
+| 700061 | Hs_Rg_Bow | 3 | weapon-generic | Não encontrado |
+| 700062 | Hs_Ht_Bow | 3 | weapon-generic | Não encontrado |
+| 700063 | Hs_Ht_Crossbow | 3 | weapon-generic | Não encontrado |
+| 700064 | Hs_Bd_Bow | 3 | weapon-generic | Não encontrado |
+| 800017 | Hs_Gs_Revolver | 3 | weapon-generic | Não encontrado |
+| 810016 | Hs_Gs_Rifle | 3 | weapon-generic | Não encontrado |
+| 820012 | Hs_Gs_Shotgun | 3 | weapon-generic | Não encontrado |
+| 830016 | Hs_Gs_Gatling | 3 | weapon-generic | Não encontrado |
+| 840011 | Hs_Gs_Launcher | 3 | weapon-generic | Não encontrado |
+| 24684 | S_SNV_Weapon | 2 | shadow-generic | Não encontrado |

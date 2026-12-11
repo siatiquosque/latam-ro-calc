@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ArchMage, AssassinCross, HyperNovice, SuperNovice, Warlock } from './index';
 import { SKILL_ID_BY_NAME } from '../skills';
 import { IntensificationFn } from '../constants/share-active-skills';
+import { JobBuffs } from '../constants/job-buffs';
 import { ElementType } from '../constants/element-type.const';
 import { AtkSkillModel } from './_character-base.abstract';
 
@@ -93,9 +94,12 @@ describe('Superaprendiz — Telecinesia / Impacto Espiritual', () => {
     for (const name of ['Fire Bolt', 'Psychic Wave', 'Tiger Cannon', 'Ignition Break']) {
       expect(atk(superNovice, name), name).toBeDefined();
     }
-    for (const name of ['Improve Concentration', 'Cart Boost']) {
-      expect(active(superNovice, name), name).toBeDefined();
-    }
+    expect(active(superNovice, 'Cart Boost')).toBeDefined();
+    // Concentrar is one of the Superaprendiz's own effects, so his row is the class one.
+    // The shared buff list carries the same factory for everyone else, and the panel hides
+    // that copy for him — see buff-panel-duplicate-rows.spec.ts.
+    expect(active(superNovice, 'Improve Concentration')).toBeDefined();
+    expect(JobBuffs.some((buff) => buff.name === 'Improve Concentration')).toBe(true);
   });
 });
 

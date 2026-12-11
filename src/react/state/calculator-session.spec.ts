@@ -15,6 +15,8 @@ import { ItemTypeEnum } from '../../app/constants/item-type.enum';
 import { translate } from '../../app/core/i18n';
 import { LocalePreferences } from '../services/locale';
 import { DEFAULT_CATALOG } from '../../app/i18n';
+import { decodeShared, encodeBuild } from '../../app/core/share-codec';
+import { readShareToken } from '../../app/core/share-path';
 
 // `storedLocale` is seeded before the store is built, because that is when a returning
 // reader's choice is read — a test that set it afterwards would always boot Portuguese.
@@ -535,6 +537,58 @@ describe('plain calculator session', () => {
     session.onMonsterChange();
     await vi.advanceTimersByTimeAsync(1500);
     expect(session.totalSummary.monster.hp).toBe(session.monsterDataMap[21067].stats.health);
+    session.dispose();
+  });
+
+  // A link is how somebody shows a number to somebody else, and the target, its Aliviar
+  // level and the ticked Efeitos all move that number while living outside the build.
+  it('opens a share link on the sender’s target, Aliviar level and Efeitos, and hands them on', async () => {
+    const posted = readFileSync('src/app/replay/__tests__/fixtures/se-betelgeuse-firmamento-build.txt', 'utf8').trim();
+    const battle = { monster: 20994, relieveLevel: 5, betelgeuseHp: 500_000_000, effects: ['Carta Jitterbug'] };
+    const link = `https://calc.test/s/${encodeBuild(decodeShared(posted)!.preset, null, undefined, battle)}/`;
+
+    const { session, storage } = makeSession();
+    vi.stubGlobal('window', { location: new URL(link), history: { state: null, replaceState: vi.fn() } });
+    session.start();
+    await vi.advanceTimersByTimeAsync(3000);
+    session.viewReady();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.selectedMonster).toBe(20994);
+    expect(session.relieveLevel).toBe(5);
+    expect(session.betelgeuseHp).toBe(500_000_000);
+    expect(session.totalSummary.monster.hp).toBe(500_000_000);
+    expect(session.chanceList.map((chance) => chance.name)).toEqual(expect.arrayContaining(['Carta Jitterbug', 'FOR Ancestral']));
+    expect(session.selectedChances).toEqual(['Carta Jitterbug']);
+    // The proc is in the number, not just ticked: the transform is worth about ×2.
+    const { skillMaxDamage, effectedSkillDamageMax } = session.totalSummary.dmg;
+    expect(effectedSkillDamageMax / skillMaxDamage).toBeGreaterThan(1.9);
+    // Kept the way a pick in the target card is, so a refresh finds build and target together.
+    expect(storage.getItem('monster')).toBe('20994');
+    expect(storage.getItem('monsterRelieve')).toBe('5');
+
+    session.openShareDialog();
+    const again = decodeShared(readShareToken(session.shareUrl));
+    expect(again?.battle).toEqual(battle);
+    expect(again?.preset.class).toBe(session.model.class);
+    session.dispose();
+  });
+
+  it('leaves this browser’s own target alone for a link minted before the target travelled', async () => {
+    const posted = readFileSync('src/app/replay/__tests__/fixtures/se-betelgeuse-firmamento-build.txt', 'utf8').trim();
+    const { session } = makeSession();
+    session.selectedMonster = 20994;
+    session.onMonsterChange();
+    session.relieveLevel = 3;
+    session.onRelieveLevelChange();
+    vi.stubGlobal('window', { location: new URL(`https://calc.test/s/${posted}/`), history: { state: null, replaceState: vi.fn() } });
+    session.start();
+    await vi.advanceTimersByTimeAsync(3000);
+
+    expect(session.model.class).toBe(decodeShared(posted)!.preset.class);
+    expect(session.selectedMonster).toBe(20994);
+    expect(session.relieveLevel).toBe(3);
+    expect(session.selectedChances).toEqual([]);
     session.dispose();
   });
 
@@ -1113,6 +1167,161 @@ describe('comparing a saved simulation', () => {
 
     expect(session.isAllowLeftWeaponByClass).toBe(false);
     expect(session.compareItemNames).not.toContain(ItemTypeEnum.leftWeapon);
+
+    session.dispose();
+  });
+});
+
+describe('the buff rows a class is offered', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  const COMET_AMP = 'Comet Amp';
+  const CONCENTRATION = 'Improve Concentration';
+  const BRAGI = "Bragi's Poem";
+  const WARLOCK = 6;
+  const HIGH_WIZARD = 4010;
+  const TROUBADOUR = 4263;
+  const SOUL_REAPER = 3;
+  const sharedRowOf = (session: CalculatorSession, name: string) => session.skillBuffs.find(buff => buff.name === name)!;
+  const sharedRow = (session: CalculatorSession) => sharedRowOf(session, COMET_AMP);
+  const indexOfShared = (session: CalculatorSession, name = COMET_AMP) => session.skillBuffs.findIndex(buff => buff.name === name);
+  const indexOfActive = (session: CalculatorSession, name = COMET_AMP) => session.activeSkills.findIndex(skill => skill.name === name);
+  const load = async (set: Record<string, unknown>) => {
+    const { session, storage } = makeSession();
+    storage.setItem('ro-set', JSON.stringify({ level: 200, jobLevel: 60, int: 130, ...set }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    return session;
+  };
+
+  it('hides the shared Cometa row for a Warlock, who has his own', async () => {
+    const { session, storage } = makeSession();
+    storage.setItem('ro-set', JSON.stringify({ class: WARLOCK, level: 200, jobLevel: 60, int: 130 }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.supersededBuffs.has(COMET_AMP)).toBe(true);
+    expect(session.isMonsterDebuffRow(sharedRow(session))).toBe(false);
+    expect(session.activeSkills.filter(skill => skill.isDebuff && skill.name === COMET_AMP)).toHaveLength(1);
+
+    session.dispose();
+  });
+
+  it('keeps it for a class that only receives the debuff', async () => {
+    const { session, storage } = makeSession();
+    storage.setItem('ro-set', JSON.stringify({ class: HIGH_WIZARD, level: 200, jobLevel: 60, int: 130 }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.supersededBuffs.has(COMET_AMP)).toBe(false);
+    expect(session.isMonsterDebuffRow(sharedRow(session))).toBe(true);
+    expect(session.activeSkills.some(skill => skill.name === COMET_AMP)).toBe(false);
+
+    session.dispose();
+  });
+
+  // A build saved while the shared row was the one on screen must not lose its 50%.
+  it('moves a saved shared selection onto the class row that replaces it', async () => {
+    const { session, storage } = makeSession();
+    storage.setItem('ro-set', JSON.stringify({ class: WARLOCK, level: 200, jobLevel: 60, int: 130,
+      skillBuffMap: { [COMET_AMP]: 1 } }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.model.skillBuffs[indexOfShared(session)]).toBe(0);
+    expect(session.model.activeSkills[indexOfActive(session)]).toBe(1);
+
+    session.dispose();
+  });
+
+  it('leaves the class row alone when it is already on', async () => {
+    const { session, storage } = makeSession();
+    storage.setItem('ro-set', JSON.stringify({ class: WARLOCK, level: 200, jobLevel: 60, int: 130,
+      skillBuffMap: { [COMET_AMP]: 1 }, activeSkillMap: { [COMET_AMP]: 1 } }));
+    session.start();
+    await vi.advanceTimersByTimeAsync(1500);
+
+    expect(session.model.skillBuffs[indexOfShared(session)]).toBe(0);
+    expect(session.model.activeSkills[indexOfActive(session)]).toBe(1);
+
+    session.dispose();
+  });
+
+  /**
+   * The card's own two examples, on the "Buffs" side of the same rule: the Maestro casts
+   * Concentrar (down the Arqueiro line) and Poema de Bragi, so both belong under
+   * "Habilidades e efeitos ativos" and neither may still be listed under "Buffs".
+   */
+  it('hides the shared Concentrar and Poema de Bragi rows for a Maestro, who casts both', async () => {
+    const session = await load({ class: TROUBADOUR });
+
+    for (const name of [CONCENTRATION, BRAGI]) {
+      expect(session.supersededBuffs.has(name), name).toBe(true);
+      expect(session.isSharedBuffRow(sharedRowOf(session, name)), name).toBe(false);
+      expect(session.activeSkills.filter(skill => skill.name === name), name).toHaveLength(1);
+    }
+
+    session.dispose();
+  });
+
+  it('keeps Concentrar under "Buffs" for a class that only receives it', async () => {
+    const session = await load({ class: HIGH_WIZARD });
+
+    expect(session.supersededBuffs.has(CONCENTRATION)).toBe(false);
+    expect(session.isSharedBuffRow(sharedRowOf(session, CONCENTRATION))).toBe(true);
+    expect(session.activeSkills.some(skill => skill.name === CONCENTRATION)).toBe(false);
+
+    session.dispose();
+  });
+
+  // Builds saved while Concentrar was a shared-only row (between PR #135 and this change)
+  // name it under `skillBuffMap`; the level has to land on the class row that replaced it.
+  it('moves a saved shared buff level onto the class row that replaces it', async () => {
+    const session = await load({ class: TROUBADOUR, skillBuffMap: { [CONCENTRATION]: 7 } });
+
+    expect(session.model.skillBuffs[indexOfShared(session, CONCENTRATION)]).toBe(0);
+    expect(session.model.activeSkills[indexOfActive(session, CONCENTRATION)]).toBe(7);
+
+    session.dispose();
+  });
+
+  // Older builds, saved while the Arqueiro line had its own row, name it under
+  // `activeSkillMap` instead — and that is the row again, so the level is simply read.
+  it('reads a saved class level straight back', async () => {
+    const session = await load({ class: TROUBADOUR, activeSkillMap: { [CONCENTRATION]: 10 } });
+
+    expect(session.model.activeSkills[indexOfActive(session, CONCENTRATION)]).toBe(10);
+    expect(session.model.skillBuffs[indexOfShared(session, CONCENTRATION)]).toBe(0);
+
+    session.dispose();
+  });
+
+  it('leaves a shared level alone for a class that has no row of its own', async () => {
+    const session = await load({ class: HIGH_WIZARD, skillBuffMap: { [CONCENTRATION]: 7 } });
+
+    expect(session.model.skillBuffs[indexOfShared(session, CONCENTRATION)]).toBe(7);
+
+    session.dispose();
+  });
+
+  /**
+   * Espírito da Fada is why the carry is written in terms of the bonus rather than the stored
+   * number. The shared row is a yes/no whose "Sim" is stored as 1; the class row is a
+   * ten-level ladder whose 1 is Nv 1 (MATK +10). Carrying the number across would read the
+   * saved build as Nv 1 and quietly drop 40 MATK — what the two have in common is the bonus
+   * the shared "Sim" grants, which on the class ladder is Nv 5.
+   */
+  it('carries a saved shared selection by what it grants, not by its stored number', async () => {
+    const session = await load({ class: SOUL_REAPER, skillBuffMap: { 'Fairy Soul': 1 } });
+    const classRow = session.activeSkills.find(skill => skill.name === 'Fairy Soul')!;
+    const carried = session.model.activeSkills[indexOfActive(session, 'Fairy Soul')];
+
+    expect(session.model.skillBuffs[indexOfShared(session, 'Fairy Soul')]).toBe(0);
+    expect(classRow.dropdown.find(option => option.value === carried)!.bonus)
+      .toEqual(sharedRowOf(session, 'Fairy Soul').dropdown.find(option => option.value === 1)!.bonus);
+    expect(carried).toBe(5);
 
     session.dispose();
   });

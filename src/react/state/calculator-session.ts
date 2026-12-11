@@ -15,6 +15,7 @@ import { IconName } from 'src/app/ui/icon-names';
 import { TextKey, Translate } from 'src/app/i18n';
 import { PresetModel } from 'src/app/api-services/models/preset-model';
 import { SKILL_ID_BY_NAME, resolveSkillMeta } from 'src/app/skills';
+import { hasHealingPanel } from 'src/app/core/heal-gate';
 import { BUFF_BONUS_LABELS, bonusKeyLabel, resolveSkillKey } from 'src/app/core/bonus-key-label';
 import { AllowedCompareItemTypes } from 'src/app/app-config';
 import {
@@ -70,7 +71,7 @@ import { MainModel } from '../../app/models/main.model';
 import { environment } from 'src/environments/environment';
 import { getClassDropdownList } from '../../app/jobs/_class-list';
 import { HIDDEN_CLASS_IDS } from '../../app/jobs/hidden-classes';
-import { racePtBr, sizePtBr, elementPtBr } from '../../app/constants/monster-i18n';
+import { racePtBr, sizePtBr } from '../../app/constants/monster-i18n';
 import { ChanceModel } from '../../app/models/chance-model';
 import { DamageFormulaCalc } from '../../app/models/damage-summary.model';
 import { DropdownModel, ItemDropdownModel } from '../../app/models/dropdown.model';
@@ -78,11 +79,11 @@ import { HpSpTable } from '../../app/models/hp-sp-table.model';
 import { ItemListModel } from '../../app/models/item-list.model';
 import { ItemModel, itemBonusScriptEntries } from '../../app/models/item.model';
 import { MonsterModel } from '../../app/models/monster.model';
-import { BETELGEUSE_HP_OPTIONS, normalizeBetelgeuseHp, withBetelgeuseHp } from '../../app/constants/betelgeuse-hp';
+import { BETELGEUSE_HP_OPTIONS, BETELGEUSE_ID, normalizeBetelgeuseHp, withBetelgeuseHp } from '../../app/constants/betelgeuse-hp';
 import { BaseStateCalculator } from 'src/app/core/base-state-calculator';
 import { Calculator } from 'src/app/core/calculator';
 import { OFF_HAND_NEEDS_WEAPON, OFF_HAND_RIVAL, OffHandSlot, resolveOffHandEviction } from 'src/app/core/off-hand-slots';
-import { applyGuaranaCandy, CalcChainInput, CalculatorController, collectAspdPotionSources, collectBuffBonuses, collectChanceSources, collectConsumables, withoutWeaponlessTalismans } from 'src/app/core/calculator-controller';
+import { applyGuaranaCandy, CalcChainInput, CalculatorController, collectAspdPotionSources, collectBuffBonuses, collectChanceSources, collectConsumables, matchingClassOption, supersededBuffNames, withoutWeaponlessTalismans } from 'src/app/core/calculator-controller';
 import { customOptionScripts, ensureCustomAttachment } from 'src/app/core/custom-attachments';
 import { CalcStorage } from 'src/app/core/calc-storage';
 import { ElementType } from 'src/app/constants/element-type.const';
@@ -95,6 +96,7 @@ import { canUsedByClass } from 'src/app/utils/can-used-by-class';
 import { stackRange } from 'src/app/utils/skill-stack';
 import { SLOTS_BY_KEY } from 'src/app/app-config/equipment-slots';
 import { SlotListBag } from '../../app/layout/pages/ro-calculator/equipment-grid/slot-list-bag.model';
+import { disambiguateAtkSkillLabels } from 'src/app/core/atk-skill-picker-label';
 import { compactRotationForShare, defaultAtkSkill, findRotationSkill, firstRealSkill, isBasicAttack, isOffensiveSkill, pruneRotationForClass, splitSkillValue } from 'src/app/core/rotation';
 import { MAX_ROTATION_TABS, activeRotationTab, addRotationTab, mapRotationTabs, readRotationTabs, removeRotationTab, selectRotationTab, syncRotationTabs } from 'src/app/core/rotation-tabs';
 import { RotationScheduleStep } from 'src/app/core/rotation-schedule';
@@ -118,7 +120,7 @@ import { SavedSimulation, SavedSimulationStore } from 'src/app/core/saved-simula
 import { isDefenderKey, PlayerTargetProfile, PvpMode } from 'src/app/core/pvp';
 import { buildReductionCategories, collectContributingKeys, ReductionCategory, ReductionRow, reductionRowClickable as reductionRowClickableFn, sourcesContributeAnyKey } from '../../app/layout/pages/ro-calculator/reduction-breakdown';
 import { buildStatsSummary, statOriginFor, StatsSummaryView, SummaryHeadline, SummaryRow } from '../../app/layout/pages/ro-calculator/stats-summary';
-import { encodeBuild, decodeShared } from 'src/app/core/share-codec';
+import { encodeBuild, decodeShared, ShareBattle } from 'src/app/core/share-codec';
 import { EXTRA_TARGETS_STORAGE_KEY, ExtraTargetRow, critRateOf, describeTarget, readExtraTargets, sanitizeExtraTargets, worstTarget } from './extra-targets';
 import { shareEntryHref } from 'src/app/core/share-entry';
 import { buildSharePath, readShareToken, SHARE_PATH_PREFIX } from 'src/app/core/share-path';
@@ -156,6 +158,10 @@ interface MonsterSelectItemGroup extends SelectItemGroup {
 
 const Characters = getClassDropdownList();
 const compareItemNames = new Intl.Collator('pt-BR').compare;
+
+/** True when `value` picks an option of `dropdown` that counts as "on" (`isUse`). */
+const isOptionOn = (dropdown: { value: any; isUse?: boolean }[], value: any) =>
+  !!dropdown.find((option) => option.value === value)?.isUse;
 
 interface ClassModel extends Partial<Record<ItemTypeEnum, number>> {
   rawOptionTxts: string[];
@@ -232,6 +238,8 @@ export class CalculatorSession extends Store<number> {
   mapEnchant!: Map<string, ItemModel>;
   enchants: DropdownModel[] = [];
   skillBuffs = JobBuffs;
+  /** Shared buff rows the selected class casts itself; see {@link supersededBuffNames}. */
+  supersededBuffs = new Set<string>();
 
   isInProcessingPreset = false;
 
@@ -340,6 +348,17 @@ export class CalculatorSession extends Store<number> {
   pvpSummary: any = null;
   /** The compared build against the same PVP target; null when not comparing. */
   pvpSummary2: any = null;
+  /**
+   * What a heal reads off the build, for the Cura panel — card c3W2qySdAGV69qMOyM5w.
+   *
+   * Snapshots and not results: the panel solves its own rotation from them when it
+   * renders, with code that loads on demand, so nothing about healing is computed here.
+   * The rotation itself is part of the build (`MainModel.healRotation` and its siblings)
+   * and travels in the share link like the attack rotation does. Null for every class
+   * without a Cura panel; `healInputs2` is the compared build's.
+   */
+  healInputs: any = null;
+  healInputs2: any = null;
   /** "Redução de dano" popover data: the current build's own reductions (main stats,
    *  mode-independent) and the selected PVP target's reductions (HUD, with the WoE
    *  layer for the active mode). Recomputed on each calculate()/calculatePvp(). */
@@ -522,6 +541,13 @@ export class CalculatorSession extends Store<number> {
    *  carry different gear, so a proc can exist on one side only. */
   selectedChances2 = [] as string[];
   selectedChances = [] as string[];
+  /**
+   * True from the moment a share link's Efeitos are ticked until a full pass has run on
+   * the build they came with. `refreshChanceList` holds its pruning meanwhile: restoring
+   * the comparison refreshes the list before the loaded build has been calculated even
+   * once, and against that empty list every ticked name looks stale.
+   */
+  private sharedEffectsPending = false;
 
   isCalculating = false;
   /** The rotation as the panel sees it: per-entry damage/timing plus the solved cycle. */
@@ -805,12 +831,24 @@ export class CalculatorSession extends Store<number> {
   ) {
     super(0);
     const unsubscribe = this.layoutService.previews.subscribe(() => this.action(() => {
+      // The target picker is built from monster.json alone, so it refreshes whether or not
+      // a character is loaded — unlike the item lists below.
+      if (this.monsterDataMap) this.setMonsterDropdownList();
       if (!this.items || !this.selectedCharacter) return;
       this.setItemList();
       this.setItemDropdownList();
       this.setAmmoDropdownList();
       this.setClassSkill();
       this.setDefaultSkill();
+      // The 275/60 levels live in the same dropdowns as the live ones, so the toggle has to
+      // rebuild them — and pull a character already past the live cap back under it. A level
+      // it actually moves has to go through the same two recomputations a manual change
+      // does, or the trait budget keeps the figure it had at the preview level.
+      this.setClassMinMaxLvl();
+      const { level, jobLevel } = this.model;
+      normalizeClassLimits(this.model, this.selectedCharacter, { allowPreviewLevels: this.showPreviews });
+      if (this.model.level !== level) this.updateAvailablePoints();
+      if (this.model.jobLevel !== jobLevel) this.setJobBonus();
       this.updateItemEvent.next(true);
     }));
     this.allSubs.push({ unsubscribe });
@@ -889,6 +927,7 @@ export class CalculatorSession extends Store<number> {
     this.lifetime.watch((async () => { try { const result = await this.initData(); this.lifetime.check();
 await ((_event?: unknown) => {
           this.importCustomItemFromUrl();
+          this.applySharedTarget(shared?.battle ?? null);
           return this.loadItemSet(shared?.preset ?? localStorage.getItem('ro-set'));
         })(); this.lifetime.check(); } finally { ((_event?: unknown) => {
           this.bootChainDone = true;
@@ -899,6 +938,7 @@ await ((_event?: unknown) => {
           // that was active before the refresh. Either way a `null` clears any active
           // comparison, matching how loading a saved sim behaves.
           this.restoreCompareState(shared ? shared.compare : this.calcStorage.readCompareState());
+          this.applySharedEffects(shared?.battle ?? null);
           if (shared) {
             this.messageService.add({ severity: 'success', summary: this.text('cs.simLoaded'), detail: this.text('cs.loadedFromLink') });
           }
@@ -979,6 +1019,7 @@ await ((_event?: unknown) => {
         this.onSelectItemDescription(Boolean(this.selectedCompareItemDesc));
         this.applySummaryTables();
 
+        this.sharedEffectsPending = false;
         this.refreshChanceList();
 
         this.equipRevision += 1;
@@ -1666,10 +1707,37 @@ await ((_event?: unknown) => {
     this.onRotationChange({ rotation: previous, stacks: previousStacks });
   }
 
+  /**
+   * Whether the Cura panel is shown at all: only for the ArchBishop line, as the card
+   * asks. Read by the accordion, which leaves the tab out entirely for anyone else.
+   */
+  get hasHealingPanel(): boolean {
+    return hasHealingPanel(this.selectedCharacter?.className);
+  }
+
+  /**
+   * Store a change the Cura panel made to its own fields of the build.
+   *
+   * No recalculation: the heal rotation is solved by the panel from `healInputs`, and
+   * nothing the engine computes reads these fields. Saving and repainting is all a change
+   * to them needs, which is also why editing a heal step never shows the spinner.
+   */
+  onHealChange(patch: Partial<MainModel>) {
+    Object.assign(this.model, patch);
+    this.saveCurrentStateItemset();
+    this.publish();
+  }
+
+  /** The snapshot the Cura panel solves from, or null when this class has no panel. */
+  private healInputsOf(calc: Calculator, summary: any) {
+    return this.hasHealingPanel ? { ...calc.getHealInputs(), hitPerSecs: summary?.calc?.hitPerSecs || 0 } : null;
+  }
+
   private calculate() {
     const calc = this.prepare(this.calculator);
 
     this.totalSummary = calc.getTotalSummary();
+    this.healInputs = this.healInputsOf(calc, this.totalSummary);
     this.autoCastSimulation = buildAutoCastSimulation({
       calc,
       model: this.model,
@@ -1727,6 +1795,7 @@ await ((_event?: unknown) => {
       const m2 = JSON.parse(JSON.stringify(this.model2));
       const calc2 = this.prepare(this.calculator2, m2);
       this.totalSummary2 = calc2.getTotalSummary();
+      this.healInputs2 = this.healInputsOf(calc2, this.totalSummary2);
       this.autoCastSimulation2 = buildAutoCastSimulation({
         calc: calc2,
         model: { ...this.model, ...m2 },
@@ -1800,6 +1869,7 @@ await ((_event?: unknown) => {
   private refreshChanceList() {
     this.chanceList = this.calculator.chanceList.slice();
     this.chanceList2 = this.isEnableCompare ? this.calculator2.chanceList.slice() : [];
+    if (this.sharedEffectsPending) return;
 
     this.selectedChances = this.selectedChances.filter((name) => this.chanceList.some((c) => c.name === name));
     this.selectedChances2 = this.selectedChances2.filter((name) => this.chanceList2.some((c) => c.name === name));
@@ -1839,10 +1909,29 @@ await ((_event?: unknown) => {
     return this.isEnableCompare && !!this.totalSummary2;
   }
 
-  /** The skill panel groups every target-side effect together without changing the
-   * source arrays: the template keeps each row's original index for its model binding. */
-  get hasSkillDebuffs(): boolean {
-    return this.skillBuffs.some((skill) => skill.isDebuff && this.isSkillVisible(skill)) || this.activeSkills.some((skill) => skill.isDebuff && this.isSkillVisible(skill));
+  /**
+   * True for a shared `JobBuffs` row the panel still shows this class. The two sections fed
+   * from that catalog — "Buffs" and the top half of "Debuffs no monstro" — ask the same
+   * question and differ only in which side of `isDebuff` they take, so the rule lives here
+   * once and each section adds its own half below.
+   *
+   * A buff the selected class casts itself is listed from its own row instead, under
+   * "Habilidades e efeitos ativos" or at the bottom of the debuff section: Concentrar for
+   * the Arqueiro line, Poema de Bragi for the Maestro, Cometa for the Bruxo. See
+   * {@link supersededBuffNames}, which also says why a few pairs keep both rows.
+   */
+  private isSharedRowShown(skill: { name: string; preview?: boolean }): boolean {
+    return !this.supersededBuffs.has(skill.name) && this.isSkillVisible(skill);
+  }
+
+  /** The shared half of "Debuffs no monstro"; the class's own debuff rows follow it. */
+  isMonsterDebuffRow(skill: { name: string; isDebuff?: boolean; preview?: boolean }): boolean {
+    return !!skill.isDebuff && this.isSharedRowShown(skill);
+  }
+
+  /** The "Buffs" section: everything received rather than cast by the class itself. */
+  isSharedBuffRow(skill: { name: string; isDebuff?: boolean; preview?: boolean }): boolean {
+    return !skill.isDebuff && this.isSharedRowShown(skill);
   }
 
   /** Class-specific active effects stay separate from target-side debuffs. */
@@ -2437,7 +2526,7 @@ await ((_event?: unknown) => {
     // single-skill build's token stays exactly what it was before rotations existed.
     const preset = compactRotationForShare(this.currentPreset() as unknown as Record<string, any>);
     const definitions = customDefinitionsForBuild([preset, this.currentCompareState()?.model2 ?? {}], this.items);
-    const token = encodeBuild(preset, this.currentCompareState(), definitions);
+    const token = encodeBuild(preset, this.currentCompareState(), definitions, this.currentShareBattle());
     // A real path, not a #fragment: the fragment never reaches a server, so no crawler
     // could tell one shared build from another and every preview looked the same.
     // `origin` alone, never `pathname` — opening the dialog while already on a share
@@ -2445,10 +2534,64 @@ await ((_event?: unknown) => {
     return `${window.location.origin}${buildSharePath(token)}`;
   }
 
+  /**
+   * What the build is being simulated against: the half of a share link that is not the
+   * build. It lives in this browser's own storage rather than in the preset, which is right
+   * for a saved simulation and wrong for a link — the reader would open the sender's gear
+   * on their own target, with no proc ticked, and be shown a different number.
+   */
+  private currentShareBattle(): ShareBattle {
+    return {
+      monster: this.selectedMonster,
+      relieveLevel: this.relieveLevel,
+      betelgeuseHp: this.selectedMonster === BETELGEUSE_ID ? this.betelgeuseHp : undefined,
+      effects: this.selectedChances,
+      compareEffects: this.isEnableCompare ? this.selectedChances2 : undefined,
+    };
+  }
+
+  /**
+   * Put the target a share link carried in place of this browser's own, and keep it the
+   * way a pick in the target card would: the build it arrived with replaces the autosave,
+   * so a refresh has to find the two still together.
+   *
+   * A link that names a target states its Aliviar level too — absent means off, not
+   * "whatever was chosen here last". A target this dataset does not have is left alone.
+   */
+  private applySharedTarget(battle: ShareBattle | null): void {
+    if (!battle?.monster || !this.monsterDataMap?.[battle.monster]) return;
+
+    this.selectedMonster = battle.monster;
+    if (battle.betelgeuseHp && battle.monster === BETELGEUSE_ID) {
+      this.betelgeuseHp = normalizeBetelgeuseHp(battle.betelgeuseHp);
+      localStorage.setItem('betelgeuseHp', String(this.betelgeuseHp));
+    }
+    this.relieveLevel = normalizeMonsterRelieveLevel(this.selectedMonster, battle.relieveLevel ?? 0);
+    this.calcStorage.writeRelieveLevel(this.relieveLevel);
+    localStorage.setItem('monster', this.selectedMonster.toString());
+    this.selectedMonsterName = this.monsterDataMap[this.selectedMonster]?.name;
+  }
+
+  /**
+   * Tick the "Efeitos" a share link carried. Only once the build is fully loaded and the
+   * comparison restored: a pass drops the ticked names its own list does not offer
+   * (`refreshChanceList`), and one over half-loaded gear, or made before the compared
+   * build exists, offers none of them. `sharedEffectsPending` covers the rest of the way
+   * to the full pass requested here.
+   */
+  private applySharedEffects(battle: ShareBattle | null): void {
+    if (!battle?.effects?.length && !battle?.compareEffects?.length) return;
+
+    this.selectedChances = [...(battle.effects ?? [])];
+    this.selectedChances2 = [...(battle.compareEffects ?? [])];
+    this.sharedEffectsPending = true;
+    this.updateItemEvent.next(1);
+  }
+
   /** Read & consume a shared build from the URL — the canonical /s/<token>/ path or
    *  the legacy ?b=... query — then clean the URL so a refresh/copy doesn't re-apply
    *  or leak the token. `readShareToken` reads it raw, never via URLSearchParams. */
-  private consumeSharedBuild(): { preset: PresetModel; compare: CompareState | null; items: CustomItemDefinition[] } | null {
+  private consumeSharedBuild(): { preset: PresetModel; compare: CompareState | null; items: CustomItemDefinition[]; battle: ShareBattle | null } | null {
     try {
       // The URL the page was opened with — not the live one, which the router has
       // already rewritten to '#/' by now (see share-entry.ts).
@@ -2457,7 +2600,7 @@ await ((_event?: unknown) => {
       const shared = decodeShared(token);
       this.stripSharedBuildFromUrl();
       if (!shared) return null;
-      return { preset: shared.preset as PresetModel, compare: shared.compare, items: shared.items ?? [] };
+      return { preset: shared.preset as PresetModel, compare: shared.compare, items: shared.items ?? [], battle: shared.battle };
     } catch (error) {
       console.error(error);
       return null;
@@ -2879,6 +3022,9 @@ await ((_event?: unknown) => {
   private setClassInstant() {
     this.selectedCharacter = this.classInstanceOf(this.model.class);
     this.loadedClassId = this.model.class;
+    // Before setSkillModelArray(), which folds a superseded row's saved value into the
+    // class row it hides.
+    this.supersededBuffs = supersededBuffNames(JobBuffs, this.selectedCharacter.activeSkills);
     this.calculator.setClass(this.selectedCharacter);
     this.isAllowTraitStat = this.selectedCharacter.isAllowTraitStat();
     this.mainStatusList = createNumberDropdownList({ from: 1, to: this.selectedCharacter.maxBaseStat });
@@ -2994,23 +3140,10 @@ await ((_event?: unknown) => {
     this.activeSkills = this.selectedCharacter.activeSkills.map(localize);
     this.passiveSkills = this.selectedCharacter.passiveSkills.map(localize);
     // Atk skills can repeat the same name with different fixed properties (e.g. Adoramus
-    // cast as Holy vs Neutral). After localizing the bare skill name, disambiguate any
-    // repeated name by appending its element, so the picker reads "Adoramus - Sagrado".
+    // cast as Holy vs Neutral). The rule that keeps two picker rows from reading the same
+    // lives in core/atk-skill-picker-label.ts, where a spec holds every class to it.
     const catalog = this.selectedCharacter.getAtkSkills(this.model.skillFormulaVersion).filter(skill => this.isSkillVisible(skill));
-    const localizedAtkSkills = catalog.map(localize);
-    const seenLabel = new Set<string>();
-    const dupLabels = new Set<string>();
-    for (const s of localizedAtkSkills) {
-      if (seenLabel.has(s.label)) dupLabels.add(s.label);
-      seenLabel.add(s.label);
-    }
-    this.atkSkills = localizedAtkSkills.map((s) => {
-      // An explicit labelSuffix always wins — it disambiguates same-name/same-element
-      // variants (e.g. a ground skill's Inicial burst vs its Contínuo field) that the
-      // element-based fallback below can't tell apart.
-      if ((s as any).labelSuffix) return { ...s, label: `${s.label} (${(s as any).labelSuffix})` };
-      return dupLabels.has(s.label) && s.element ? { ...s, label: `${s.label} - ${elementPtBr(s.element)}` } : s;
-    });
+    this.atkSkills = disambiguateAtkSkillLabels(catalog.map(localize));
     // Utility entries (Esconderijo, Infiltrar) exist for the rotation only: the old
     // single-skill panel asks "how much does this skill hit for", which they never answer.
     this.offensiveSkills = [...new Set(catalog.filter(isOffensiveSkill).map((a) => a.name)).values()].map((name) => {
@@ -3025,9 +3158,20 @@ await ((_event?: unknown) => {
       minMaxLevel: [min, max],
       maxJob,
     } = this.selectedCharacter.minMaxLevelCap;
+    // kRO's 275/60 expansion, which LATAM has not shipped. The levels past the live cap are
+    // offered in the same two dropdowns, marked Prévia, so the player raises their own cap
+    // by picking a level instead of flipping a second setting. Prévias = Não removes them.
+    const preview = this.showPreviews ? this.selectedCharacter.previewLevelCap : null;
+    const suffix = this.text('cs.previewSuffix');
+    const tagAbove = (liveCap: number) => (option: DropdownModel) =>
+      Number(option.value) > liveCap ? { ...option, label: `${option.label}${suffix}` } : option;
 
-    this.levelList = createNumberDropdownList({ from: min, to: max });
-    this.jobList = createNumberDropdownList({ from: 1, to: maxJob, excludingNumbers: this.selectedCharacter.excludedJobLevels });
+    this.levelList = createNumberDropdownList({ from: min, to: preview?.minMaxLevel[1] ?? max }).map(tagAbove(max));
+    this.jobList = createNumberDropdownList({
+      from: 1,
+      to: preview?.maxJob ?? maxJob,
+      excludingNumbers: this.selectedCharacter.excludedJobLevels,
+    }).map(tagAbove(maxJob));
   }
 
   private setClassLvl(params: { currentLvl: number; currentJob: number; isSetMinLevel?: boolean; }) {
@@ -3039,7 +3183,7 @@ await ((_event?: unknown) => {
     this.model.level = isSetMinLevel ? min : currentLvl;
     this.model.jobLevel = isSetMinLevel ? 1 : currentJob;
 
-    normalizeClassLimits(this.model, this.selectedCharacter);
+    normalizeClassLimits(this.model, this.selectedCharacter, { allowPreviewLevels: this.showPreviews });
   }
 
   private setDefaultSkill(selectedSkill?: string) {
@@ -3183,6 +3327,39 @@ await ((_event?: unknown) => {
 
       return found ? savedVal : 0;
     });
+
+    this.foldSupersededBuffs(activeSkills);
+  }
+
+  /**
+   * A build saved before the duplicate row went away — or carried in from a class that does
+   * not cast the buff itself — can hold the shared row selected while the class row that
+   * replaces it is off. The row is no longer on screen, so its value moves to the class row
+   * and the shared one is cleared; leaving it set would keep the buff applying with no
+   * control to turn it off.
+   *
+   * The two rows are matched on what they grant rather than on the number that encodes it:
+   * `supersededBuffNames` already guarantees the class row can grant everything the shared
+   * one could, but not that they spell it the same way — the Doram's Petisco de Camarão is
+   * `value: 5` on his row and `value: 1` on the shared one, and the Ceifador's shared "Sim"
+   * is Nv 5 of a class row where `value: 1` means Nv 1. Carrying the raw number across would
+   * have downgraded that buff silently.
+   */
+  private foldSupersededBuffs(activeSkills: { name: string; dropdown: { value: any; isUse?: boolean; bonus?: any }[] }[]) {
+    for (const name of this.supersededBuffs) {
+      const buffIndex = this.skillBuffs.findIndex((buff) => buff.name === name);
+      const activeIndex = activeSkills.findIndex((skill) => skill.name === name);
+      if (buffIndex < 0 || activeIndex < 0) continue;
+
+      const shared = this.skillBuffs[buffIndex];
+      const classRow = activeSkills[activeIndex];
+      const carried = matchingClassOption(shared, classRow, this.model.skillBuffs[buffIndex]);
+
+      if (carried && !isOptionOn(classRow.dropdown, this.model.activeSkills[activeIndex])) {
+        this.model.activeSkills[activeIndex] = carried.value;
+      }
+      this.model.skillBuffs[buffIndex] = shared.dropdown.find((option) => !option.isUse)?.value ?? 0;
+    }
   }
 
   private setJobBonus() {
@@ -3210,7 +3387,11 @@ await ((_event?: unknown) => {
   private setMonsterDropdownList() {
     const groupMap = new Map<string, MonsterSelectItemGroup>();
     const monsters: DropdownModel[] = [];
-    const rawMonsters = Object.values(this.monsterDataMap).sort((a, b) => {
+    const rawMonsters = Object.values(this.monsterDataMap).filter(
+      // Same contract as the item lists: a preview monster is hidden outright while
+      // Configurações > Prévias is off, and tagged when it is on.
+      (mon) => this.showPreviews || !mon.preRelease,
+    ).sort((a, b) => {
       // Sort by level, then by name with NATURAL numeric ordering so leveled
       // targets like "Miragem de Amdarais - Nível 1..10" read 1,2,…,10 instead
       // of the lexicographic 1,10,2,… (or the scrambled order the old
@@ -3224,7 +3405,7 @@ await ((_event?: unknown) => {
     };
 
     for (const mon of rawMonsters) {
-      const { id, name, spawn, stats } = mon;
+      const { id, name, spawn, stats, preRelease } = mon;
       const { level, health, mvp, class: _class, elementShortName, raceName, scaleName } = stats;
 
       // Grouping is id- and map-driven (see constants/monster-spawn-mapper), so the
@@ -3246,6 +3427,7 @@ await ((_event?: unknown) => {
         groups: spawnMap.trim().split(','),
         spawn,
         searchVal: `${spawnMap} ${spawn} ${id}`,
+        preRelease,
       };
 
       monsters.push(monster);

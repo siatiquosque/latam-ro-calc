@@ -610,12 +610,12 @@ const i = __index50; if (!(vm.isSkillVisible(skill) && matches(skill.label))) re
 {!["dropdown"].includes(skill.inputType) && <><Render tag="app-ui-select-button" props={{"options": skill.dropdown,
 "value": vm.model.passiveSkills[i],
 "onModelChange": (value: any, event: any) => vm.action(() => { ((event: any) => vm.action(() => { const $event = event; (vm.model.passiveSkills[i] = $event);vm.onSkillClassChange() }))(value); })}}></Render></>}</Render></Fragment>; })}</Render>
-<Render tag="section" props={{"hidden": !vm.skillBuffs.some((skill: any) => !skill.isDebuff && (vm.isSkillVisible(skill) && matches(skill.label))), "className": ["calc-panel-section"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["calc-section-heading"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('calc.buffs')}</Render></Render>
+<Render tag="section" props={{"hidden": !vm.skillBuffs.some((skill: any) => vm.isSharedBuffRow(skill) && matches(skill.label)), "className": ["calc-panel-section"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["calc-section-heading"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('calc.buffs')}</Render></Render>
 {(vm.skillBuffs ?? []).map((__entry54: any, __index54: number, __array54: any[]) => { const skill = __entry54;
-const i = __index54; return <Fragment key={identityKey(__entry54)}><>{(() => { const __condition55 = !(skill.isDebuff) && (vm.isSkillVisible(skill) && matches(skill.label));  return __condition55 ? <>{sharedSkillRow({"skill": skill,"index": i})}</> : null; })()}</></Fragment>; })}</Render>
-{(() => { const __condition56 = vm.hasSkillDebuffs && [...vm.skillBuffs, ...vm.activeSkills].some((skill: any) => skill.isDebuff && (vm.isSkillVisible(skill) && matches(skill.label)));  return __condition56 ? <><Render tag="section" props={{"className": ["calc-panel-section"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["calc-section-heading"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('calc.monsterDebuffs')}</Render></Render>
+const i = __index54; return <Fragment key={identityKey(__entry54)}><>{(() => { const __condition55 = vm.isSharedBuffRow(skill) && matches(skill.label);  return __condition55 ? <>{sharedSkillRow({"skill": skill,"index": i})}</> : null; })()}</></Fragment>; })}</Render>
+{(() => { const __condition56 = vm.skillBuffs.some((skill: any) => vm.isMonsterDebuffRow(skill) && matches(skill.label)) || vm.activeSkills.some((skill: any) => skill.isDebuff && (vm.isSkillVisible(skill) && matches(skill.label)));  return __condition56 ? <><Render tag="section" props={{"className": ["calc-panel-section"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["calc-section-heading"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('calc.monsterDebuffs')}</Render></Render>
 {(vm.skillBuffs ?? []).map((__entry57: any, __index57: number, __array57: any[]) => { const skill = __entry57;
-const i = __index57; return <Fragment key={identityKey(__entry57)}><>{(() => { const __condition58 = skill.isDebuff && (vm.isSkillVisible(skill) && matches(skill.label));  return __condition58 ? <>{sharedSkillRow({"skill": skill,"index": i})}</> : null; })()}</></Fragment>; })}
+const i = __index57; return <Fragment key={identityKey(__entry57)}><>{(() => { const __condition58 = vm.isMonsterDebuffRow(skill) && matches(skill.label);  return __condition58 ? <>{sharedSkillRow({"skill": skill,"index": i})}</> : null; })()}</></Fragment>; })}
 {(vm.activeSkills ?? []).map((__entry59: any, __index59: number, __array59: any[]) => { const skill = __entry59;
 const i = __index59; return <Fragment key={identityKey(__entry59)}><>{(() => { const __condition60 = skill.isDebuff && (vm.isSkillVisible(skill) && matches(skill.label));  return __condition60 ? <>{activeSkillRow({"skill": skill,"index": i})}</> : null; })()}</></Fragment>; })}</Render></> : null; })()}</>; })()}</Render>}</PanelSearch></Render>
 <Render tag="app-ui-accordion-tab" props={{"header": "PVP"}}><Render tag="div" props={{"className": ["grid grid-nogutter battle_summary"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["col-12"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["hud-selectors-row"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["hud-selectors-col"].filter(Boolean).join(' ')}}><Render tag="app-ui-select-button" props={{"optionLabel": "label",
@@ -729,6 +729,18 @@ const i = __index59; return <Fragment key={identityKey(__entry59)}><>{(() => { c
 "optimizeClick": (event: any) => vm.action(() => { const $event = event; vm.onOptimizeRotation() }),
 "showElementTableClick": (event: any) => vm.action(() => { const $event = event; vm.onShowElementalTableClick() }),
 "showBonusBreakdownClick": (event: any) => vm.action(() => { const $event = event; vm.showBonusBreakdown($event) })}}></Render></Render></Render></Render>
+{/* Cura — card c3W2qySdAGV69qMOyM5w. Sits directly below Batalha, and only for the
+  ArchBishop line: `hasHealingPanel` leaves the tab out of the accordion entirely for
+  every other class rather than rendering it empty. */}
+{vm.hasHealingPanel && <Render tag="app-ui-accordion-tab" props={{"header": t('calc.healing')}}><Render tag="div" props={{"className": ["grid grid-nogutter battle_summary"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["col-12"].filter(Boolean).join(' ')}}><Render tag="app-heal-hud" props={{"inputs": vm.healInputs,
+"inputs2": (vm.isComparing ? vm.healInputs2 : null),
+"className": vm.selectedCharacter?.className,
+"model": vm.model,
+"items": vm.items,
+"compareItemNames": vm.compareItemNames,
+"compareStats": vm.isCompareStats,
+"isInProcessingPreset": vm.isInProcessingPreset,
+"change": (patch: any) => vm.action(() => vm.onHealChange(patch))}}></Render></Render></Render></Render>}
 <Render tag="app-ui-accordion-tab" props={{"header": t('calc.autoCast')}}><Render tag="div" props={{"className": ["grid grid-nogutter battle_summary"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["col-12"].filter(Boolean).join(' ')}}><Render tag="div" props={{"role": "status",
 "className": ["auto-cast-beta-alert"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["auto-cast-beta-copy"].filter(Boolean).join(' ')}}><Render tag="app-icon" props={{"aria-hidden": "true",
 "name": "info-circle"}}></Render>
@@ -759,6 +771,7 @@ const i = __index59; return <Fragment key={identityKey(__entry59)}><>{(() => { c
 "group": true,
 "value": vm.selectedMonster,
 "onModelChange": (value: any, event: any) => vm.action(() => { ((event: any) => vm.action(() => { const $event = event; (vm.selectedMonster = $event) }))(value); ((event: any) => vm.action(() => { const $event = event; vm.onMonsterChange() }))({value, originalEvent: event}); }),
+"template_item": (context: any) => { const item = context["$implicit"]; return <>{item.label}{item.preRelease ? <Render tag="span" props={{"className": ["pre_release_tag"].filter(Boolean).join(' ')}}>{t('eq.preReleaseTag')}</Render> : null}</>; },
 "template_group": (context: any) => { const group = context["$implicit"]; return <><Render tag="div" props={{"className": ["flex align-items-center font-bold dropdown_monster_group_label"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{interpolate(["",""], [group.label])}</Render></Render></>; }}}></Render></Render></Render></Render></Render>
 {(() => { const __condition63 = (vm.chanceList?.length || (vm.isComparing && vm.chanceList2?.length));  return __condition63 ? <><Render tag="div" props={{"className": ["col-12 auto-cast-shared-block"].filter(Boolean).join(' ')}}><Render tag="app-battle-effects" props={{"chanceList": vm.chanceList,
 "selectedChances": vm.selectedChances,

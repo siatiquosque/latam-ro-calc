@@ -2,8 +2,9 @@ import { learnedSkill } from '../constants/share-passive-skills/learned-skill';
 import { ClassName } from './_class-name';
 import { ActiveSkillModel, AtkSkillFormulaInput, AtkSkillModel, PassiveSkillModel } from './_character-base.abstract';
 import { InfoForClass } from '../models/info-for-class.model';
-import { floor, formatCalcNumber, genSkillList } from '../utils';
+import { atkSkillLevelList, floor, formatCalcNumber, genSkillList } from '../utils';
 import { TIGER_CANNON, TIGER_CANNON_COMBO } from '../skills/shared-skills';
+import { SKILL_ID_BY_NAME } from '../skills';
 import { ElementType } from '../constants/element-type.const';
 import { Champion } from './Champion';
 
@@ -80,6 +81,19 @@ const jobBonusTable: Record<number, [number, number, number, number, number, num
   70: [10, 10, 6, 8, 8, 1],
 };
 
+/**
+ * Chakra do Vigor (id 2348) raises the damage of these two by 30% — flat, the same at
+ * every level: "O dano de Garra de Tigre e Portões do Inferno aumenta em 30%."
+ * (client skill window for id 2348, repeated by https://browiki.org/wiki/Chakra_do_Vigor).
+ *
+ * Keyed by the game's skill **id**, because `getSkillBonus` reads
+ * `totalBonus[SKILL_ID_BY_NAME[name] ?? name]`: a name key is only ever read back for a
+ * skill the catalog has no id for, so 'Tiger Cannon' had never applied. Both branches of
+ * each skill share one `name`, so one id covers the plain and the post-Ruína rows.
+ */
+const TIGER_CANNON_ID = SKILL_ID_BY_NAME['Tiger Cannon'];
+const HELL_GATE_ID = SKILL_ID_BY_NAME['Hell Gate'];
+
 export class Sura extends Champion {
   protected override CLASS_NAME = ClassName.Sura;
   protected override JobBonusTable = jobBonusTable;
@@ -90,7 +104,7 @@ export class Sura extends Champion {
       name: 'Asura Strike',
       label: 'Punho Supremo de Asura',
       value: 'Asura Strike==5',
-      levelList: Array.from({ length: 5 }, (_, i) => ({ label: `Asura Strike Nv${i + 1}`, value: `Asura Strike==${i + 1}` })),
+      levelList: atkSkillLevelList('Asura Strike', 5),
       fct: (level) => 2.25 - level * 0.25,
       vct: (level) => 2.25 - level * 0.25,
       acd: 1, // LATAM client: 1 second at every level (skill-delay.json).
@@ -114,9 +128,12 @@ export class Sura extends Champion {
       ] }),
     },
     {
+      // Punho do Dragão (id 2326): the client's ATQ column is 100 + 80 per level,
+      // 180% at Nv1 up to 900% at Nv10, scaled by base level.
       name: 'Dragon Combo',
       label: 'Dragon Combo Lv10',
       value: 'Dragon Combo==10',
+      levelList: atkSkillLevelList('Dragon Combo', 10),
       fct: 0,
       vct: 0,
       acd: 0,
@@ -131,9 +148,12 @@ export class Sura extends Champion {
       },
     },
     {
+      // Ruína (id 2329): the client's ATQ column is 100 + 300 per level, 400% at Nv1 up
+      // to 3.100% at Nv10, scaled by base level, plus the FOR term the description names.
       name: 'Fallen Empire',
       label: 'Fallen Empire Lv10',
       value: 'Fallen Empire==10',
+      levelList: atkSkillLevelList('Fallen Empire', 10),
       fct: 0,
       vct: 0,
       acd: 0,
@@ -155,7 +175,7 @@ export class Sura extends Champion {
       name: 'Flash Combo',
       label: 'Flash Combo Lv5',
       value: 'Flash Combo==5',
-      levelList: Array.from({ length: 5 }, (_, i) => ({ label: `Flash Combo Nv${i + 1}`, value: `Flash Combo==${i + 1}` })),
+      levelList: atkSkillLevelList('Flash Combo', 5),
       fct: 0,
       vct: 0,
       acd: 1,
@@ -327,9 +347,16 @@ export class Sura extends Champion {
     {
       name: 'Hell Gate',
       label: 'Hell Gate (Combo)',
+      // Same `name` as the plain branch above, so both rows localize to "Portões do
+      // Inferno" and only this suffix tells them apart. The client's own wording for the
+      // stronger branch is "Se usada após [Ruína]".
+      labelSuffix: 'após Ruína',
       value: 'Hell Gate (Combo)==10',
       fct: 0,
-      vct: (lv) => 0.8 + lv * 0.2,
+      // Instant while the Ruína combo state is up, like Garra de Tigre's own combo row;
+      // the client's window prints the standalone 1,0 a 2,8s this row used to copy. See
+      // Sura.combo-instant-cast.spec.ts. Pós-conjuração and recarga stay the client's.
+      vct: 0,
       acd: (lv) => lv * 0.1,
       cd: 0,
       isHit100: true,
@@ -427,14 +454,7 @@ export class Sura extends Champion {
       label: 'GT - Alive',
       name: 'Gentle Touch - Alive',
       inputType: 'dropdown',
-      dropdown: [
-        { label: '-', value: 0, isUse: false },
-        { label: 'Nv 1', value: 1, isUse: true, bonus: { hpPercent: 1 * 2, def: 1 * 20, 'Tiger Cannon': 30 } },
-        { label: 'Nv 2', value: 2, isUse: true, bonus: { hpPercent: 2 * 2, def: 2 * 20, 'Tiger Cannon': 30 } },
-        { label: 'Nv 3', value: 3, isUse: true, bonus: { hpPercent: 3 * 2, def: 3 * 20, 'Tiger Cannon': 30 } },
-        { label: 'Nv 4', value: 4, isUse: true, bonus: { hpPercent: 4 * 2, def: 4 * 20, 'Tiger Cannon': 30 } },
-        { label: 'Nv 5', value: 5, isUse: true, bonus: { hpPercent: 5 * 2, def: 5 * 20, 'Tiger Cannon': 30 } },
-      ],
+      dropdown: genSkillList(5, (lv) => ({ hpPercent: lv * 2, def: lv * 20, [TIGER_CANNON_ID]: 30, [HELL_GATE_ID]: 30 })),
     },
     {
       label: 'Earth Shaker',
@@ -623,24 +643,12 @@ export class Sura extends Champion {
         { label: 'Nv 5', value: 5, isUse: true },
       ],
     },
-    {
-      label: 'Rampage Blast',
-      name: 'Rampage Blast',
-      inputType: 'dropdown',
-      dropdown: [
-        { label: '-', value: 0, isUse: false },
-        { label: 'Nv 5', value: 5, isUse: true },
-      ],
-    },
-    {
-      label: 'Lightning Ride',
-      name: 'Lightning Ride',
-      inputType: 'dropdown',
-      dropdown: [
-        { label: '-', value: 0, isUse: false },
-        { label: 'Nv 5', value: 5, isUse: true },
-      ],
-    },
+    // Explosão Espiritual (id 2332) and Tempestade Espiritual (id 2518) both cap at
+    // Nv 5 in the client, which only ever offered the cap here. The replay import
+    // picks the highest option at or below the recorded level, so levels 1-4 found
+    // no option at all and imported as unlearned.
+    learnedSkill('Rampage Blast', 5),
+    learnedSkill('Lightning Ride', 5),
     {
       label: 'Vigor condensation',
       name: 'Vigor condensation',

@@ -9,6 +9,12 @@ import type { TextKey } from '../i18n';
 import { ClassAutoCastDefinition } from '../models/auto-cast.model';
 import { EquipmentSummaryModel } from '../models/equipment-summary.model';
 import { AdditionalBonusInput, InfoForClass, SkillRef, SkillStateCtx } from '../models/info-for-class.model';
+import {
+  JOB_4_MAX_JOB_LEVEL,
+  JOB_4_MIN_MAX_LEVEL,
+  JOB_4_PREVIEW_MAX_JOB_LEVEL,
+  JOB_4_PREVIEW_MIN_MAX_LEVEL,
+} from '../app-config';
 import { ASPD_CAP, floor, sortSkill, StackLimits } from '../utils';
 import { AspdTable } from './_aspd-table';
 import { ClassName } from './_class-name';
@@ -405,6 +411,25 @@ export abstract class CharacterBase {
     };
   }
 
+  /**
+   * The 275/60 caps when this class takes part in kRO's level expansion, `null` when it
+   * does not.
+   *
+   * Membership is read from the class's own live caps instead of a second list of class
+   * names: the expansion raised the fourth-job 250/50, so a class running exactly those
+   * caps is exactly a class the expansion covers. A third job stays at 200, a pre-third at
+   * 99, and neither answers here — which also means a new fourth job needs no edit.
+   */
+  get previewLevelCap(): { minMaxLevel: [number, number]; maxJob: number } | null {
+    const { minMaxLevel, maxJob } = this.minMaxLevelCap;
+    const isFourthJobCap =
+      minMaxLevel[0] === JOB_4_MIN_MAX_LEVEL[0] &&
+      minMaxLevel[1] === JOB_4_MIN_MAX_LEVEL[1] &&
+      maxJob === JOB_4_MAX_JOB_LEVEL;
+
+    return isFourthJobCap ? { minMaxLevel: JOB_4_PREVIEW_MIN_MAX_LEVEL, maxJob: JOB_4_PREVIEW_MAX_JOB_LEVEL } : null;
+  }
+
   get maxBaseStat() { return this.tierCaps?.maxBaseStat ?? 130; }
 
   get maxAspd() { return this.tierCaps?.maxAspd ?? ASPD_CAP; }
@@ -750,6 +775,22 @@ export abstract class CharacterBase {
   protected clearSupersededBonusSource(params: AdditionalBonusInput, sourceName: string, attr: string): void {
     const source = params.bonusSources?.[sourceName];
     if (source && source[attr]) source[attr] = 0;
+  }
+
+  /**
+   * The other half of that problem, for a bonus this method *adds* rather than cancels.
+   *
+   * A buff whose value depends on the build (a level-scaled DEF, say) carries no static
+   * dropdown `bonus`, so the summation that fills `totalEquipStatus` never saw it and the
+   * modal behind the figure cannot name it. Declaring it in `bonusSources` instead would
+   * make the next pass sum it a second time — that map is the live `equipAtkSkillBonus`.
+   *
+   * So it goes in a map that is merged into the summary and never summed, which
+   * `prepareAllItemBonus` rebuilds per pass. Pair it with the `totalBonus[attr] += ...`
+   * it describes; the two numbers are written in one place so they cannot drift.
+   */
+  protected attributeDisplayBonus(params: AdditionalBonusInput, sourceName: string, bonus: Record<string, number>): void {
+    if (params.displaySources) params.displaySources[sourceName] = bonus;
   }
 
   protected inheritSkills(params: { atkSkillList: AtkSkillModel[]; activeSkillList: ActiveSkillModel[]; passiveSkillList: ActiveSkillModel[]; classNames: ClassName[]; }) {

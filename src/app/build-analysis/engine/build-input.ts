@@ -20,6 +20,7 @@ import { ItemModel } from 'src/app/models/item.model';
 import { enchantCombinationError, refineLimitFor } from 'src/app/core/equipment-rules';
 import { SLOTS_BY_KEY } from 'src/app/app-config/equipment-slots';
 import { enchantPoolsFor } from 'src/app/core/equipment-slot-derivation';
+import { ShareBattle } from 'src/app/core/share-codec';
 
 export const STAT_KEYS = ['str', 'agi', 'vit', 'int', 'dex', 'luk', 'pow', 'sta', 'wis', 'spl', 'con', 'crt'] as const;
 
@@ -130,6 +131,8 @@ export interface ResolvedBuild {
   adjusted: { field: string; from: number; to: number }[];
   items: Record<number, ItemModel>;
   customItems: CustomItemDefinition[];
+  /** What the build's own share link was simulated against; null when it came from anywhere else. */
+  battle: ShareBattle | null;
 }
 
 /** Apply the sparse overrides onto a model produced by `applyPreset`. */
@@ -194,10 +197,12 @@ export function resolveBuild(input: BuildInput, dataset: Dataset): ResolvedBuild
 
   let base: Record<string, any> | null = null;
   let embedded: CustomItemDefinition[] = [];
+  let battle: ShareBattle | null = null;
   if (input.share) {
     const share = parseShare(input.share);
     base = share.preset;
     embedded = share.items ?? [];
+    battle = share.battle;
   } else if (input.preset) {
     base = input.preset as Record<string, any>;
   }
@@ -263,5 +268,5 @@ export function resolveBuild(input: BuildInput, dataset: Dataset): ResolvedBuild
     }
   }
 
-  return { model: model as ResolvedBuild['model'], char, classInfo: dataset.classes.get(model.class), warnings, adjusted, items, customItems };
+  return { model: model as ResolvedBuild['model'], char, classInfo: dataset.classes.get(model.class), warnings, adjusted, items, customItems, battle };
 }

@@ -10,10 +10,15 @@ await loadRandomPools();
 
 const dataset = loadDatasetFromDisk();
 
+// Patch 1644 shipped the S.ATQ enchants (312655...) this test used as its non-LATAM example, so
+// the invariant is stated over everything the pool offers instead of one id.
 it('never offers a non-LATAM enchant from an otherwise valid item pool', () => {
-  expect(dataset.itemIndex.get(312655)?.latam).toBe(false);
-  expect(socketOptions(dataset, 'shadowArmor', 24872).flatMap(field => field.ids)).not.toContain(312655);
-  expect(complementChoices(dataset, 'shadowArmor', 24872, ['p_atk'], new Set()).flat().some(patch => Object.values(patch.gear ?? {}).includes(312655))).toBe(false);
+  const offered = socketOptions(dataset, 'shadowArmor', 24872).flatMap(field => field.ids);
+  expect(offered.length).toBeGreaterThan(0);
+  expect(offered.every(id => dataset.itemIndex.get(id)?.latam)).toBe(true);
+  const gear = complementChoices(dataset, 'shadowArmor', 24872, ['p_atk'], new Set()).flat()
+    .flatMap(patch => Object.values(patch.gear ?? {})).filter((id): id is number => typeof id === 'number' && id > 300000);
+  expect(gear.every(id => dataset.itemIndex.get(id)?.latam)).toBe(true);
 });
 
 it('offers only valid coin profiles and never assigns random options to an item with no pool', () => {
