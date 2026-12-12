@@ -7,6 +7,7 @@ import { registerOptimizationTools } from './tools/optimize';
 import { registerAcquisitionTools } from './tools/acquisition';
 import { registerStatTools } from './tools/optimize-stats';
 import { registerGuideTool } from './tools/guide';
+import { registerPrompts } from './tools/prompts';
 import { registerRandomPoolTools } from './tools/random-pools';
 import { Shortener } from './engine/share';
 import { useShortener } from './tools/helpers';
@@ -60,6 +61,7 @@ export function createMcpServer(dataset: Dataset, shortener?: Shortener): McpSer
 
   useShortener(server, shortener);
   registerGuideTool(server);
+  registerPrompts(server);
   registerDiscoveryTools(server, dataset);
   registerCalculationTools(server, dataset, shortener);
   registerBridgeTools(server, dataset, shortener);

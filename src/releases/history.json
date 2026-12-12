@@ -1,5 +1,27 @@
 [
   {
+    "v": "0.1.261-beta",
+    "date": "12-12-2026",
+    "logs": [
+      "As cartas de MVP agora aparecem com a marca [MVP] em todos os seletores de carta e na busca de itens.",
+      "Cartas de acessório de uma mão só passaram a mostrar a marca [Esquerdo] ou [Direito] também na busca de itens, e só valem no acessório do lado respectivo: colocada no lado oposto (por link ou pelo MCP), a carta não soma bônus e o validate_build do MCP avisa.",
+      "MCP: novos prompts prontos (melhorar a build, só cartas e encantamentos, melhor peça de um slot, sem carta de MVP, comparar builds, montar do zero, entender o dano, distribuir atributos e mobs e chefe) para ajudar quem usa a calculadora pela IA.",
+      "MCP: os links compartilháveis devolvidos pelas buscas e comparações agora abrem já no monstro em que a build foi testada."
+    ],
+    "logs_es": [
+      "Las cartas de MVP ahora aparecen con la marca [MVP] en todos los selectores de carta y en la búsqueda de ítems.",
+      "Las cartas de accesorio de una sola mano ahora muestran la marca [Esquerdo] o [Direito] también en la búsqueda de ítems, y solo valen en el accesorio del lado respectivo: colocada en el lado opuesto (por enlace o por el MCP), la carta no suma bonificaciones y el validate_build del MCP avisa.",
+      "MCP: nuevos prompts listos (mejorar la build, solo cartas y encantamientos, mejor pieza de un slot, sin carta de MVP, comparar builds, armar desde cero, entender el daño, distribuir atributos y mobs y jefe) para ayudar a quien usa la calculadora con IA.",
+      "MCP: los enlaces compartibles devueltos por las búsquedas y comparaciones ahora abren ya en el monstruo contra el que se probó la build."
+    ],
+    "logs_en": [
+      "MVP cards now show an [MVP] tag in every card picker and in the item search.",
+      "One-hand accessory cards now show the [Esquerdo] or [Direito] tag in the item search too, and only count in the accessory of their own side: placed on the opposite side (by link or through the MCP), the card adds no bonus and the MCP validate_build warns.",
+      "MCP: new ready-made prompts (improve the build, cards and enchants only, best piece for a slot, no MVP cards, compare builds, build from scratch, understand the damage, distribute stats, and mobs and boss) to help people using the calculator through AI.",
+      "MCP: the shareable links returned by searches and comparisons now open on the monster the build was tested against."
+    ]
+  },
+  {
     "v": "0.1.260-beta",
     "date": "10-12-2026",
     "logs": [

@@ -5,6 +5,7 @@
  */
 import { EQUIPMENT_SLOTS } from 'src/app/app-config/equipment-slots';
 import { MVP_CARD_IDS, MVP_CARD_SOURCE } from 'src/app/constants/mvp-cards';
+import { cardSideMismatch } from 'src/app/constants/card-position.enum';
 import { APP_VERSION } from 'src/app/core/app-version';
 import { JobBuffs } from 'src/app/constants/job-buffs';
 import { BaseStateCalculator } from 'src/app/core/base-state-calculator';
@@ -138,6 +139,7 @@ export function validateBuild(input: BuildInput, dataset: Dataset, constraints: 
         const listed = descriptor.cardListKey?.replace(/List$/, '');
         const tag = listed?.startsWith('acc') ? 'accCard' : listed;
         if (tag && !row.slotTags?.includes(tag as never)) errors.push({ code: 'INVALID_SLOT', path, itemId: id, message: `${row.name} não encaixa em ${descriptor.key}.` });
+        if (cardSideMismatch(field, record.compositionPos)) warnings.push({ code: 'CARD_WRONG_HAND', path, itemId: id, message: `${row.name} é carta de uma mão só e não conta no ${descriptor.key}: o dano a ignora.` });
         if (excludeMvpCards && MVP_CARD_IDS.has(id)) errors.push({ code: 'MVP_CARD_EXCLUDED', path, itemId: id, message: `${row.name} é carta de MVP.` });
         else if (MVP_CARD_IDS.has(id)) warnings.push({ code: 'MVP_CARD', path, itemId: id, message: `${row.name} é carta de MVP.` });
       }

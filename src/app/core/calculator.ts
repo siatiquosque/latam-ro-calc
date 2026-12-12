@@ -33,6 +33,7 @@ import { isEventRunning, readUntilCondition } from './event-window';
 import { HpSpCalculator } from './hp-sp-calculator';
 import { ensureCustomAttachment } from './custom-attachments';
 import { isCustomItem } from './custom-items';
+import { cardSideMismatch } from '../constants/card-position.enum';
 import { applyItemScriptOverlay, ItemScriptOverlay } from './item-script-version';
 
 // const getItem = (id: number) => items[id] as ItemModel;
@@ -754,6 +755,8 @@ export class Calculator {
       for (const itemRelation of itemRelations) {
         const itemId2 = this.equipItem.get(mainItemType) ? model[itemRelation] : 0;
         if (!isNumber(itemId2)) continue;
+        // A card made for one hand fits any accessory but only works worn on its side.
+        if (cardSideMismatch(itemRelation, this.getItem(itemId2)?.compositionPos)) continue;
 
         this.setItem({ itemType: itemRelation, itemId: itemId2 });
       }

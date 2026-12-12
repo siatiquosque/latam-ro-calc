@@ -2,6 +2,10 @@
 
 Guia para jogadores. A IA só usa a calculadora: ela **não** sabe preço, onde farmar nem se o item é fácil de achar. Isso você decide depois.
 
+## Prompts prontos
+
+O servidor MCP publica prompts prontos (`prompts/list`): `melhorar-build`, `sem-trocar-equipamento`, `melhor-peca-do-slot`, `sem-carta-de-mvp`, `comparar-builds`, `montar-do-zero`, `entender-dano`, `distribuir-atributos` e `mobs-e-chefe`. Clientes como o Claude os mostram como atalhos; cada um pede link, alvo, objetivo e limites. Ficam em `mcp/src/tools/prompts.ts`.
+
 ## Regras de ouro
 
 1. **Cole o link da build.** É o jeito mais seguro: a IA lê classe, nível, atributos, gear e passivas de uma vez. Sem link, ela parte de uma build "nua" (tudo em 1) e os números só servem para comparar opções entre si.

@@ -24,6 +24,7 @@ import {
   AspdPotionList,
   AspdPotionList2,
   ACC_SIDE_PREFIX,
+  MVP_CARD_TAG,
   CardPosition,
   ElementConverterList,
   EnchantTable,
@@ -48,6 +49,7 @@ import {
   getMonsterMapCodes,
 } from 'src/app/constants';
 import { isEquipmentEnchant } from 'src/app/constants/enchant_item';
+import { MVP_CARD_IDS } from 'src/app/constants/mvp-cards';
 import { ActiveSkillModel, AtkSkillModel, CharacterBase, ClassIdBySpriteJob, ClassName, PassiveSkillModel, SkillModel } from 'src/app/jobs';
 import {
   createBaseHPSPOptionList,
@@ -3616,64 +3618,64 @@ await ((_event?: unknown) => {
       }
 
       if (itemTypeId === ItemTypeId.CARD) {
+        // The MVP's own card says so in every picker; the side tag below is for the hand-locked ones.
+        const base = MVP_CARD_IDS.has(item.id) ? { ...item, name: `${MVP_CARD_TAG} ${item.name}` } : item;
         if ((item as any).custom && compositionPos == null) {
-          weaponCardList.push(item); headCardList.push(item); shieldCardList.push(item);
-          armorCardList.push(item); garmentCardList.push(item); bootCardList.push(item);
-          accLeftCardList.push(item); accRightCardList.push(item); accCardList.push(item);
+          weaponCardList.push(base); headCardList.push(base); shieldCardList.push(base);
+          armorCardList.push(base); garmentCardList.push(base); bootCardList.push(base);
+          accLeftCardList.push(base); accRightCardList.push(base); accCardList.push(base);
           continue;
         }
         switch (compositionPos) {
           case CardPosition.Weapon:
-            weaponCardList.push(item);
+            weaponCardList.push(base);
             continue;
           case CardPosition.Head:
-            headCardList.push(item);
+            headCardList.push(base);
             continue;
           case CardPosition.Shield:
-            shieldCardList.push(item);
+            shieldCardList.push(base);
             continue;
           case CardPosition.Armor:
-            armorCardList.push(item);
+            armorCardList.push(base);
             continue;
           case CardPosition.Garment:
-            garmentCardList.push(item);
+            garmentCardList.push(base);
             continue;
           case CardPosition.Boot:
-            bootCardList.push(item);
+            bootCardList.push(base);
             continue;
-          case CardPosition.AccL:
-            accLeftCardList.push({
-              ...item,
-              name: `${ACC_SIDE_PREFIX.left} ${item.name}`,
-              isHilight: true,
-            });
-            accCardList.push(item);
+          // A card made for one hand fits only the accessory of that hand; a both-hands accessory
+          // takes any accessory card. The generic list (item search) carries the tag too.
+          case CardPosition.AccL: {
+            const tagged = { ...base, name: `${ACC_SIDE_PREFIX.left} ${base.name}`, isHilight: true };
+            accLeftCardList.push(tagged);
+            accCardList.push(tagged);
             continue;
-          case CardPosition.AccR:
-            accRightCardList.push({
-              ...item,
-              name: `${ACC_SIDE_PREFIX.right} ${item.name}`,
-              isHilight: true,
-            });
-            accCardList.push(item);
+          }
+          case CardPosition.AccR: {
+            const tagged = { ...base, name: `${ACC_SIDE_PREFIX.right} ${base.name}`, isHilight: true };
+            accRightCardList.push(tagged);
+            accCardList.push(tagged);
             continue;
+          }
           case CardPosition.Acc:
-            accLeftCardList.push(item);
-            accRightCardList.push(item);
-            accCardList.push(item);
+            accLeftCardList.push(base);
+            accRightCardList.push(base);
+            accCardList.push(base);
             continue;
           case CardPosition.All:
             // Fits any slot's card socket (e.g. Essências de Morroc): offer it in
             // every card picker.
-            weaponCardList.push(item);
-            headCardList.push(item);
-            shieldCardList.push(item);
-            armorCardList.push(item);
-            garmentCardList.push(item);
-            bootCardList.push(item);
-            accLeftCardList.push(item);
-            accRightCardList.push(item);
-            accCardList.push(item);
+            weaponCardList.push(base);
+            headCardList.push(base);
+            shieldCardList.push(base);
+            armorCardList.push(base);
+            garmentCardList.push(base);
+            bootCardList.push(base);
+            accLeftCardList.push(base);
+            accRightCardList.push(base);
+            accCardList.push(base);
             continue;
         }
       }

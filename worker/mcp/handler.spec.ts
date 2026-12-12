@@ -70,6 +70,16 @@ describe('MCP over Streamable HTTP', () => {
     expect(list.result.tools.map((t: any) => t.name)).toContain('calculate');
   });
 
+  it('lists ready-made prompts and renders one', async () => {
+    const list: any = await (await rpc({ jsonrpc: '2.0', id: 4, method: 'prompts/list' })).json();
+    expect(list.result.prompts.map((p: any) => p.name)).toContain('melhorar-build');
+    const got: any = await (await rpc({
+      jsonrpc: '2.0', id: 5, method: 'prompts/get',
+      params: { name: 'melhorar-build', arguments: { link: 'https://x.test/b', target: 'Baphomet' } },
+    })).json();
+    expect(got.result.messages[0].content.text).toContain('Baphomet');
+  });
+
   it('runs a calculation end to end', async () => {
     const res: any = await (
       await rpc({

@@ -164,7 +164,7 @@ async function compareBuilds({ builds, target, labels }: CompareBuildsArgs) {
     const results = inputs.map((input, i) => {
       const rb = resolveBuild(input, dataset);
       const calc = solve(rb, dataset, monster);
-      const out = projectResult(calc, rb, { targetId, share: shareOf(rb) });
+      const out = projectResult(calc, rb, { targetId, share: shareOf(rb, null, { monster: targetId }) });
       return { label: labels?.[i] ?? `Build ${i + 1}`, dps: out['damage'].skill.dps ?? 0, result: out };
     });
 

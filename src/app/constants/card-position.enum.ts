@@ -23,3 +23,14 @@ export const ACC_SIDE_PREFIX = {
   right: '[Direito]',
   left: '[Esquerdo]',
 } as const;
+
+/**
+ * A card made for one accessory hand fits any accessory, but its bonus only counts worn on that side.
+ * `cardField` is the model field the card sits in (`accLeftCard`, `accRightCard`).
+ */
+export const cardSideMismatch = (cardField: string, compositionPos: number | null | undefined): boolean =>
+  (cardField === 'accLeftCard' && compositionPos === CardPosition.AccR)
+  || (cardField === 'accRightCard' && compositionPos === CardPosition.AccL);
+
+/** Tag prepended to an MVP's own card in the card pickers. */
+export const MVP_CARD_TAG = '[MVP]';

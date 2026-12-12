@@ -422,7 +422,9 @@ export function createOptimizationOperations(dataset: Dataset, config: AnalysisR
 
   const { normalizeShare, resolveTarget } = createBuildContext(config, shortener);
 
-const shareOf = (rb: ResolvedBuild): string => buildShareUrl(toPreset(rb.model, rb.char), config.appOrigin, null, rb.customItems);
+/** The link opens on the monster the numbers were measured against, when the caller names one. */
+const shareOf = (rb: ResolvedBuild, monster?: number): string =>
+  buildShareUrl(toPreset(rb.model, rb.char), config.appOrigin, null, rb.customItems, monster === undefined ? undefined : { monster });
 
 async function evaluateVariants(args: EvaluateVariantsArgs) {
     const { goal, constraints } = args;
@@ -520,7 +522,7 @@ async function evaluateVariants(args: EvaluateVariantsArgs) {
           warnings: entry.rb.warnings.length || entry.notes.length ? [...entry.rb.warnings, ...entry.notes] : undefined,
           emptySockets: emptySocketsOf(dataset, baseline.rb, entry.rb),
           // A link costs a compression pass, so only the front of the ranking gets one.
-          share: rank < 3 ? shareOf(entry.rb) : undefined,
+          share: rank < 3 ? shareOf(entry.rb, aims[0].id) : undefined,
         }),
       ),
       ...(scored.length > limit ? { hidden: `${scored.length - limit} variante(s) além de limit=${limit} não aparecem; suba limit para ver todas.` } : {}),
@@ -542,7 +544,7 @@ async function scanSlot({ build, slot, target, effects = [], objective: objectiv
     const budget = Math.min(maxSolves ?? config.limits.maxSolves, config.limits.maxSolves);
     const pace = pacing(config.limits.maxSearchMs);
     const input = decodeOnce(await normalizeShare(build, shortener));
-    const { monster } = resolveTarget(dataset, target?.monsterId);
+    const { id: targetId, monster } = resolveTarget(dataset, target?.monsterId);
     const hasRotation = (((resolveBuild(input, dataset).model as { rotation?: string[] }).rotation) ?? []).length > 0;
     const objective: Metric = objectiveArg ?? objectiveFor(profile, hasRotation);
     const wanted: Metric[] = [objective, 'dps', 'max'];
@@ -678,7 +680,7 @@ async function scanSlot({ build, slot, target, effects = [], objective: objectiv
       scanned: bare.length,
       eligible: found.length,
       ranking: top,
-      share: shareOf(rb),
+      share: shareOf(rb, targetId),
       context: damageContext(baseline.solved.calc),
       solves,
       ...(stopped ? { stopped: `orçamento de cálculos ou de tempo esgotado (${solves} de ${budget}): ${found.length - bare.length} itens não foram medidos. Use \`query\` para restringir ou aumente \`maxSolves\`.` } : {}),
@@ -1102,7 +1104,7 @@ async function searchBuild({ build, target, targets, maxEngineCalls, maxSeconds,
         const nextPatch = patch ? applyPatch(changes, patch) : changes;
         lastCheckpoint = { objective, baseline: roundMetrics(baseline.metrics, shown), final: roundMetrics(nextMetrics, shown),
           deltaPct: Object.fromEntries(shown.map(key => [key, deltaPct(nextMetrics[key], baseline.metrics[key])])),
-          patch: nextPatch, share: shareOf(nextRb), feasibility: { ...(checkpointBaseline ? { baseline: checkpointBaseline } : {}), final: report },
+          patch: nextPatch, share: shareOf(nextRb, aims[0].id), feasibility: { ...(checkpointBaseline ? { baseline: checkpointBaseline } : {}), final: report },
           solves: spent(), budgetUsage: { stoppedBy: 'cancelled', stoppedReasons: ['cancelled'],
             engineCalls: jobBudget?.calls ?? Object.values(ledger).reduce((sum, row) => sum + row.engineCalls, 0), hardTotalLimit: !!jobBudget } };
         return true;
@@ -1515,7 +1517,7 @@ async function searchBuild({ build, target, targets, maxEngineCalls, maxSeconds,
       const partial = [...slotCoverage].filter(([, entry]) => entry.measured < entry.available);
       return {
         ...lastCheckpoint, objective, baseline: roundMetrics(baseline.metrics, shown), final: roundMetrics(metrics, shown),
-        patch: changes, share: shareOf(rb), mvpPolicy, steps, solves: searchedCalcs,
+        patch: changes, share: shareOf(rb, aims[0].id), mvpPolicy, steps, solves: searchedCalcs,
         ...(reason !== 'completed' ? { stopped: `Busca interrompida: ${reason}.` } : {}),
         coverage: { complete: reason === 'completed' && !unreached.length && !partial.length && (!complements || polish.fields >= polish.total),
           slots: { searched: searchable.length - unreached.length, total: searchable.length, ...(unreached.length ? { notReached: unreached } : {}) },
@@ -1690,7 +1692,7 @@ async function searchBuild({ build, target, targets, maxEngineCalls, maxSeconds,
       gainByKind,
       changes: changeList,
       patch: changes,
-      share: shareOf(rb),
+      share: shareOf(rb, aims[0].id),
       profiles,
       // The weighted figure hides that a build can be strong on one kind of target and weak on another: show each.
       perTarget: aims.length > 1 ? aims.map((aim, i) => {

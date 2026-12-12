@@ -39,10 +39,15 @@ it('reproduces the selected agent patch and link with the real engine and constr
   const report = judgeFeasibility({ dataset: data, base: fixture.build, build: final, readings,
     goal: fixture.goal, constraints: fixture.constraints });
   expect(report.status).toBe('feasible');
-  expect(report.kill).toEqual({ damageFeasible: true, constraintsMet: true, reliability: 'guaranteed' });
+  // The recorded patch socketed Carta Rgan Intermediário (300368, left hand only) in the RIGHT accessory. That was legal
+  // to type but a left-hand card does not count there, so the crit it was credited with is gone and the kill is now
+  // conditional on crits. The fixture is a frozen run; it is not rewritten.
+  expect(report.kill).toEqual({ damageFeasible: true, constraintsMet: true, reliability: 'conditional' });
   expect(readings.every((r: any) => r.metrics.hitsToKill <= 2)).toBe(true);
   // A real positive but small margin, not an invented 10% safety guarantee.
-  expect(Math.min(...readings.map((r: any) => r.metrics.min * 2 / r.hp - 1))).toBeCloseTo(best.worstMargin, 5);
+  expect(Math.min(...readings.map((r: any) => r.metrics.min * 2 / r.hp - 1))).toBeCloseTo(0.00165707, 5);
+  // Recorded margin, measured while the left-hand card still counted on the right: still the frozen run's own figure.
+  expect(best.worstMargin).toBeCloseTo(0.008335, 5);
 });
 
 it('marks authored scaling text as unverified after a formula-version override', () => {

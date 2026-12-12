@@ -156,7 +156,7 @@ async function optimizeStats({ build, target, effects = [], objective = 'dps', l
       changes,
       points: groups.map((group) => ({ group: group.name, budget: group.budget, used: used(group, levels), before: used(group, model) })),
       patch: { stats: Object.fromEntries(Object.keys(changes).map((stat) => [stat, levels[stat]])) },
-      share: shareOf(finalBuild),
+      share: shareOf(finalBuild, resolveTarget(dataset, target?.monsterId).id),
       solves: memo.misses,
       evaluations: { uniqueEvaluations: memo.misses, cacheHits: memo.hits },
       complete: !exhausted,
