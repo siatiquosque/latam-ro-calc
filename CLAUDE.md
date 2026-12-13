@@ -31,3 +31,7 @@ When asked to update, audit or check the integrity of `src/assets/demo/data/item
 "auditar a base"), follow `docs/script-audit.md` ("Como re-auditar"): run `node tools/audit-item-scripts.mjs`, apply the
 rulings already recorded there, ask the user only about new cases, run the full suite before committing, and add an entry
 to `docs/script-audit-log.md`. Sources outside the RagnarokDB are manual.
+
+## Remotes
+
+`upstream` (`adsonpleal/latam-ro-calc`) belongs to someone else and is read-only: fetch and merge from it, but never push to it, open a PR against it, comment on it or create issues there. Anything outbound goes to `origin` (`siatiquosque/latam-ro-calc`, the fork), and only with the user's explicit approval. PRs target the fork's `main`. The local clone sets `remote.upstream.pushurl` to an invalid value as a second guard; do not remove it.
