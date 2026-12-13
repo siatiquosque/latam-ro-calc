@@ -1,5 +1,18 @@
 [
   {
+    "v": "0.1.262-beta",
+    "date": "13-12-2026",
+    "logs": [
+      "Corrigido o celular: ao tocar nas listas das abas Consumíveis e Habilidades e arrastar, a página inteira não rolava e a tela parecia travada. Agora a rolagem passa para a página."
+    ],
+    "logs_es": [
+      "Corregido el móvil: al tocar las listas de las pestañas Consumibles y Habilidades y arrastrar, la página entera no se desplazaba y la pantalla parecía bloqueada. Ahora el desplazamiento pasa a la página."
+    ],
+    "logs_en": [
+      "Fixed on mobile: touching the lists in the Consumables and Skills tabs and dragging no longer freezes the page; the scroll now passes through to the page."
+    ]
+  },
+  {
     "v": "0.1.261-beta",
     "date": "12-12-2026",
     "logs": [

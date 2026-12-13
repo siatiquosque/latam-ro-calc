@@ -704,6 +704,12 @@
 
 .ui-select-items-wrapper, .ui-listbox-list-wrapper {
   overflow: auto;
+}
+
+/* Only the select's overlay panel keeps its scroll to itself. The listbox sits inline in the page
+   (consumables, skills): `contain` there made a touch that starts on it unable to scroll the page,
+   the whole screen froze under the finger. */
+.ui-select-items-wrapper {
   overscroll-behavior: contain;
 }
 
