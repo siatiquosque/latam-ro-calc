@@ -1,6 +1,0 @@
-{
-  "type": "patch",
-  "logs": ["Adicionada a linha \"CRIT total do personagem\" no painel de batalha, acima da Tx. Crít., com o número de CRIT (SOR e equipamentos, dobrado com katar) para conferir com a build."],
-  "logs_es": ["Añadida la línea \"CRÍT total del personaje\" en el panel de batalla, sobre la Tasa de CRÍT, con el número de CRÍT (SUE y equipo, doble con katar) para comparar con la build."],
-  "logs_en": ["Added a \"Total character CRIT\" row to the battle panel, above the Crit rate, showing the CRIT number (LUK and equipment, doubled with a katar) to check against the build."]
-}
