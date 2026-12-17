@@ -273,6 +273,13 @@ const MAGIC_ROWS: RowSpec[] = [
 const criRangeNote = (s: any, text: Translate): string | undefined =>
   s?.calc?.criRangeBonus ? text('ss.criRangeNote', { bonus: s.calc.criRangeBonus }) : undefined;
 
+// `floor((floor(Nv/10) + 10 + SOR×3 + equip×10) / 10)`, doubled before the floor with a katar.
+const criSumText = (s: any, text: Translate): string | undefined => {
+  const c = s?.calc;
+  if (!c || c.totalCri == null) return undefined;
+  return text('ss.criSum', { luk: formatNumber((c.criLuk ?? 0) * 0.3), lv: formatNumber(Math.floor((c.criLevel ?? 1) / 10) / 10 + 1), equip: formatNumber(c.criEquip ?? 0), katar: c.criKatar ? ' × 2' : '' });
+};
+
 const ACCURACY_ROWS: RowSpec[] = [
   { label: 'ss.hit', valueClass: 'summary_stat_atk', keys: ['hit'], read: (s) => num(s?.calc?.totalHit), origin: { label: 'ss.originHit' } },
   {
@@ -287,7 +294,10 @@ const ACCURACY_ROWS: RowSpec[] = [
     label: 'ss.cri',
     valueClass: 'summary_stat_atk',
     keys: ['cri', 'criRange'],
-    read: (s) => pct(s?.calc?.totalCri),
+    // The raw number, as the in-game status window prints it (no "%": it is a count, and
+    // the chance against a target lives in the battle panel). The sum is spelled out beside it.
+    read: (s) => num(s?.calc?.totalCri),
+    suffix: criSumText,
     note: criRangeNote,
     // Katar doubles the whole crit rate, the equipment's share included — hence "e arma".
     origin: { label: 'ss.originCri', sumKeys: ['cri'] },

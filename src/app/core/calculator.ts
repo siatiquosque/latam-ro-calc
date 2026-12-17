@@ -2154,6 +2154,11 @@ export class Calculator {
         totalAgi: this.dmgCalculator.status.totalAgi,
         hitPerSecs: sheet.basicAspd.hitsPerSec,
         totalCri: sheet.basicCriRate,
+        // The terms behind totalCri, so the summary can spell the sum out next to it.
+        criLuk: this.dmgCalculator.status.totalLuk,
+        criLevel: this.model.level ?? 1,
+        criEquip: sheet.totalBonus?.cri ?? 0,
+        criKatar: !!this.damageSummary.criRateBreakdown?.steps.some((st) => st.key === 'katar'),
         // Not added to totalCri on purpose — it only counts on the ranged basic attack.
         // The summary shows it as a "*" beside the value; the breakdown says why.
         criRangeBonus: sheet.criRangeBonus,
