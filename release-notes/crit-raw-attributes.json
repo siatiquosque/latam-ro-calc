@@ -1,6 +1,0 @@
-{
-  "type": "patch",
-  "logs": ["O Crítico da aba de atributos agora mostra o número cru, como a janela de status do jogo, com a conta ao lado (SOR, nível e equipamentos, dobrado com katar). A linha \"CRIT total do personagem\" do painel de batalha passou a usar o mesmo valor."],
-  "logs_es": ["El Crítico de la pestaña de atributos ahora muestra el número sin porcentaje, como la ventana de estado del juego, con la cuenta al lado (SUE, nivel y equipo, doble con katar). La línea \"CRÍT total del personaje\" del panel de batalla pasó a usar el mismo valor."],
-  "logs_en": ["The Crit on the attributes tab now shows the raw number, like the in-game status window, with the sum beside it (LUK, level and gear, doubled with a katar). The \"Total character CRIT\" row in the battle panel now uses the same value."]
-}
