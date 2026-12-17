@@ -739,6 +739,8 @@ export const catalog: TranslatedCatalog = {
   'hud.meanDamage': 'Mean damage',
   'hud.meanTip': 'The mean of the non-critical and the critical damage, weighted by the crit rate — the value the rotation and the DPS use.',
   'hud.critRateTip': 'See how the crit rate is calculated',
+  'hud.critTotal': 'Total character CRIT',
+  'hud.critTotalTip': 'LUK plus equipment (doubled with a katar), before the target\'s shield',
   'hud.critDamage': 'Critical damage',
   'hud.noEffects': 'No effects',
   'hud.currentHp': 'Current HP',

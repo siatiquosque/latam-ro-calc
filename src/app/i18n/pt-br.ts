@@ -761,6 +761,8 @@ export const ptBR = {
   'hud.meanDamage': 'Dano médio',
   'hud.meanTip': 'Média entre o dano sem crítico e o dano crítico, pesada pela taxa de crítico — o valor usado na rotação e no DPS.',
   'hud.critRateTip': 'Ver como a taxa de crítico é calculada',
+  'hud.critTotal': 'CRIT total do personagem',
+  'hud.critTotalTip': 'Soma de SOR e equipamentos (dobrada com katar), antes do escudo do alvo',
   'hud.critDamage': 'Dano crítico',
   'hud.noEffects': 'Sem efeitos',
   'hud.currentHp': 'HP Atual',

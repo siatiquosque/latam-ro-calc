@@ -457,6 +457,7 @@ const noFormulaTrace = (context: any) => {  return <><Render tag="div" props={{"
 <Render tag="div" props={{"className": ["pstats one tight"].filter(Boolean).join(' ')}}>{damageComponents({})}
 {kvPair({"label": t('skd.noCriDamage'),"cur": vm.dmg?.skillMinDamageNoCri,"curMax": vm.dmg?.skillMaxDamageNoCri,"sim": vm.dmg2?.skillMinDamageNoCri,"simMax": vm.dmg2?.skillMaxDamageNoCri,"hidden": !(vm.dmg?.skillCanCri),"panel": damageFormulaNoCriPanel})}
 {kvPair({"label": t('hud.meanDamage'),"cur": vm.critMean?.damagePerUse,"sim": vm.critMeanSim?.damagePerUse,"hidden": !(vm.isCritWeighted),"panel": critMeanPanel,"tip": t('hud.meanTip')})}
+{kvPair({"label": t('hud.critTotal'),"cur": vm.characterCrit(vm.dmg?.skillCriRateBreakdown),"sim": vm.characterCrit(vm.dmg2?.skillCriRateBreakdown),"fmt": "1.0-0","hidden": !(vm.dmg?.skillCanCri) || vm.characterCrit(vm.dmg?.skillCriRateBreakdown) == null,"panel": critRatePanel,"tip": t('hud.critTotalTip')})}
 {kvPair({"label": t('pop.criRate'),"cur": vm.dmg?.skillCriRateToMonster,"sim": vm.dmg2?.skillCriRateToMonster,"unit": "%","fmt": "1.0-1","hidden": !(vm.dmg?.skillCanCri),"panel": critRatePanel,"tip": t('hud.critRateTip')})}
 {kvPair({"label": t('skd.criDamage'),"cur": vm.dmg?.skillCriDmgToMonster,"sim": vm.dmg2?.skillCriDmgToMonster,"unit": "%","fmt": "1.0-1","hidden": !(vm.dmg?.skillCanCri),"bdLabel": t('hud.critDamage'),"bdKeys": ["criDmg"],"tip": vm.criDmgPercentageTooltip(vm.dmg)})}
 {kvPair({"label": t('hud.noEffects'),"cur": vm.dmg?.skillMinDamage,"sim": vm.dmg2?.skillMinDamage,"hidden": !(vm.selectedChances?.length)})}
@@ -512,6 +513,7 @@ const noFormulaTrace = (context: any) => {  return <><Render tag="div" props={{"
 {(() => { const __condition99 = vm.isComparing;  return __condition99 ? <><><Render tag="span" props={{"className": ["arr"].filter(Boolean).join(' ')}}>{"→"}</Render>
 <Render tag="span" props={{"className": ["sim"].filter(Boolean).join(' ')}}>{interpolate([""," – ",""], [displayPipe("number", vm.dmg2?.basicMinDamage, [], services),displayPipe("number", vm.dmg2?.basicMaxDamage, [], services)])}</Render></></> : null; })()}</Render></Render>
 {kvPair({"label": t('skd.offHand'),"cur": vm.dmg?.offHandMinDamage,"curMax": vm.dmg?.offHandMaxDamage,"sim": vm.dmg2?.offHandMinDamage,"simMax": vm.dmg2?.offHandMaxDamage,"hidden": (vm.dmg?.offHandMinDamage == null)})}
+{kvPair({"label": t('hud.critTotal'),"cur": vm.characterCrit(vm.dmg?.criRateBreakdown),"sim": vm.characterCrit(vm.dmg2?.criRateBreakdown),"fmt": "1.0-0","hidden": vm.characterCrit(vm.dmg?.criRateBreakdown) == null,"panel": critRatePanel,"tip": t('hud.critTotalTip')})}
 {kvPair({"label": t('pop.criRate'),"cur": vm.dmg?.criRateToMonster,"sim": vm.dmg2?.criRateToMonster,"unit": "%","panel": critRatePanel,"tip": t('hud.critRateTip')})}
 <Render tag="div" props={{"className": ["kv"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('skd.criDamage')}</Render>
 <Render tag="span" props={{}}>{interpolate([" "," – "," "], [displayPipe("number", vm.dmg?.criMinDamage, [], services),displayPipe("number", vm.dmg?.criMaxDamage, [], services)])}

@@ -219,6 +219,16 @@ export class BattleHudComponent extends ViewState {
     return (this.activeStep?.isBasic ? dmg2.criRateBreakdown : dmg2.skillCriRateBreakdown) ?? null;
   }
 
+  /**
+   * The character's total CRIT as a plain number (LUK + equipment, doubled for a katar),
+   * before the skill's share and the target's shield — the figure to compare with the
+   * build's own CRIT. Null when the row has no such step (a skill that cannot crit or
+   * always crits).
+   */
+  characterCrit(breakdown: CritRateBreakdown | null | undefined): number | null {
+    return breakdown?.steps.find((s) => s.key === 'character')?.value ?? null;
+  }
+
   /** Held steady across change-detection passes — see CritRateRowCache for why that is a
    *  correctness requirement here and not a performance one. */
   private readonly critRateRowCache = new CritRateRowCache();

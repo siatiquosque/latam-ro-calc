@@ -741,6 +741,8 @@ export const catalog: TranslatedCatalog = {
   'hud.meanDamage': 'Daño promedio',
   'hud.meanTip': 'Promedio entre el daño sin crítico y el daño crítico, pesado por la tasa de crítico — el valor que se usa en la rotación y en el DPS.',
   'hud.critRateTip': 'Ver cómo se calcula la tasa de crítico',
+  'hud.critTotal': 'CRÍT total del personaje',
+  'hud.critTotalTip': 'Suma de SUE y equipo (doble con katar), antes del escudo del objetivo',
   'hud.critDamage': 'Daño crítico',
   'hud.noEffects': 'Sin efectos',
   'hud.currentHp': 'HP Actual',
