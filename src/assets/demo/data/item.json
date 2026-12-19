@@ -405055,5 +405055,31 @@
         "50"
       ]
     }
+  },
+  "682": {
+    "id": 682,
+    "aegisName": "웅황주",
+    "name": "Bebida de Realgar",
+    "unidName": "Bebida de Realgar",
+    "resName": "",
+    "description": "",
+    "slots": 0,
+    "itemTypeId": 3,
+    "itemSubTypeId": 768,
+    "itemLevel": null,
+    "attack": null,
+    "defense": null,
+    "weight": 10,
+    "requiredLevel": null,
+    "location": null,
+    "compositionPos": null,
+    "usableClass": [
+      "all"
+    ],
+    "script": {
+      "atk": [
+        "30"
+      ]
+    }
   }
 }
