@@ -1,6 +1,0 @@
-{
-  "type": "patch",
-  "logs": ["Novo consumível: Bebida de Realgar (ATQ +30 por 1 minuto)."],
-  "logs_es": ["Nuevo consumible: Bebida de Realgar (ATQ +30 durante 1 minuto)."],
-  "logs_en": ["New consumable: Realgar Drink (ATK +30 for 1 minute)."]
-}

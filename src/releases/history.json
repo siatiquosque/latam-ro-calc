@@ -1,5 +1,18 @@
 [
   {
+    "v": "0.1.269-beta",
+    "date": "19-12-2026",
+    "logs": [
+      "Novo consumível: Bebida de Realgar (ATQ +30 por 1 minuto)."
+    ],
+    "logs_es": [
+      "Nuevo consumible: Bebida de Realgar (ATQ +30 durante 1 minuto)."
+    ],
+    "logs_en": [
+      "New consumable: Realgar Drink (ATK +30 for 1 minute)."
+    ]
+  },
+  {
     "v": "0.1.268-beta",
     "date": "19-12-2026",
     "logs": [
