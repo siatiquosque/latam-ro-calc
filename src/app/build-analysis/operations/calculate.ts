@@ -4,6 +4,7 @@ import { strictShape } from '../engine/strict-object';
 import { z } from 'zod';
 import { MAX_RELIEVE_LEVEL } from 'src/app/constants/monster-relieve';
 import { CompareState } from 'src/app/core/compare-state';
+import { slotCompareState } from '../engine/compare-link';
 import { ShareBattle } from 'src/app/core/share-codec';
 import { collectConsumables } from 'src/app/core/calculator-controller';
 import { round } from 'src/app/utils';
@@ -266,23 +267,7 @@ async function optimizeSlot({ build, slot, candidates, slotTag, query, target, l
     const currentId = baseRb.model[slot];
 
     // Arm the comparison so the link opens on the app's current → simulado view.
-    // The app rebuilds a compared slot's related fields from model2 alone and merges
-    // the result over the main model, so any card/enchant left out here would come
-    // back as null — and the simulated side would not match the DPS ranked above.
-    // Only main slots can be compared; the picker has no row for a card slot.
-    const winnerGear = (winner?.patch.gear ?? {}) as Record<string, unknown>;
-    const compare: CompareState | null =
-      winner && MAIN_ITEM_SLOTS.includes(slot)
-        ? {
-            itemNames: [slot],
-            model2: {
-              [slot]: winner.id,
-              [`${slot}Refine`]: (winnerGear[`${slot}Refine`] as number | undefined) ?? baseRb.model[`${slot}Refine`] ?? 0,
-              [`${slot}Grade`]: (winnerGear[`${slot}Grade`] as string | undefined) ?? baseRb.model[`${slot}Grade`] ?? null,
-              ...Object.fromEntries(relatedItemKeys(slot).map((k) => [k, k in winnerGear ? winnerGear[k] ?? null : baseRb.model[k] ?? null])),
-            },
-          }
-        : null;
+    const compare: CompareState | null = winner ? slotCompareState(baseRb.model, slot, winner.id, (winner.patch.gear ?? {}) as Record<string, unknown>) : null;
 
     // Against a target with no defenses penetration and TEN cannot show: repeat the winner against defended dummies.
     const context = damageContext(baseSolved);

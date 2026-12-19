@@ -33,6 +33,7 @@ const compare = context["compare"]; return <><Render tag="div" props={{"classNam
 "className": ["pre_release_tag"].filter(Boolean).join(' '),
 "tooltip": {text: t('eq.preReleaseTooltip'), position: "top", className: '', showDelay: 300, hideDelay: 0, escape: true, disabled: false}}}>{t('eq.preReleaseTag')}</Render></> : null; })()}
 <Render tag="span" props={{"className": ["eq-card__spacer"].filter(Boolean).join(' ')}}></Render>
+{vm.optimizable && <button type="button" className="eq-card__compare" title={t('eq.optimizeTitle')} onClick={() => vm.action(() => vm.onOptimize())}><span aria-hidden="true">{"\u2728"}</span> {t('eq.optimize')}</button>}
 {(() => { const __condition6 = vm.comparable;  return __condition6 ? <><Render tag="button" props={{"type": "button",
 "tooltipPosition": "top",
 "aria-pressed": vm.comparingHere,

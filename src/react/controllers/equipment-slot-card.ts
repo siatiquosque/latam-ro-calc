@@ -14,6 +14,7 @@ import { DropdownModel } from 'src/app/models/dropdown.model';
 import { ItemModel } from 'src/app/models/item.model';
 import { ExtraOptionMap } from 'src/app/utils/create-extra-option-list';
 import { getGradeList } from 'src/app/utils/to-grade-list';
+import { SEARCH_SLOTS } from '../../app/build-analysis/engine/search-slots';
 import { PickerRequest } from '../../app/layout/pages/ro-calculator/item-picker/item-picker.model';
 import { CalculatorLayout as LayoutService } from '../services/calculator-services';
 import { ItemPicker as ItemPickerService } from '../services/pickers';
@@ -165,6 +166,15 @@ public readonly itemDescriptions: ItemDescriptionStore,
     this.colorPicker.open({ anchor, value: this.color?.id ?? null }).then((event) => {
       if (event.kind === 'pick') this.pickColor.emit(event.value ?? null);
     });
+  }
+
+  /** The optimizer searches the main equipment slots only. */
+  get optimizable(): boolean {
+    return (SEARCH_SLOTS as readonly string[]).includes(this.descriptor.key);
+  }
+
+  onOptimize(): void {
+    this.layoutService.openOptimizeSlot(this.descriptor.key);
   }
 
   get compareTitle(): string {

@@ -17,6 +17,7 @@ import { SlotTag } from '../data/slot-classifier';
 import { BuildInput, ITEM_ID_KEYS, MAIN_ITEM_SLOTS, relatedItemKeys, resolveBuild, ResolvedBuild } from '../engine/build-input';
 import { rotationCallBound, DEFAULT_METRICS, Metric, Metrics, objectiveFor, Profile } from '../engine/metrics';
 import { buildShareUrl, Shortener, toPreset } from '../engine/share';
+import { slotCompareState } from '../engine/compare-link';
 import { engineCallCount, evaluate, evaluationCache } from '../engine/evaluate';
 import { JobBudget, minimumEngineCalls } from '../engine/job-budget';
 // Preserve imports used by older callers while evaluation is owned by the engine layer.
@@ -333,6 +334,10 @@ export type ScanSlotArgs = {
     query?: string;
     limit?: number;
     topSockets?: number;
+    /** false: the cards of the slot are left as the swap keeps them, not searched. Default true. */
+    searchCards?: boolean;
+    /** false: the enchantments of the slot are left as the swap keeps them, not searched. Default true. */
+    searchEnchants?: boolean;
     refine?: number;
     maxGrade?: 'none' | 'D' | 'C' | 'B' | 'A';
     maxSolves?: number;
@@ -532,7 +537,7 @@ async function evaluateVariants(args: EvaluateVariantsArgs) {
     };
   }
 
-async function scanSlot({ build, slot, target, effects = [], objective: objectiveArg, profile = 'sustained', base: baseMode = 'tuned', query, limit = 15, topSockets = 12, refine, maxGrade, maxSolves, includePatches = false, excludeMvpCards = false, procMode = 'off', procHitsPerSecond, constraints }: ScanSlotArgs) {
+async function scanSlot({ build, slot, target, effects = [], objective: objectiveArg, profile = 'sustained', base: baseMode = 'tuned', query, limit = 15, topSockets = 12, searchCards = true, searchEnchants = true, refine, maxGrade, maxSolves, includePatches = false, excludeMvpCards = false, procMode = 'off', procHitsPerSecond, constraints }: ScanSlotArgs) {
     if (constraints) constraints = constraintSpecSchema.parse(constraints);
     const noCards = excludeMvpCards ? new Set(MVP_CARD_IDS) : new Set<number>();
     const policy = await prepareProcPolicy(dataset, procMode, procHitsPerSecond);
@@ -555,7 +560,11 @@ async function scanSlot({ build, slot, target, effects = [], objective: objectiv
     const rb = baseline.rb;
     const locks = equipmentLocks(rb.model, constraints);
     const inherited = new Set(constraintViolations(constraints ?? {}, dataset, rb.model, rb.model).map(v => `${v.code}:${v.message}`));
-    const choicesFor = (id: number) => locks.choices(complementChoices(dataset, slot, id, keys, noCards));
+    const descriptor = EQUIPMENT_SLOTS.find((entry) => entry.key === slot);
+    // Fields the caller asked not to search: the swap keeps what fits, and nothing is tried in them.
+    const frozen = new Set<string>([...(searchCards ? [] : descriptor?.cardFields ?? []), ...(searchEnchants ? [] : (descriptor?.enchantFields ?? []).flatMap((field) => field ? [String(field)] : []))]);
+    const choicesFor = (id: number) => locks.choices(complementChoices(dataset, slot, id, keys, noCards))
+      .map((group) => group.filter((patch) => !Object.keys(patch.gear ?? {}).some((field) => frozen.has(field)))).filter((group) => group.length);
     const worn = (rb.model as Record<string, any>)[slot] as number;
     const canWear = canUsedByClass(rb.char);
     const found = dataset.itemIndex.search({ slot: slot as SlotTag, maxLevel: rb.model.level, inCalcDb: true, limit: 4000, query }, rb.char).rows
@@ -652,7 +661,8 @@ async function scanSlot({ build, slot, target, effects = [], objective: objectiv
     tunedRows.sort((a, b) => b.value - a.value);
     const partners = partnerIndex(dataset);
 
-    const top = tunedRows.slice(0, limit).map((row) => {
+    const COMPARE_LINKS = 5;
+    const top = tunedRows.slice(0, limit).map((row, index) => {
       const gear = (row.patch.gear ?? {}) as Record<string, unknown>;
       const sockets = relatedItemKeys(slot).flatMap((key) => typeof gear[key] === 'number' ? [`${key}: ${dataset.itemIndex.get(gear[key] as number)?.name ?? gear[key]}`] : []);
       const setPartners = partners.of(row.id).flatMap((partner) => {
@@ -668,6 +678,10 @@ async function scanSlot({ build, slot, target, effects = [], objective: objectiv
         bare: topSockets > 0 ? round(row.bare, 2) : undefined,
         worn: row.id === worn ? true : undefined,
         ...(includePatches ? { patch: row.patch } : {}),
+        // The link opens on the current → this piece comparison, for the pieces worth showing.
+        ...(index < COMPARE_LINKS && row.id !== worn
+          ? { compareShare: buildShareUrl(toPreset(rb.model, rb.char), config.appOrigin, slotCompareState(rb.model as Record<string, any>, slot, row.id, gear), rb.customItems, { monster: targetId, ...(effects.length ? { effects, compareEffects: effects } : {}) }) }
+          : {}),
         sockets: sockets.length ? sockets : undefined,
         partners: setPartners.length ? setPartners : undefined,
       });

@@ -107,12 +107,14 @@ export function registerOptimizationTools(server: McpServer, dataset: Dataset, s
     query?: string;
     limit?: number;
     topSockets?: number;
+    searchCards?: boolean;
+    searchEnchants?: boolean;
     refine?: number;
     maxGrade?: 'none' | 'D' | 'C' | 'B' | 'A';
     maxSolves?: number;
   }>(server, 'scan_slot', {
     title: 'Varrer um slot inteiro',
-    description: 'USE para descobrir quais peças valem um slot: varre os itens LATAM legais da classe, mede peças e ajusta os melhores soquetes. Depois confirme os melhores com optimize_slot. O ranking pode diferir de evaluate_variants (aqui procs e crítico entram na média). base:tuned ajusta a peça atual; current a preserva. includePatches devolve as configurações medidas. partners indica conjuntos a testar juntos. Busca limitada: confira stopped, que diz quais itens ficaram sem medir.',
+    description: 'USE para descobrir quais peças valem um slot: varre os itens LATAM legais da classe, mede peças e ajusta os melhores soquetes. Depois confirme os melhores com optimize_slot. As melhores linhas trazem `compareShare`: um link que abre a calculadora já comparando a peça atual com aquela, para enviar à pessoa. O ranking pode diferir de evaluate_variants (aqui procs e crítico entram na média). base:tuned ajusta a peça atual; current a preserva. includePatches devolve as configurações medidas. partners indica conjuntos a testar juntos. Busca limitada: confira stopped, que diz quais itens ficaram sem medir.',
     inputSchema: {
       procHitsPerSecond: z.number().min(0.1).max(30).optional(),
       procMode: z.enum(['off', 'active', 'average']).optional().describe('off: desligados; active: ativos; average: média por chance/duração. Optimize usa average; demais buscas off. Desconhecidos não são assumidos ativos.'),
@@ -127,6 +129,8 @@ export function registerOptimizationTools(server: McpServer, dataset: Dataset, s
       query: z.string().optional().describe('Restringe a varredura a itens cujo nome contém o texto.'),
       limit: z.number().int().min(1).max(40).optional().default(15),
       topSockets: z.number().int().min(0).max(25).optional().default(12).describe('Quantos dos melhores recebem a busca de soquetes e rolagens. 0 = só a varredura nua.'),
+      searchCards: z.boolean().optional().describe('false: não procura cartas para o slot (fica o que a troca mantém). Padrão true.'),
+      searchEnchants: z.boolean().optional().describe('false: não procura encantamentos para o slot. Padrão true.'),
       refine: z.number().int().min(0).max(20).optional().describe('Refino testado. Padrão +12.'),
       maxGrade: z.enum(['none', 'D', 'C', 'B', 'A']).optional().describe('Grau testado. Padrão A.'),
       maxSolves: z.number().int().min(10).optional().describe('Teto de cálculos desta chamada; o servidor impõe o dele.'),

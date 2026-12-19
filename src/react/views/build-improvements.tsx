@@ -94,10 +94,10 @@ function ExcludePicker({ value, onChange, services }: { value: string; onChange:
   </div>;
 }
 
-export default function BuildImprovements({ vm, services, onClose }: { vm: CalculatorSession; services: ApplicationServices; onClose: () => void }) {
+export default function BuildImprovements({ vm, services, onClose, initialSlot }: { vm: CalculatorSession; services: ApplicationServices; onClose: () => void; initialSlot?: string }) {
   const t = useText();
   const runner = useMemo(() => new BuildAnalysis(services.data), [services.data]);
-  const [mode, setMode] = useState<Mode>('build');
+  const [mode, setMode] = useState<Mode>(initialSlot ? 'slot' : 'build');
   const [equipmentMode, setEquipmentMode] = useState<'current' | 'replace'>('current');
   const [procMode, setProcMode] = useState<ProcMode>('average');
   const [procHits, setProcHits] = useState(3);
@@ -120,11 +120,17 @@ export default function BuildImprovements({ vm, services, onClose }: { vm: Calcu
   const [lockedSlots, setLockedSlots] = useState<string[]>([]);
   const [lockedFields, setLockedFields] = useState<string[]>([]);
   const [slots, setSlots] = useState<string[]>([...SLOTS]);
-  const [slot, setSlot] = useState('weapon');
+  const [slot, setSlot] = useState(initialSlot ?? 'weapon');
   const [query, setQuery] = useState('');
   const [refine, setRefine] = useState(12);
   const [grade, setGrade] = useState<'none' | 'D' | 'C' | 'B' | 'A'>('A');
   const [complements, setComplements] = useState(true);
+  // The conditions of a single-slot search: what the user wants left alone.
+  const [searchCards, setSearchCards] = useState(true);
+  const [searchEnchants, setSearchEnchants] = useState(true);
+  const [keepRefine, setKeepRefine] = useState(false);
+  const [keepGrade, setKeepGrade] = useState(false);
+  const [noMvpCards, setNoMvpCards] = useState(false);
   const [exclude, setExclude] = useState('');
   const [candidates, setCandidates] = useState('');
   const [hp, setHp] = useState(0);
@@ -192,7 +198,14 @@ export default function BuildImprovements({ vm, services, onClose }: { vm: Calcu
           ...(fixed.length ? { candidates: { [slot]: fixed } } : {}),
           ...(aims.length > 1 || weight !== 1 ? { target: undefined, targets: aims } : {}),
           ...(maxEngineCalls ? { maxEngineCalls: Number(maxEngineCalls) } : {}), ...(Object.keys(goal).length ? { goal } : {}), ...(Object.keys(constraints).length ? { constraints } : {}), detail: true } };
-      } else if (mode === 'slot') request = { ...extra, mode, args: { ...common, slot, profile, query, refine, maxGrade: grade, procMode, procHitsPerSecond: procHits, topSockets: complements ? 12 : 0, includePatches: true } };
+      } else if (mode === 'slot') {
+        // "Keep" means the worn piece's own refine and grade are what every candidate is measured at.
+        const worn = vm.model as unknown as Record<string, any>;
+        const wornRefine = Number(worn[`${slot}Refine`] ?? 0);
+        const wornGrade = (worn[`${slot}Grade`] || 'none') as typeof grade;
+        request = { ...extra, mode, args: { ...common, slot, profile, query, refine: keepRefine ? wornRefine : refine, maxGrade: keepGrade ? wornGrade : grade, procMode, procHitsPerSecond: procHits,
+          topSockets: searchCards || searchEnchants ? 12 : 0, searchCards, searchEnchants, ...(noMvpCards ? { excludeMvpCards: true } : {}), includePatches: true } };
+      }
       else if (mode === 'stats') request = { ...extra, mode, args: { ...common, require, objective: objectiveFor(profile, !!(snapshot.build.preset['rotation'] as any[])?.length) } };
       else request = { ...extra, mode, args: { build, effects: snapshot.effects, target: common.target, parts: ['stages', 'contributions', 'upgrades', 'warnings'] } };
       setBusy(true);
@@ -228,11 +241,16 @@ export default function BuildImprovements({ vm, services, onClose }: { vm: Calcu
         {mode !== 'explain' && <label>{t('improve.profile')}<select value={profile} onChange={e => setProfile(e.target.value as typeof profile)}><option value="sustained">{t('improve.sustained')}</option><option value="burst">{t('improve.burst')}</option></select></label>}
         {mode === 'build' && <label>{t('improve.weight')}<input type="number" min={0.1} step={0.1} required value={weight} onChange={e => setWeight(Number(e.target.value))} /></label>}
         {(mode === 'build' || mode === 'slot') && <>
-          {(mode === 'slot' || equipmentMode === 'replace') && <>
-          <label>{t('improve.refine')}<input type="number" min={0} max={20} required value={refine} onChange={e => setRefine(Number(e.target.value))} /></label>
-          <label>{t('improve.grade')}<select value={grade} onChange={e => setGrade(e.target.value as typeof grade)}>{['none', 'D', 'C', 'B', 'A'].map(value => <option key={value} value={value}>{value === 'none' ? t('improve.none') : value}</option>)}</select></label>
-          </>}
-          <label className="improve-check"><input type="checkbox" checked={complements} onChange={e => setComplements(e.target.checked)} />{t('improve.complements')}</label>
+          {(mode === 'slot' && !keepRefine || mode === 'build' && equipmentMode === 'replace') && <label>{t('improve.refine')}<input type="number" min={0} max={20} required value={refine} onChange={e => setRefine(Number(e.target.value))} /></label>}
+          {(mode === 'slot' && !keepGrade || mode === 'build' && equipmentMode === 'replace') && <label>{t('improve.grade')}<select value={grade} onChange={e => setGrade(e.target.value as typeof grade)}>{['none', 'D', 'C', 'B', 'A'].map(value => <option key={value} value={value}>{value === 'none' ? t('improve.none') : value}</option>)}</select></label>}
+          {mode === 'build' && <label className="improve-check"><input type="checkbox" checked={complements} onChange={e => setComplements(e.target.checked)} />{t('improve.complements')}</label>}
+          {mode === 'slot' && <fieldset className="improve-conditions" disabled={busy}><legend>{t('improve.conditions')}</legend>
+            <label className="improve-check"><input type="checkbox" checked={searchCards} onChange={e => setSearchCards(e.target.checked)} />{t('improve.searchCards')}</label>
+            <label className="improve-check"><input type="checkbox" checked={searchEnchants} onChange={e => setSearchEnchants(e.target.checked)} />{t('improve.searchEnchants')}</label>
+            <label className="improve-check"><input type="checkbox" checked={keepRefine} onChange={e => setKeepRefine(e.target.checked)} />{t('improve.keepRefine')}</label>
+            <label className="improve-check"><input type="checkbox" checked={keepGrade} onChange={e => setKeepGrade(e.target.checked)} />{t('improve.keepGrade')}</label>
+            <label className="improve-check"><input type="checkbox" checked={noMvpCards} onChange={e => setNoMvpCards(e.target.checked)} />{t('improve.noMvpCards')}</label>
+          </fieldset>}
         </>}
         {(mode === 'slot' || mode === 'build' && equipmentMode === 'replace') && <label>{t('improve.slot')}<select value={slot} onChange={e => setSlot(e.target.value)}>{SLOTS.map(key => <option key={key} value={key}>{slotLabel(key)}</option>)}</select></label>}
         {mode === 'slot' && <label>{t('improve.query')}<input type="search" value={query} onChange={e => setQuery(e.target.value)} /></label>}

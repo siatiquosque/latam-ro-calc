@@ -33,6 +33,8 @@ export class CalculatorLayout {
   readonly customItemCreate = new Events<{ kind: string; slot: string; compare: boolean }>();
   readonly customItemEdit = new Events<number>();
   readonly helpImproveOpen = new Events<void>();
+  /** The optimizer, opened on one equipment slot — from that slot's card. */
+  readonly optimizeSlotOpen = new Events<string>();
   readonly itemSearchOpen = new Events<ItemSearchOpenRequest | undefined>();
   readonly itemSearchTargets = new Store<readonly ItemSearchEquipTarget[]>([]);
   readonly itemSearchEquip = new Events<{ targetKey: string; itemId: number }>();
@@ -40,6 +42,7 @@ export class CalculatorLayout {
   openCustomItem(kind: string, slot: string, compare: boolean): void { this.customItemCreate.next({ kind, slot, compare }); }
   openCustomItemEdit(id: number): void { this.customItemEdit.next(id); }
   openHelpImprove(): void { this.helpImproveOpen.next(); }
+  openOptimizeSlot(slot: string): void { this.optimizeSlotOpen.next(slot); }
   openItemSearch(request?: ItemSearchOpenRequest): void { this.itemSearchOpen.next(request); }
 }
 export class SlotColorPreferences {

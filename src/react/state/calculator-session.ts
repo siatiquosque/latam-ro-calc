@@ -961,6 +961,7 @@ await ((_event?: unknown) => {
     this.allSubs.push(this.layoutService.customItemCreate.subscribe((request) =>
       this.customStudio?.openCreate(request.kind, { slot: request.slot, compare: request.compare })));
     this.allSubs.push(this.layoutService.customItemEdit.subscribe((id) => this.openEditCustomItem(id)));
+    this.allSubs.push(this.layoutService.optimizeSlotOpen.subscribe((slot) => this.action(() => { this.optimizerSlot = slot; })));
     // The same guard as the character band's own Salvar / Link buttons.
 
     const isCalcSubs = listenDebounced(this.isCalculatingEvent, 100, value => { ((_event?: unknown) => {
@@ -2083,6 +2084,9 @@ await ((_event?: unknown) => {
     return structuredClone({ build: { preset: preset as unknown as Record<string, unknown>,
       customItems: customDefinitionsForBuild([preset], this.items).map(item => ({ ...item })) }, effects: [...this.selectedChances] });
   }
+
+  /** The slot the optimizer was opened on from its card, until the dialog closes. */
+  optimizerSlot: string | null = null;
 
   compareAnalysis(model: MainModel, fingerprint: string, targetId: number): void {
     if (fingerprint !== JSON.stringify(this.analysisSnapshot())) throw new Error(this.text('improve.stale'));

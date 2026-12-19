@@ -59,7 +59,7 @@ const gotoBattle = () => {
   setPane('result');
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hud-hero-strip')?.scrollIntoView({ block: 'center', behavior: 'smooth' })));
 };
-return <>{showImprovements && <Suspense fallback={<p role="status">{t('improve.title')}…</p>}><BuildImprovements vm={vm} services={services} onClose={() => setShowImprovements(false)} /></Suspense>}{(() => { const reductionPop = (context: any) => { const cats = context["cats"];
+return <>{(showImprovements || !!vm.optimizerSlot) && <Suspense fallback={<p role="status">{t('improve.title')}…</p>}><BuildImprovements vm={vm} services={services} initialSlot={vm.optimizerSlot ?? undefined} onClose={() => { setShowImprovements(false); vm.action(() => { vm.optimizerSlot = null; }); }} /></Suspense>}{(() => { const reductionPop = (context: any) => { const cats = context["cats"];
 const sources = context["sources"];
 const target = context["target"]; return <><Render tag="div" props={{"className": ["reduction-pop"].filter(Boolean).join(' ')}}>{(() => { const __condition1 = !(cats?.length);  return __condition1 ? <><Render tag="div" props={{"className": ["reduction-empty"].filter(Boolean).join(' ')}}>{t('calc.reductionEmpty')}</Render></> : null; })()}
 {(cats ?? []).map((__entry2: any, __index2: number, __array2: any[]) => { const cat = __entry2; return <Fragment key={identityKey(__entry2)}><Render tag="div" props={{"className": ["reduction-cat"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["reduction-cat-title"].filter(Boolean).join(' ')}}>{interpolate(["",""], [cat.label])}</Render>

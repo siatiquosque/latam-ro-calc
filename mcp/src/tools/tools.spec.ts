@@ -467,6 +467,33 @@ describe('regressions', () => {
     expect(data.context.undefendedNote).toBeTruthy();
   }, 60_000);
 
+  it('scan_slot gives each of the best pieces a link that opens on the current → piece comparison', async () => {
+    const { data } = await call('scan_slot', { build: inquisitor, slot: 'weapon', query: 'Soqueira', limit: 6, topSockets: 4 });
+    const withLink = data.ranking.filter((row: any) => row.compareShare);
+    expect(withLink.length).toBeGreaterThan(0);
+    expect(withLink.length).toBeLessThanOrEqual(5);
+    expect(data.ranking.filter((row: any) => row.worn).every((row: any) => !row.compareShare)).toBe(true);
+    const row = withLink[0];
+    const parsed = await call('parse_share_link', { share: row.compareShare });
+    expect(parsed.data.compare.slots).toEqual(['weapon']);
+    expect(parsed.data.compare.items.weapon.id).toBe(row.id);
+  }, 60_000);
+
+  it('scan_slot compare link carries the monster tested', async () => {
+    const { data } = await call('scan_slot', { build: inquisitor, slot: 'weapon', query: 'Soqueira', limit: 4, topSockets: 2, target: { monsterId: 1086 } });
+    const row = data.ranking.find((entry: any) => entry.compareShare);
+    const parsed = await call('parse_share_link', { share: row.compareShare });
+    expect(JSON.stringify(parsed.data)).toMatch(/1086/);
+  }, 60_000);
+
+  it('scan_slot leaves cards and enchantments alone when told not to search them', async () => {
+    const free = await call('scan_slot', { build: inquisitor, slot: 'weapon', query: 'Soqueira', limit: 5, topSockets: 4 });
+    const kept = await call('scan_slot', { build: inquisitor, slot: 'weapon', query: 'Soqueira', limit: 5, topSockets: 4, searchCards: false, searchEnchants: false, includePatches: true });
+    expect(free.data.ranking.some((row: any) => row.sockets?.length)).toBe(true);
+    expect(kept.data.ranking.length).toBeGreaterThan(0);
+    expect(kept.data.ranking.every((row: any) => !row.sockets?.length)).toBe(true);
+  }, 90_000);
+
   it('scan_slot finds a piece whose value is in its sockets, not in its bare stats', async () => {
     // Soqueira Vil Invernal has the same ATK and script as the Invernal: bare it ties with dozens of weapons, with sockets it wins.
     const { data } = await call('scan_slot', { build: { ...inquisitor, rotation: undefined }, slot: 'weapon', limit: 6 });

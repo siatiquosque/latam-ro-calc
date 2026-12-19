@@ -1,5 +1,18 @@
 [
   {
+    "v": "0.1.267-beta",
+    "date": "19-12-2026",
+    "logs": [
+      "Novo botão \"Otimizar\" em cada slot de equipamento: busca a melhor peça para aquele slot contra o monstro selecionado, com condições à sua escolha (procurar cartas, procurar encantamentos, manter refino, manter grau, sem cartas de MVP). Cada resultado tem \"Comparar\", que o leva ao comparativo. No MCP, o `scan_slot` agora devolve links de comparação (`compareShare`) já com o monstro e os efeitos testados, e aceita `searchCards` e `searchEnchants`."
+    ],
+    "logs_es": [
+      "Nuevo botón \"Optimizar\" en cada slot de equipo: busca la mejor pieza para ese slot contra el monstruo seleccionado, con condiciones a tu elección (buscar cartas, buscar encantamientos, mantener refinamiento, mantener grado, sin cartas de MVP). Cada resultado tiene \"Comparar\", que lo lleva al comparativo. En el MCP, `scan_slot` ahora devuelve enlaces de comparación (`compareShare`) con el monstruo y los efectos probados, y acepta `searchCards` y `searchEnchants`."
+    ],
+    "logs_en": [
+      "New \"Optimize\" button on every equipment slot: it finds the best piece for that slot against the selected monster, with conditions you choose (search cards, search enchantments, keep refine, keep grade, no MVP cards). Each result has \"Compare\", which takes it to the comparison. In the MCP, `scan_slot` now returns comparison links (`compareShare`) already carrying the monster and effects tested, and accepts `searchCards` and `searchEnchants`."
+    ]
+  },
+  {
     "v": "0.1.266-beta",
     "date": "17-12-2026",
     "logs": [
