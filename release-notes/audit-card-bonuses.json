@@ -1,0 +1,6 @@
+{
+  "type": "patch",
+  "logs": ["Corrigidos dois bônus de carta que só valiam com o conjunto: a Carta Cave Flower agora dá Resistência Neutro +15% sozinha (+5% a mais com a Carta Rgan Primitivo Descartado), e a Carta Ladrão de Elite dá dano físico e mágico +10% contra Pequeno sozinha (+10% a mais com a Carta Búfalo Ladrão)."],
+  "logs_es": ["Se corrigieron dos bonus de carta que solo valían con el conjunto: la Carta Cave Flower ahora da Resistencia Neutro +15% sola (+5% más con la Carta Rgan Primitivo Descartado), y la Carta Ladrão de Elite da daño físico y mágico +10% contra Pequeño sola (+10% más con la Carta Búfalo Ladrão)."],
+  "logs_en": ["Fixed two card bonuses that only applied with their set: Cave Flower Card now gives Neutral resistance +15% on its own (+5% more with the Discarded Primitive Rgan Card), and Elite Thief Card gives physical and magic damage +10% against Small on its own (+10% more with the Buffalo Thief Card)."]
+}

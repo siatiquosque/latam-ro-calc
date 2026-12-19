@@ -64,3 +64,12 @@ a data, o modo (`full` ou `text`), a versão do cliente, os números do `report.
 - **Pendente:** ver "Pendências" em `script-audit.md`. 24747 fechado (o "+0,3" é erro de texto do pt-BR).
 - **Visuais novos:** 400100, 400325 (`locations` Topo + Meio), 400965, 420204, 420703 e 480488 entraram em `item.json` sem bônus, porque `tools/missing-items.spec.ts` exige um registro para cada visual do cliente.
 - **Validação antes do commit:** `npx vitest run src/app mcp worker tools` (462 arquivos, 11.480 testes, 0 falhas), três `tsc`, `check-source`, `release-notes` e `build-web --check` passaram.
+
+## 19/12/2026 — re-auditoria completa (modo `full`)
+
+- **Fontes:** RagnarokDB do NAS (`aegisScript`, 14.456 itens exportados), `skills.json` e textos pt-BR do ragassets (feed ainda de 01/11/2026, sem patch novo).
+- **Escopo:** 10.501 itens passaram pelo motor.
+- **Resultado** (`node tools/audit-item-scripts.mjs all`): script x DB — 4.604 `MATCH`, 4 `MATCH-CTX`, 733 `DIFF`; classes: `D0` 240, `D1` 353, `E` 53, `A` 43, `C` 463, `T` 125; `T-DIFF` 76, `N/A` 1.109.
+- **Mudou (`item.json`):** Carta Cave Flower (300372) ganhou a resistência Neutro +15% própria (só tinha os +5% do conjunto); Carta Ladrão de Elite (27175) ganhou o +10% físico e mágico contra Pequeno próprio (só tinha o do conjunto). Os dois conferem com o texto pt-BR e o script; `card-set-baseline.json` atualizado.
+- **Sem mudança (já decididos ou pendentes):** Gloriosas/Rubi (`E`/`D1`), Boosters 24740–24743 (aguardam teste no servidor), skills sem modelo (229, 250, 502, 515, 2485), sombras em +11, Guarda Imperial 2153.
+- **Validação:** `src/app/core`, `src/app/items`, `tools` e `mcp` passaram (exceto o baseline acima, corrigido). Suíte completa não rodada após a edição.

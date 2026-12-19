@@ -3116,10 +3116,13 @@
  },
  "27175": {
   "scenarios": {
-   "alone": {},
-   "with:27172": {
+   "alone": {
     "p_size_s": 10,
     "m_size_s": 10
+   },
+   "with:27172": {
+    "p_size_s": 20,
+    "m_size_s": 20
    }
   },
   "clauses": [
@@ -7182,11 +7185,12 @@
  "300372": {
   "scenarios": {
    "alone": {
-    "m_my_element_ghost": 45
+    "m_my_element_ghost": 45,
+    "subele_neutral": 15
    },
    "with:300369": {
     "m_my_element_ghost": 45,
-    "subele_neutral": 5
+    "subele_neutral": 20
    }
   },
   "clauses": [
