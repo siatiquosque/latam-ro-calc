@@ -142,7 +142,7 @@ describe('plain calculator session', () => {
     session.viewReady();
     await vi.advanceTimersByTimeAsync(300);
     const monster = session.monsterList.find(m => m.value === 21520)!;
-    expect(monster.name).toBe('Remakina');
+    expect(monster.name).toBe('Limacina');
     expect(monster.label).toContain('jor_back2');
     expect(monster.searchVal).toContain('jor_back3');
     session.selectedMonster = 21520;

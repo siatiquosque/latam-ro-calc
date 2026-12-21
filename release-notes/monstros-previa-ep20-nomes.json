@@ -1,0 +1,15 @@
+{
+  "type": "patch",
+  "logs": [
+    "Monstros de mapas ainda não lançados no LATAM (EP 20, Profundezas da Ecosfera nível 2 e hero_dun1) entram na lista de alvos com o selo Prévia; alguns ainda aparecem com nome em coreano.",
+    "Nomes de monstros corrigidos para os usados no jogo, como Limacina (antes Remakina) e Homem do Abismo (antes Garimpeiros)."
+  ],
+  "logs_es": [
+    "Los monstruos de mapas aún no lanzados en LATAM (EP 20, Profundidades de la Ecosfera nivel 2 y hero_dun1) entran en la lista de objetivos con la etiqueta Vista previa; algunos todavía aparecen con nombre en coreano.",
+    "Nombres de monstruos corregidos según los usados en el juego, por ejemplo Limacina (antes Remakina) y Homem do Abismo (antes Garimpeiros)."
+  ],
+  "logs_en": [
+    "Monsters from maps not yet released on LATAM (EP 20, Biosphere Deep Level 2 and hero_dun1) are now in the target list with the Preview tag; some still show Korean names.",
+    "Monster names corrected to the ones used in game, such as Limacina (was Remakina) and Homem do Abismo (was Garimpeiros)."
+  ]
+}

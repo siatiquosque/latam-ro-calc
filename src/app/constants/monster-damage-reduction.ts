@@ -54,12 +54,17 @@ const BIOSPHERE_RENEWAL_IDS = Array.from({ length: 21943 - 21920 + 1 }, (_, i) =
 /** Deep Level 1. All sixteen are on the boss protocol, and all of them take 10%. */
 const BIOSPHERE_DEEP_1_IDS = Array.from({ length: 22155 - 22140 + 1 }, (_, i) => 22140 + i);
 
+/** Deep Level 2 (22252-22261): same published line as Deep Level 1. */
+const BIOSPHERE_DEEP_2_IDS = Array.from({ length: 22261 - 22252 + 1 }, (_, i) => 22252 + i);
+
 const MONSTER_DAMAGE_REDUCTION_PERCENT: ReadonlyMap<number, number> = new Map([
   ...BIOSPHERE_IDS.map((id) => [id, (BIOSPHERE_MVP_IDS as readonly number[]).includes(id) ? 99 : 90] as const),
   ...BIOSPHERE_RENEWAL_IDS.map(
     (id) => [id, (BIOSPHERE_RENEWAL_MVP_IDS as readonly number[]).includes(id) ? 99 : 90] as const,
   ),
   ...BIOSPHERE_DEEP_1_IDS.map((id) => [id, 90] as const),
+  ...BIOSPHERE_DEEP_2_IDS.map((id) => [id, 90] as const),
+  [21980, 90], // EP 20 sanctuary MVP, preview
   [20994, 99], // Betelgeuse
   [21360, 90], // Schulang — Ted
   [21361, 90], // Freyja — Ted

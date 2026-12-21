@@ -17,7 +17,7 @@ it('preserves explicit RagnarokDB translations and calculator labels across feed
     ]));
     execFileSync(process.execPath, [resolve('tools/build-latam-monsters.mjs'), '--src', source], { cwd: dir });
     const names = JSON.parse(readFileSync(join(out, 'latam-monsters.json'), 'utf8'));
-    expect(names['21520']).toBe('Remakina');
+    expect(names['21520']).toBe('Limacina');
     expect(names['20573']).toBe('Miragem de Amdarais - Nível 10');
     expect(names['999999']).toBe('Prior fallback');
   } finally {

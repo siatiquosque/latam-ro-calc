@@ -53,6 +53,16 @@ const AREAS = [
 
 const ALL = AREAS.flatMap(([, ids]) => ids);
 
+/** The other unreleased maps: Deep Level 2, the hero_dun1 garden and EP 20. */
+const LATER_PREVIEWS = [
+  ...range(21889, 21904),
+  ...range(21965, 21978),
+  ...range(21980, 21990),
+  ...range(21996, 21998),
+  ...range(22252, 22261),
+  23060,
+];
+
 /** The engine parses these English strings, not the numeric codes (`Monster.setData`). */
 const RACES = ['Formless', 'Undead', 'Brute', 'Plant', 'Insect', 'Fish', 'Demon', 'DemiHuman', 'Angel', 'Dragon'];
 const SIZES = ['Small', 'Medium', 'Large'];
@@ -74,7 +84,7 @@ describe('ROADMAP 2027 preview monsters', () => {
     }
   });
 
-  it('flags these forty and nothing else', () => {
+  it('flags the known previews and nothing else', () => {
     // Monsters have no generated "LATAM has it" list to compare against. `latam-monsters.json`
     // looks like latam-items.json but is NOT its equivalent: it is a 4170-entry name overlay
     // that already carries these ids with their English names, so it cannot say what shipped.
@@ -83,7 +93,11 @@ describe('ROADMAP 2027 preview monsters', () => {
     // has started carrying. A test cannot reach that feed, so what it can guard is the
     // inverse: that no record drifts into the preview set unnoticed.
     const flagged = Object.keys(db).filter((id) => db[id].preRelease).map(Number).sort((a, b) => a - b);
-    expect(flagged).toEqual([...ALL].sort((a, b) => a - b));
+    expect(flagged).toEqual([...ALL, ...LATER_PREVIEWS].sort((a, b) => a - b));
+    for (const id of LATER_PREVIEWS) {
+      expect(getMonsterSpawnMap(db[id].spawn), String(id)).not.toContain('undefined');
+      expect(getMonsterSpawnMap(db[id].spawn), String(id)).toBeTruthy();
+    }
   });
 
   it('gives every preview monster a name the picker can show', () => {
