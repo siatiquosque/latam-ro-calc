@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { decodeReplay } from 'rrfparser';
 import { loadDatasetFromDisk } from '../../../mcp/src/data/dataset.node';
 import { BuildInput, resolveBuild } from '../../../mcp/src/engine/build-input';
 import { solve } from '../../../mcp/src/engine/solve';
 import { DamageCalculator } from 'src/app/core/damage-calculator';
 import { loadReplayFixture } from 'src/app/replay/__tests__/load-fixture';
+import { overRefineRolls } from 'src/app/replay/__tests__/over-refine-rolls';
 import { replayToModel } from 'src/app/replay/replay-to-model';
 
 /**
@@ -19,13 +20,13 @@ import { replayToModel } from 'src/app/replay/replay-to-model';
  *    state is **exact to the unit** (min = max = the packet).
  *  - **gc-edp-carried-molares-teste14.rrf** — Illusion Katar of Frozen Icicle +11 with two True
  *    Eremes Guile cards, EDP first only carried over a relog (EFST 114 without 131), then cast.
- *    Every cast packet is one of the 98 rolls, ceiling (4.801.461) included.
+ *    All 21 packets are one of the 98 rolls: EDP carried, EDP off (83-92 s) and EDP cast, whose
+ *    ceiling (4.801.461) is in the file.
  *  - **gc-cross-impact-molares-oz.rrf** — the same katar, level 148/149, the full consumable set
  *    for 10 minutes (Almighty, Power Booster, Unlimited Drink, Force Booster, Elixir Rubro,
  *    Abrasive, sandwich, Sobremesa de Noel, Energético, Tyr that comes and goes), EDP cast, Aplicar
- *    Toxina. Every packet is one of the 98 rolls to the unit, and the smallest of each stretch
- *    is exactly the floor. The first 46 s are at base 147. Left out: five doubled-size packets of
- *    the STR pulses and one 1,5 M packet, whose states are not identified.
+ *    Toxina. All 139 packets are one of the 98 rolls of the state they were cast in, the STR
+ *    pulses (+200 STR, doubled size) and the 565-575 s stretch without EDP included.
  *
  * Cross Impact always crits, so the only roll is the over-refine bonus of the +11 katar
  * (`rnd() % over + 1`, over = 98): the damage is a uniform draw between the floor and the
@@ -91,30 +92,49 @@ function engine(rec: Recording, s: State) {
   return calc.damageSummary as { skillMinDamage: number; skillMaxDamage: number };
 }
 
-/** The engine's packet for every over-refine roll of the +11 katar, `rnd() % 98 + 1`. */
-function rolls(rec: Recording, s: State) {
-  const proto: any = DamageCalculator.prototype;
-  const original = proto.getWeaponAtk;
-  const spy = vi.spyOn(proto, 'getWeaponAtk');
-  try {
-    return Array.from({ length: 98 }, (_, i) => {
-      spy.mockImplementation(function (this: any, p: any) {
-        const weapon = p.weapon ?? this.weaponData;
-        return original.call(this, { ...p, weapon: { ...weapon, data: { ...weapon.data, overUpgradeBonus: i + 1 } } });
-      });
-      return engine(rec, s).skillMaxDamage;
-    });
-  } finally {
-    spy.mockRestore();
-  }
-}
+/** The engine's packet for every over-refine roll of the +11 katar (98 of them). */
+const rolls = (rec: Recording, s: State) => overRefineRolls(() => engine(rec, s).skillMaxDamage);
 
-/** The recorder's own Cross Impact on the Molares between two times (ms), misses and doubled packets aside. */
-const packets = (rec: Recording, from: number, to: number, ceiling = 6_500_000) => (rec.replay.damage ?? [])
-  .filter((d: any) => d.source === rec.aid && d.skillId === 2022 && rec.replay.entities.get?.(d.target)?.view === MOLAR)
-  .filter((d: any) => d.time >= from && d.time < to)
-  .map((d: any) => Number(d.damage))
-  .filter((v: number) => v > 1_000_000 && v < ceiling);
+/** Every Cross Impact of the recorder on the Molares that hit. */
+const packets = (rec: Recording): { time: number; value: number }[] => (rec.replay.damage ?? [])
+  .filter((d: any) => d.source === rec.aid && d.skillId === 2022 && rec.replay.entities.get?.(d.target)?.view === MOLAR && Number(d.damage) > 0)
+  .map((d: any) => ({ time: d.time, value: Number(d.damage) }));
+
+// EFST 114 equipment ATK x4, 131 the poison share of the weapon, 341 Aplicar Toxina.
+const EDP = 114;
+const EDP_POISON = 131;
+const TOXIN = 341;
+
+/** A status already up when the file starts has its event at 0; one never listed was never up. */
+const isOn = (rec: Recording, statusId: number, time: number) => !!(rec.replay.statusEvents ?? [])
+  .filter((e: any) => e.aid === rec.aid && e.statusId === statusId && e.time <= time)
+  .pop()?.isOn;
+
+/** `rolls`, once per state; `carried` is the EDP that survived a relog (EFST 114 alone). */
+function cached(rec: Recording) {
+  const seen = new Map<string, number[]>();
+  return (s: State, carried = false) => {
+    const key = JSON.stringify([s, carried]);
+    let grid = seen.get(key);
+    if (!grid) {
+      const proto: any = DamageCalculator.prototype;
+      const original = proto.getWeaponAtk;
+      if (carried) {
+        proto.getWeaponAtk = function (this: any, p: any) {
+          this.totalBonus.edpNoPoisonWeapon = 1;
+          return original.call(this, p);
+        };
+      }
+      try {
+        grid = rolls(rec, s);
+      } finally {
+        proto.getWeaponAtk = original;
+      }
+      seen.set(key, grid);
+    }
+    return grid;
+  };
+}
 
 describe('Cross Impact on Molares de Fogo — Lágrimas Sangrentas +0 (TESTE_GX13), exact', () => {
   const rec = load('gc-cumulative-molares-teste13.rrf');
@@ -140,54 +160,68 @@ describe('Cross Impact on Molares de Fogo — Gélida +11 with 2 Eremes (TESTE_G
     ({ level: 150, jobLevel: 46, stats: { str: 116, agi: 1, vit: 22, int: 40, dex: 1, luk: 125 }, consumables, shadowSoul, edp });
   const CONSUMABLES = [ENERGETICO, NOEL, ELIXIR_RUBRO];
 
-  it('EDP cast (EFST 114 + 131, after 92 s): every packet is a roll, ceiling included', () => {
-    const seen = packets(rec, 92_000, 200_000);
-    const s = state(CONSUMABLES, true, true);
-    const dmg = engine(rec, s);
-    const grid = rolls(rec, s);
-    expect(seen.length).toBeGreaterThan(10);
-    expect(seen.filter((v) => !grid.includes(v))).toEqual([]);
-    expect([grid[0], grid[97]]).toEqual([dmg.skillMinDamage, dmg.skillMaxDamage]);
-    expect(Math.max(...seen)).toBe(dmg.skillMaxDamage);
+  it('every packet of the recording is a roll of its state', () => {
+    const rolled = cached(rec);
+    const missing = packets(rec).filter(({ time, value }) => {
+      const edp = isOn(rec, EDP, time);
+      // Carried over the relog: EFST 114 without 131.
+      const carried = edp && !isOn(rec, EDP_POISON, time);
+      // The scroll used at 39,8 s (item 100061, equipment ATQ 718 → 748) is the Elixir Rubro's +30.
+      const s = state(time < 39_811 ? [ENERGETICO] : CONSUMABLES, true, edp);
+      return !rolled(s, carried).includes(value);
+    });
+    expect(packets(rec).length).toBe(21);
+    expect(missing).toEqual([]);
+  });
+
+  it('EDP cast: the ceiling of the range is in the file', () => {
+    const dmg = engine(rec, state(CONSUMABLES, true, true));
+    expect(Math.max(...packets(rec).map((d) => d.value))).toBe(dmg.skillMaxDamage);
   });
 });
 
-describe('Cross Impact on Molares de Fogo — the long recording (GX-OZ2, base 148/149)', () => {
+describe('Cross Impact on Molares de Fogo — the long recording (GX-OZ2)', () => {
   const rec = load('gc-cross-impact-molares-oz.rrf');
-  const stats = { str: 116, agi: 1, vit: 22, int: 40, dex: 1, luk: 125 };
-  const WITHOUT_ENERGETICO = OZ_CONSUMABLES.filter((id) => id !== ENERGETICO);
 
-  // [name, from ms, to ms, base level, consumables, Tyr on, packet cap]. EDP is cast (114 + 131) and
-  // Aplicar Toxina is up throughout; Tyr was off between 242 s and 559 s, the Energético between
-  // 443 s and 563 s, and 6 M is the cut between a normal packet and the doubled ones of the STR pulses.
-  it.each([
-    ['46-234 s (Tyr, Energético)', 46_277, 234_000, 148, OZ_CONSUMABLES, true, 6_500_000],
-    ['258-335 s (Energético)', 258_000, 334_565, 148, OZ_CONSUMABLES, false, 6_500_000],
-    ['335-443 s (Energético, level 149)', 334_565, 443_064, 149, OZ_CONSUMABLES, false, 6_500_000],
-    ['443-544 s (Energético off)', 443_064, 543_990, 149, WITHOUT_ENERGETICO, false, 6_000_000],
-    ['576-604 s (Tyr, Energético)', 576_000, 604_343, 149, OZ_CONSUMABLES, true, 6_500_000],
-  ] as [string, number, number, number, number[], boolean, number][])('%s: every packet is a roll, the smallest is the floor', (_name, from, to, level, consumables, tyr, cap) => {
-    const seen = packets(rec, from, to, cap).filter((v) => v > 3_000_000);
-    const s: State = { level, jobLevel: 44, stats, consumables: tyr ? [...consumables, TYR] : consumables, edp: true, toxin: true, shadowSoul: true };
-    const dmg = engine(rec, s);
-    const grid = rolls(rec, s);
-    expect(seen.length).toBeGreaterThan(10);
-    expect(seen.filter((v) => !grid.includes(v))).toEqual([]);
-    expect([grid[0], grid[97]]).toEqual([dmg.skillMinDamage, dmg.skillMaxDamage]);
-    expect(Math.min(...seen)).toBe(dmg.skillMinDamage);
-    expect(Math.max(...seen)).toBeLessThanOrEqual(dmg.skillMaxDamage);
+  /** The state of a cast. EDP, poison and STR come from the file; level and food from their times. */
+  function stateAt(time: number): State {
+    const tyr = time < 242_000 || time >= 559_000;
+    const energetico = time < 443_064 || time >= 563_000;
+    const consumables = OZ_CONSUMABLES.filter((id) => energetico || id !== ENERGETICO);
+    // Status 13 is STR: `plus` 219 instead of 19 is the +200 pulse.
+    const str = (rec.replay.coupleStatus ?? []).filter((c: any) => c.statusId === 13 && c.time <= time).pop();
+    return {
+      level: time < 46_277 ? 147 : time < 334_565 ? 148 : time < 605_000 ? 149 : 150,
+      jobLevel: 44,
+      stats: { str: str?.plus > 200 ? 316 : 116, agi: 1, vit: 22, int: 40, dex: 1, luk: 125 },
+      consumables: tyr ? [...consumables, TYR] : consumables,
+      edp: isOn(rec, EDP, time),
+      toxin: isOn(rec, TOXIN, time),
+      shadowSoul: true,
+    };
+  }
+
+  it('every packet of the recording is a roll of its state', () => {
+    const rolled = cached(rec);
+    const all = packets(rec);
+    expect(all.length).toBe(139);
+    expect(all.filter(({ time, value }) => !rolled(stateAt(time)).includes(value))).toEqual([]);
   });
 
-  it('0-46 s (base 147): the seven casts before the level-up are all rolls', () => {
-    const seen = packets(rec, 0, 46_277);
-    const grid = rolls(rec, { level: 147, jobLevel: 44, stats, consumables: [...OZ_CONSUMABLES, TYR], edp: true, toxin: true, shadowSoul: true });
-    expect(seen.length).toBe(7);
-    expect(seen.filter((v) => !grid.includes(v))).toEqual([]);
+  it.each([
+    [46_277, 234_000],
+    [258_000, 334_565],
+    [334_565, 443_064],
+    [443_064, 543_990],
+    [576_000, 604_343],
+  ])('%i-%i ms: the smallest packet is exactly the floor', (from, to) => {
+    const seen = packets(rec).filter((d) => d.time >= from && d.time < to && d.value > 3_000_000);
+    const smallest = seen.reduce((a, b) => (b.value < a.value ? b : a));
+    expect(smallest.value).toBe(engine(rec, stateAt(smallest.time)).skillMinDamage);
   });
 
   // 412 base ATK (412,5 cut) + 77 refine + the roll, then EDP's quarter of it, cut again.
   it('every one of the 98 over-refine rolls gives its own weapon ATK and packet', () => {
-    const s: State = { level: 148, jobLevel: 44, stats, consumables: [...OZ_CONSUMABLES, TYR], edp: true, toxin: true, shadowSoul: true };
     const weaponAtk: number[] = [];
     const proto: any = DamageCalculator.prototype;
     const original = proto.getWeaponAtk;
@@ -198,12 +232,12 @@ describe('Cross Impact on Molares de Fogo — the long recording (GX-OZ2, base 1
     };
     let grid: number[];
     try {
-      grid = rolls(rec, s);
+      grid = rolls(rec, stateAt(100_000));
     } finally {
       proto.getWeaponAtk = original;
     }
     const expected = Array.from({ length: 98 }, (_, i) => 489 + i + 1 + Math.floor((489 + i + 1) / 4));
-    expect([...new Set(weaponAtk)]).toEqual(expected);
+    expect([...new Set(weaponAtk)].sort((a, b) => a - b)).toEqual(expected);
     expect(grid.every((v, i) => i === 0 || v > grid[i - 1])).toBe(true);
   });
 });

@@ -36,6 +36,7 @@ import { GuillotineCross } from './GuillotineCross';
  * With both fixed the six packets land inside the critical range, and the class formula
  * itself needed no change — `(1400 + 150 × nível) × nívelBase / 100` reproduces the file.
  */
+import { overRefineRolls } from 'src/app/replay/__tests__/over-refine-rolls';
 
 const items = JSON.parse(readFileSync('src/assets/demo/data/item.json', 'utf8'));
 const monsters = JSON.parse(readFileSync('src/assets/demo/data/monster.json', 'utf8'));
@@ -207,17 +208,13 @@ describe('Sicário — Lâminas Retalhadoras, gravação de KZGX (R58WLWhJPQ)', 
     expect((replay.damage ?? []).length).toBe(13);
   });
 
-  it.each(PACOTES)('$dano @$ms falls inside the critical range', ({ alvo, janela, dano }) => {
+  it.each(PACOTES)('$dano @$ms is a roll of the over-refine', ({ alvo, janela, dano }) => {
     const r = sim(janela, alvo);
     expect(r.totalHit).toBe(1);
     expect(r.canCri).toBe(true);
-    // Seven hits, so the packet is a multiple of 7 and so are both ends of the simulated range:
-    // containment on that grid is exact, with no rounding slack on either side.
-    expect(dano % 7).toBe(0);
-    expect(r.criMin % 7).toBe(0);
-    expect(r.criMax % 7).toBe(0);
-    expect(dano).toBeGreaterThanOrEqual(r.criMin);
-    expect(dano).toBeLessThanOrEqual(r.criMax);
+    const grid = overRefineRolls(() => sim(janela, alvo).criMax);
+    expect(grid).toContain(dano);
+    expect([grid[0], grid[grid.length - 1]]).toEqual([r.criMin, r.criMax]);
     expect(r.criMax / r.criMin).toBeLessThan(1.15);
   });
 

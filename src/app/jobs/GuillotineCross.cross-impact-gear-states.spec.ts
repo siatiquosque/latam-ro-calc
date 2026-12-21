@@ -6,6 +6,7 @@ import { CalculatorController } from 'src/app/core/calculator-controller';
 import { parseOptionScripts } from 'src/app/core/option-scripts';
 import { SKILL_ID_BY_NAME } from 'src/app/skills';
 import { loadReplayFixture } from 'src/app/replay/__tests__/load-fixture';
+import { overRefineRolls } from 'src/app/replay/__tests__/over-refine-rolls';
 import { replayToModel } from 'src/app/replay/replay-to-model';
 import { GuillotineCross } from './GuillotineCross';
 
@@ -223,20 +224,16 @@ describe('Sicário — Lâminas Retalhadoras por estado de equipamento (LfVVfKMZ
     // unasserted because the endow is a model-level element change rather than one of the
     // class's own toggles, so it does not belong in this file's harness.
     { estado: 'gear + EDP', at: EDP, actives: { ...MAGIC_MUSHROOM, 'Enchant Deadly Poison': 1 }, from: EDP, to: 140_000, n: 10, largura: 1.13 },
-  ])('brackets every packet of the $estado state', ({ at, actives, from, to, n, largura }) => {
+  ])('every packet of the $estado state is a roll of the over-refine', ({ at, actives, from, to, n, largura }) => {
     const window = packets.filter((d: any) => d.time > from && d.time < to).map((d: any) => d.damage);
     expect(window.length).toBe(n);
 
     const s = sim(at, actives);
     expect(s.noCriMax).toBeLessThan(Math.min(...window)); // every packet is a critical
-    // Seven hits: packets and both range ends are multiples of 7, so containment is exact.
-    expect(s.criMin % 7).toBe(0);
-    expect(s.criMax % 7).toBe(0);
-    for (const d of window) {
-      expect(d % 7).toBe(0);
-      expect(d).toBeGreaterThanOrEqual(s.criMin);
-      expect(d).toBeLessThanOrEqual(s.criMax);
-    }
+    // A critical has one roll left, the +10 katar's over-refine: each packet is one of its values.
+    const grid = overRefineRolls(() => sim(at, actives).criMax);
+    expect(window.filter((d: number) => !grid.includes(d))).toEqual([]);
+    expect([grid[0], grid[grid.length - 1]]).toEqual([s.criMin, s.criMax]);
     // And the range stays tight enough that a wrong ratio would not still fit. EDP is the
     // wider of the two because it multiplies the weapon-ATK roll along with everything else.
     expect(s.criMax / s.criMin).toBeLessThan(largura);
