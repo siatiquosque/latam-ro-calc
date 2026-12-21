@@ -25,6 +25,10 @@ Caddy, the links SQLite file) without the user's explicit permission for that sp
 artifact, notes and tests locally needs no permission. See `docs/deploy-vps.md` and `docs/releases.md`.
 Always back up `/root/web/Caddyfile` (dated copy beside it) before any change to it, validate before reload, and never print its contents: it holds other sites' `basic_auth` hashes.
 
+Publishing order: commit the change with its fragment → `pnpm release:prepare` → commit `chore: release <version>`
+and push to `origin` → `pnpm package:vps` (`release.json` must say `dirty: false`) → deploy. Details in
+`docs/releases.md` ("Ordem para publicar").
+
 ## Auditoria e atualização do banco de itens
 
 When asked to update, audit or check the integrity of `src/assets/demo/data/item.json` (new client patch, new items,

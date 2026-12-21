@@ -38,6 +38,18 @@ preparada deve estar em um commit aprovado, para identificar a origem do build.
 Os primeiros deploys desta instalação foram snapshots de uma árvore de
 trabalho; seus metadados os identificam como `dirty`, sem fingir um commit limpo.
 
+## Ordem para publicar
+
+1. Commit da alteração, já com o fragmento em `release-notes/`.
+2. `pnpm release:prepare`: sobe a versão, atualiza `src/releases/history.json` e apaga o fragmento.
+3. Commit `chore: release <versão>` com `package.json`, o histórico e o fragmento removido. Push para `origin`.
+4. `pnpm package:vps` e conferir `.tmp/vps-artifact/release.json`: `gitHead` é o commit do release e
+   `dirty` é `false`. Arquivos não versionados também marcam `dirty`; tire-os da árvore antes de empacotar.
+5. `deploy/vps/deploy.ps1` (ver [Publicar e reverter](#publicar-e-reverter)).
+
+O release vem depois do commit da alteração e antes do empacotamento. Publicar sem o passo 3 gera um
+artefato que não corresponde a nenhum commit.
+
 ## Sincronizar com o upstream
 
 O fork e o upstream numeram os patches a partir da mesma base, então a mesma versão pode ter
