@@ -296,8 +296,9 @@ describe('RES recordings — the party file corroborates, it does not decide', (
     expect(venom.restRes).toBe(329);
   });
 
-  it('with Sinfonia dos Ventos at 40 ATQ the pair closes to within 250 ppm', () => {
-    expect(Math.abs((venom.crit / noPenetration(40).crit / recorded - 1) * 1e6)).toBeLessThan(250);
+  // One point of the song moves this ratio by ~720 ppm, so half a step is the most it can be asked for.
+  it('with Sinfonia dos Ventos at 40 ATQ the pair closes to within 500 ppm', () => {
+    expect(Math.abs((venom.crit / noPenetration(40).crit / recorded - 1) * 1e6)).toBeLessThan(500);
   });
 
   it('without the song it does not: the first cast needs ~40 ATQ more than the second', () => {

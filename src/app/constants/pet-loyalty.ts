@@ -32,7 +32,14 @@ export enum PetLoyalty {
  * Converts the recording's raw intimacy (0 to 1000, container 9 chunk 5308) into a tier.
  * The thresholds are the server's (rAthena `PET_INTIMATE_*`), and the client uses the
  * same ones to pick the label: 1..99 Baixíssima, 100..249 Baixa, 250..749 Nenhuma,
- * 750..909 Normal, 910..1000 Alta.
+ * 750..899 Normal, 900..1000 Alta.
+ *
+ * Alta starts below rAthena's 910: three recordings of an Abelha-Rainha at intimacy 901 and
+ * 902 show "Lealdade Alta" in the Pet Window, and Cross Impact on Molares de Fogo lands
+ * exactly only with the +7% class bonus of that tier (see
+ * GuillotineCross.cross-impact-molares-replay.spec.ts). The real limit lies somewhere between
+ * 850 (Normal, below) and 901 (Alta); 900 is the round number inside that gap, not a
+ * measurement.
  *
  * Checked end to end on a single recording: "Armas + Mira" carries intimacy 850 and the
  * client's Pet Window, replaying the file, writes "Lealdade Normal" — which is also the
@@ -40,7 +47,7 @@ export enum PetLoyalty {
  * criticals land exactly.
  */
 export function petLoyaltyFromIntimacy(intimacy: number): PetLoyalty {
-  if (intimacy >= 910) return PetLoyalty.Alta;
+  if (intimacy >= 900) return PetLoyalty.Alta;
   if (intimacy >= 750) return PetLoyalty.Normal;
   if (intimacy >= 250) return PetLoyalty.Nenhuma;
   return PetLoyalty.Baixa;

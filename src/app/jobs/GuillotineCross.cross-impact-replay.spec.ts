@@ -226,7 +226,7 @@ describe('Sicário — Lâminas Retalhadoras, gravação de KZGX (R58WLWhJPQ)', 
    * roll and nothing else, so it is a property of the weapon: the Katar de Apoio carries
    * 200 base ATK against ~185 of fixed bonuses and rolls 12-14%, while the Katar Metálico's
    * 75 base sits under 145 of fixed bonuses and barely moves. **That last state is the
-   * tight measurement in this file** — a 2,4% window with the packet inside it, which no
+   * tight measurement in this file** — a 2,2% window with the packet inside it, which no
    * wrong ratio survives; the wide ones only corroborate it.
    */
   it('keeps the critical windows as tight as each weapon allows', () => {
@@ -234,9 +234,9 @@ describe('Sicário — Lâminas Retalhadoras, gravação de KZGX (R58WLWhJPQ)', 
       const r = sim(t, alvo);
       return Math.round((r.criMax / r.criMin) * 1000) / 1000;
     };
-    expect(largura(KATAR_APOIO, DUMMY_GRANDE)).toBe(1.122);
-    expect(largura(KATAR_APOIO, DUMMY_MEDIO)).toBe(1.141);
-    expect(largura(KATAR_METALICO, DUMMY_MEDIO)).toBe(1.024);
+    expect(largura(KATAR_APOIO, DUMMY_GRANDE)).toBe(1.12);
+    expect(largura(KATAR_APOIO, DUMMY_MEDIO)).toBe(1.14);
+    expect(largura(KATAR_METALICO, DUMMY_MEDIO)).toBe(1.022);
   });
 
   it('leaves no packet inside the non-critical range, so the reading is unambiguous', () => {

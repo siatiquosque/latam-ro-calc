@@ -137,7 +137,7 @@ describe('every LATAM pet egg the client table names is in item.json', () => {
 });
 
 /**
- * The raw scale (0 to 1000) and the server thresholds. The labels are the client's:
+ * The raw scale (0 to 1000) and the thresholds (Alta from 900: measured Normal at 850, Alta at 901/902). The labels are the client's:
  * MSI_VERY_AWKWARD "Baixíssima", MSI_AWKWARD "Baixa", MSI_NORMAL "Nenhuma",
  * MSI_FRIENDLY "Normal", MSI_VERY_FRIENDLY "Alta" — the first two collapse into the
  * `Baixa` tier, because the egg descriptions write them on a single line.
@@ -147,8 +147,8 @@ describe('raw intimacy → tier', () => {
     [0, PetLoyalty.Baixa], [1, PetLoyalty.Baixa], [99, PetLoyalty.Baixa],
     [100, PetLoyalty.Baixa], [249, PetLoyalty.Baixa],
     [250, PetLoyalty.Nenhuma], [749, PetLoyalty.Nenhuma],
-    [750, PetLoyalty.Normal], [850, PetLoyalty.Normal], [909, PetLoyalty.Normal],
-    [910, PetLoyalty.Alta], [1000, PetLoyalty.Alta],
+    [750, PetLoyalty.Normal], [850, PetLoyalty.Normal], [899, PetLoyalty.Normal],
+    [900, PetLoyalty.Alta], [902, PetLoyalty.Alta], [910, PetLoyalty.Alta], [1000, PetLoyalty.Alta],
   ])('%i → tier %i', (intimidade, faixa) => {
     expect(petLoyaltyFromIntimacy(intimidade)).toBe(faixa);
   });

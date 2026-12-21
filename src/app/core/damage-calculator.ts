@@ -1344,7 +1344,8 @@ export class DamageCalculator {
     const { baseWeaponAtk, baseWeaponLevel, refineBonus, overUpgradeBonus, highUpgradeBonus } = (params.weapon ?? this.weaponData).data;
     const variant = baseWeaponAtk * baseWeaponLevel * 0.05;
 
-    let pseudoElementAtk = undefined;
+    // EDP / Magnum Break add a share of the weapon ATK in their own element: share and table entry.
+    let pseudoElement: { rate: number; multiplier: number } | undefined;
     const { edpWeaponOnly } = this.totalBonus;
     // EFST 114 (equipment ATQ x4) and EFST 131 (the +25% poison part of the weapon) are independent: a
     // weapon swap drops one and keeps the other (GX_teste.rrf keeps only 131).
@@ -1355,16 +1356,16 @@ export class DamageCalculator {
       // table, on a recording whose targets all shared the same 125% entry; the training
       // dummies (150%, 100% and 75%) rejected it at once — see
       // ShadowCross.edp-element-replay.spec.ts.
-      pseudoElementAtk = this.getPurePropertyMultiplier(ElementType.Poison) * this.EDP_WEAPON_MULTIPLIER;
+      pseudoElement = { rate: this.EDP_WEAPON_MULTIPLIER, multiplier: this.getPurePropertyMultiplier(ElementType.Poison) };
     }
 
     const { magnumBreakPsedoBonus, magnumBreakClearEDP, edpNoPoisonWeapon } = this.totalBonus;
     if (magnumBreakPsedoBonus) {
-      const pseudoFire = this.getPurePropertyMultiplier(ElementType.Fire) * this.MAGNUM_BREAK_WEAPON_MULTIPLIER;
-      pseudoElementAtk = pseudoFire;
+      pseudoElement = { rate: this.MAGNUM_BREAK_WEAPON_MULTIPLIER, multiplier: this.getPurePropertyMultiplier(ElementType.Fire) };
     } else if (magnumBreakClearEDP || (isEDP && edpNoPoisonWeapon && !edpWeaponOnly)) {
-      pseudoElementAtk = 0;
+      pseudoElement = { rate: 0, multiplier: 1 };
     }
+    const pseudoElementAtk = pseudoElement && pseudoElement.rate * pseudoElement.multiplier;
 
     const { totalStr, totalDex } = this.status;
     const mainState = this.isRangeAtk() ? totalDex : totalStr;
@@ -1375,17 +1376,16 @@ export class DamageCalculator {
       // an integer first; the over-refine roll `rnd() % over + 1` is added next (1..over, so at
       // least 1, and a critical or Maximize Power still gets it); the size penalty closes the
       // weapon part.
-      let total = baseWeaponAtk + highUpgradeBonus + _variant + (this.totalBonus['weaponAtk'] || 0);
-      total += statBonus;
+      // Each step is cut to an integer: the base ATK (412,5 is 412), then the EDP / Magnum Break
+      // share, and only then its element table entry (161 on Sagrado 75% is 121).
+      // GuillotineCross.cross-impact-molares-replay.spec.ts and ShadowCross.edp-element-replay.spec.ts
+      // are exact to the unit only in this order.
+      let total = floor(round(baseWeaponAtk + _variant + statBonus, 3));
+      total += highUpgradeBonus + (this.totalBonus['weaponAtk'] || 0);
       total += refineBonus;
-      // With EDP / Magnum Break the cut waits for the end: ShadowCross.edp-element-replay.spec.ts
-      // fits sixteen exact critical packets to 0,02% with the poison bonus applied on the
-      // fractional value, and cutting first is 0,11% off.
-      if (pseudoElementAtk == null) total = floor(round(total, 3));
+      total = floor(round(total, 3));
       if (this.isIncludingOverUpgrade()) total += overUpg;
-      if (pseudoElementAtk != null) {
-        total = total + total * pseudoElementAtk;
-      }
+      if (pseudoElement) total += applyElementTable(floor(total * pseudoElement.rate), pseudoElement.multiplier);
       total = total * sizePenalty;
 
       return floor(round(total, 3));
@@ -1397,7 +1397,8 @@ export class DamageCalculator {
     const weaPercent = (this.totalBonus['weaponAtkPercent'] || 100) / 100;
 
     const totalMin = formula(-variant, overUpgradeBonus > 0 ? 1 : 0) * weaPercent;
-    const totalMax = formula(variant, 0) * weaPercent;
+    // The floor of a critical: variance maxed, over-refine still rolls at least 1.
+    const totalMax = formula(variant, overUpgradeBonus > 0 ? 1 : 0) * weaPercent;
     const totalMaxOver = formula(variant, overUpgradeBonus) * weaPercent;
 
     // The sub-parts are returned alongside the totals (same `{ total, ...parts }` shape
