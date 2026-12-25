@@ -1,5 +1,24 @@
 [
   {
+    "v": "0.1.272-beta",
+    "date": "25-12-2026",
+    "logs": [
+      "O otimizador agora reconhece mais 16 cartas de MVP (Sakray, Tiara, Schulang, Freyja, Ultra Limacina, Snowstorm Angel e outras) e não as usa quando a opção de Cartas MVP está em \"Nenhuma\" ou \"Não adicionar novas\".",
+      "Nome do monstro 20603 atualizado para Garimpeiros, conforme o cliente do jogo.",
+      "Novo modo \"Onde upar (EXP por hora)\" em Encontrar melhorias: compara monstros e mapas pela EXP por hora que a sua build rende, com o tempo para matar e a EXP paga no seu nível; pondera cada mapa pela densidade de monstros (mais chance de achar mobs a cada teleporte) e aceita as mortes por hora que você medir. Mapas ainda não lançados no LATAM ficam fora, a menos que você marque a opção."
+    ],
+    "logs_es": [
+      "El optimizador ahora reconoce 16 cartas de MVP más (Sakray, Tiara, Schulang, Freyja, Ultra Limacina, Snowstorm Angel y otras) y no las usa cuando la opción de Cartas MVP está en \"Ninguna\" o \"No añadir nuevas\".",
+      "Nombre del monstruo 20603 actualizado a Garimpeiros, según el cliente del juego.",
+      "Nuevo modo \"Dónde subir de nivel (EXP por hora)\" en Encontrar mejoras: compara monstruos y mapas por la EXP por hora que rinde tu build, con el tiempo para matar y la EXP pagada a tu nivel; pondera cada mapa por su densidad de monstruos (más probabilidad de hallar mobs en cada teletransporte) y acepta las muertes por hora que midas. Los mapas aún no lanzados en LATAM quedan fuera, salvo que marques la opción."
+    ],
+    "logs_en": [
+      "The optimizer now recognizes 16 more MVP cards (Sakray, Tiara, Schulang, Freyja, Ultra Limacina, Snowstorm Angel and others) and does not use them when the MVP cards option is set to \"None\" or \"Do not add new ones\".",
+      "Monster 20603 name updated to Garimpeiros, as in the game client.",
+      "New \"Where to level (EXP per hour)\" mode in Find improvements: compares monsters and maps by the EXP per hour your build earns, using the time to kill and the EXP paid at your level; it weights each map by its monster density (a better chance of finding mobs at each teleport) and accepts the kills per hour you measure. Maps not yet released on LATAM are left out unless you tick the option."
+    ]
+  },
+  {
     "v": "0.1.271-beta",
     "date": "21-12-2026",
     "logs": [
