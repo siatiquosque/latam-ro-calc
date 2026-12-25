@@ -41,6 +41,7 @@ const t = useText();
 const rich = useRichText();
 const [pane, setPane] = useState<Pane>('build');
 const [showImprovements, setShowImprovements] = useState(false);
+  const [improveMode, setImproveMode] = useState<'build' | 'leveling'>('build');
 // Summary groups folded on a phone, by title; wider screens always show every group.
 const [foldedGroups, setFoldedGroups] = useState<Record<string, boolean>>({});
 const toggleGroup = (title: string) => setFoldedGroups(folded => ({ ...folded, [title]: !folded[title] }));
@@ -59,7 +60,7 @@ const gotoBattle = () => {
   setPane('result');
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hud-hero-strip')?.scrollIntoView({ block: 'center', behavior: 'smooth' })));
 };
-return <>{(showImprovements || !!vm.optimizerSlot) && <Suspense fallback={<p role="status">{t('improve.title')}…</p>}><BuildImprovements vm={vm} services={services} initialSlot={vm.optimizerSlot ?? undefined} onClose={() => { setShowImprovements(false); vm.action(() => { vm.optimizerSlot = null; }); }} /></Suspense>}{(() => { const reductionPop = (context: any) => { const cats = context["cats"];
+return <>{(showImprovements || !!vm.optimizerSlot) && <Suspense fallback={<p role="status">{t('improve.title')}…</p>}><BuildImprovements vm={vm} services={services} initialSlot={vm.optimizerSlot ?? undefined} initialMode={vm.optimizerSlot ? undefined : improveMode} onClose={() => { setShowImprovements(false); vm.action(() => { vm.optimizerSlot = null; }); }} /></Suspense>}{(() => { const reductionPop = (context: any) => { const cats = context["cats"];
 const sources = context["sources"];
 const target = context["target"]; return <><Render tag="div" props={{"className": ["reduction-pop"].filter(Boolean).join(' ')}}>{(() => { const __condition1 = !(cats?.length);  return __condition1 ? <><Render tag="div" props={{"className": ["reduction-empty"].filter(Boolean).join(' ')}}>{t('calc.reductionEmpty')}</Render></> : null; })()}
 {(cats ?? []).map((__entry2: any, __index2: number, __array2: any[]) => { const cat = __entry2; return <Fragment key={identityKey(__entry2)}><Render tag="div" props={{"className": ["reduction-cat"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["reduction-cat-title"].filter(Boolean).join(' ')}}>{interpolate(["",""], [cat.label])}</Render>
@@ -129,7 +130,7 @@ const target = context["target"]; return <><Render tag="div" props={{"className"
 <BattlePill vm={vm} onGoto={gotoBattle} />
 <Render tag="div" props={{"className": ["grid grid-nogutter calc-shell"].filter(Boolean).join(' '),
 "data-pane": pane,
-"reference": (element: any) => { shell.current = element; }}}><Render tag="div" props={{"className": ["ui-fluid col-7 editor_col calc-col calc-col--build"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["stats_stack"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["char_band"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["build_actions"].filter(Boolean).join(' ')}}><button type="button" className="ui-button ui-button-outlined" disabled={vm.isInProcessingPreset} onClick={() => setShowImprovements(true)}>{t('improve.title')}</button><Render tag="button" props={{"type": "button",
+"reference": (element: any) => { shell.current = element; }}}><Render tag="div" props={{"className": ["ui-fluid col-7 editor_col calc-col calc-col--build"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["stats_stack"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["char_band"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["build_actions"].filter(Boolean).join(' ')}}><button type="button" className="ui-button ui-button-outlined" disabled={vm.isInProcessingPreset} onClick={() => { setImproveMode('build'); setShowImprovements(true); }}>{t('improve.title')}</button><button type="button" className="ui-button ui-button-outlined" onClick={() => { setImproveMode('leveling'); setShowImprovements(true); }}>{t('improve.mode.leveling')}</button><Render tag="button" props={{"type": "button",
 "icon": "upload",
 "label": t('calc.import'),
 "tooltipPosition": "bottom",

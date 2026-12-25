@@ -95,10 +95,10 @@ function ExcludePicker({ value, onChange, services }: { value: string; onChange:
   </div>;
 }
 
-export default function BuildImprovements({ vm, services, onClose, initialSlot }: { vm: CalculatorSession; services: ApplicationServices; onClose: () => void; initialSlot?: string }) {
+export default function BuildImprovements({ vm, services, onClose, initialSlot, initialMode }: { vm: CalculatorSession; services: ApplicationServices; onClose: () => void; initialSlot?: string; initialMode?: Mode }) {
   const t = useText();
   const runner = useMemo(() => new BuildAnalysis(services.data), [services.data]);
-  const [mode, setMode] = useState<Mode>(initialSlot ? 'slot' : 'build');
+  const [mode, setMode] = useState<Mode>(initialMode ?? (initialSlot ? 'slot' : 'build'));
   const [equipmentMode, setEquipmentMode] = useState<'current' | 'replace'>('current');
   const [procMode, setProcMode] = useState<ProcMode>('average');
   const [procHits, setProcHits] = useState(3);
@@ -224,7 +224,7 @@ export default function BuildImprovements({ vm, services, onClose, initialSlot }
     catch (cause) { setError((cause as Error).message); }
   };
   const format = (value: number) => Number.isFinite(value) ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value) : '—';
-  return <Dialog visible modal header={t('improve.title')} onVisibleChange={() => { runId.current++; runner.cancel(); setBusy(false); onClose(); }} className="improve-dialog" style={{ width: '960px', maxWidth: '96vw' }}>
+  return <Dialog visible modal header={t(mode === 'leveling' ? 'improve.mode.leveling' : 'improve.title')} onVisibleChange={() => { runId.current++; runner.cancel(); setBusy(false); onClose(); }} className="improve-dialog" style={{ width: '960px', maxWidth: '96vw' }}>
     <p>{t('improve.intro')}</p>
     <p className="text-color-secondary">{t('improve.scope')}</p>
     <p>{t('improve.evaluatedSkill')}: {vm.model.selectedAtkSkill}</p>
