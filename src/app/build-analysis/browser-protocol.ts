@@ -3,6 +3,7 @@ import type { BuildInput } from './engine/build-input';
 import type { BuildPatch } from './engine/variants';
 import type { OptimizeBuildArgs, ScanSlotArgs, ExplainDamageArgs } from './operations/optimize';
 import type { OptimizeStatsArgs } from './operations/optimize-stats';
+import type { LevelingArgs, LevelingCatalog } from './operations/leveling';
 
 /** One immutable build snapshot per run. No MCP envelopes or credentials cross this boundary. */
 export type AnalysisRequest = {
@@ -18,6 +19,8 @@ export type AnalysisRequest = {
   | { mode: 'explain'; args: ExplainDamageArgs }
   /** Acquisition of what `patch` changes in `original`; read-only, never re-solves damage. */
   | { mode: 'acquisition'; args: { original: BuildInput; patch: BuildPatch } }
+  /** Where the build earns the most EXP an hour; `leveling` is the farmable-monster catalog. */
+  | { mode: 'leveling'; args: LevelingArgs; leveling?: LevelingCatalog }
   /** Full routes and sources of one item, for the detail view. */
   | { mode: 'acquisitionItem'; args: { itemId: number } }
 );

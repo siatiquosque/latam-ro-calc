@@ -34,6 +34,13 @@ globalThis.onmessage = async ({ data }: MessageEvent<AnalysisRequest | AnalysisC
       globalThis.postMessage({ result } satisfies AnalysisResponse);
       return;
     }
+    if (data.mode === 'leveling') {
+      const { createLevelingOperations } = await import('../../app/build-analysis/operations/leveling');
+      if (!data.leveling) throw new Error('Catálogo de monstros para upar ausente.');
+      const result = await createLevelingOperations(dataset, runtime).rankLeveling(data.leveling, data.args);
+      globalThis.postMessage({ result } satisfies AnalysisResponse);
+      return;
+    }
     const ops = createOptimizationOperations(dataset, runtime);
     let result: Record<string, any>;
     switch (data.mode) {

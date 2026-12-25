@@ -1,5 +1,6 @@
 import type { AnalysisRequest, AnalysisResponse } from '../../app/build-analysis/browser-protocol';
 import type { DatasetSources } from '../../app/build-analysis/data/dataset';
+import type { LevelingCatalog } from '../../app/build-analysis/operations/leveling';
 import { DataClient } from './data-client';
 
 declare const BUILD_ANALYSIS_WORKER_URL: string;
@@ -46,6 +47,8 @@ export class BuildAnalysis {
     ]);
     if (generation !== this.generation) throw new DOMException('Search cancelled', 'AbortError');
     const sources: DatasetSources = { items, latamExtra, monsters: targetOverride ? { ...monsters, [targetOverride.id]: targetOverride.monster } : monsters, latamMonsters, hpSpTable, classes };
+    const leveling = request.mode === 'leveling' ? await this.data.load<LevelingCatalog>('leveling') : undefined;
+    if (generation !== this.generation) throw new DOMException('Search cancelled', 'AbortError');
     const worker = new Worker(new URL(BUILD_ANALYSIS_WORKER_URL, document.baseURI), { type: 'module' });
     this.worker = worker;
     return new Promise((resolve, reject) => {
@@ -71,7 +74,7 @@ export class BuildAnalysis {
       };
       worker.onerror = (event) => { finish(); reject(new Error(event.message)); };
       worker.onmessageerror = () => { finish(); reject(new Error('Invalid search response')); };
-      try { worker.postMessage({ ...request, sources, descriptions, origin: location.origin }); }
+      try { worker.postMessage({ ...request, ...(leveling ? { leveling } : {}), sources, descriptions, origin: location.origin }); }
       catch (error) { finish(); reject(error); }
     });
   }

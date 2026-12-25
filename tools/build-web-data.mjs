@@ -332,6 +332,9 @@ export async function main() {
     // throws it away, but the MCP's monster index unions its ~3,6k stat-less mobs back in.
     ['latamMonsters', 'latam-monsters', latamMonsters],
     ['itemsDescMcp', 'items-desc-mcp', buildDescMcp(items, latam)],
+    // Farmable monsters with EXP, penalty table and spawns, for the leveling ranking; fetched only when that mode opens
+    // (tools/export-ragnarokdb-leveling.py writes the source).
+    ['leveling', 'leveling', readJson(args.src, 'leveling-monsters.json')],
   ];
 
   // Wipe first so hashed filenames from previous runs never accumulate.

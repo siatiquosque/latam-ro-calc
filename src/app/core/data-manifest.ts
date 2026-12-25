@@ -28,6 +28,7 @@ export const DATA_KEYS = [
   'itemScriptKro',
   'latamMonsters',
   'itemsDescMcp',
+  'leveling',
 ] as const;
 
 export type DataKey = (typeof DATA_KEYS)[number];

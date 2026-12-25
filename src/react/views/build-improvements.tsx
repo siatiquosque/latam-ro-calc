@@ -12,10 +12,11 @@ import { minimumEngineCalls } from '../../app/build-analysis/engine/job-budget';
 import { EQUIPMENT_SLOTS } from '../../app/app-config/equipment-slots';
 import type { ProcMode } from '../../app/build-analysis/engine/proc';
 import AcquisitionPanel from './acquisition-panel';
+import LevelingPanel from './leveling-panel';
 import './build-improvements.css';
 
 const DEFENDED = [[9000001, 'improve.dummyNormal'], [9000002, 'improve.dummyBoss'], [9000003, 'improve.dummyNormalHigh'], [9000004, 'improve.dummyBossHigh']] as const;
-type Mode = 'build' | 'slot' | 'stats' | 'explain';
+type Mode = 'build' | 'slot' | 'stats' | 'explain' | 'leveling';
 const ids = (text: string) => {
   if (!text.trim()) return [];
   const values = text.trim().split(/[\s,;]+/).map(Number);
@@ -231,8 +232,8 @@ export default function BuildImprovements({ vm, services, onClose, initialSlot }
     <form onChange={() => setResult(undefined)} onSubmit={event => { event.preventDefault(); void run(); }}>
       <fieldset disabled={busy} className="improve-controls">
         <label>{t('improve.mode')}<select value={mode} onChange={e => { setMode(e.target.value as Mode); setResult(undefined); }}>
-          {(['build', 'slot', 'stats', 'explain'] as Mode[]).map(value => <option key={value} value={value}>{t(`improve.mode.${value}` as TextKey)}</option>)}</select></label>
-        <label>{t('improve.target')}<select value={target} onChange={e => setTarget(Number(e.target.value))}>{targetOptions}</select></label>
+          {(['build', 'slot', 'stats', 'explain', 'leveling'] as Mode[]).map(value => <option key={value} value={value}>{t(`improve.mode.${value}` as TextKey)}</option>)}</select></label>
+        {mode !== 'leveling' && <label>{t('improve.target')}<select value={target} onChange={e => setTarget(Number(e.target.value))}>{targetOptions}</select></label>}
         {mode === 'build' && <label>{t('improve.equipmentMode')}<select value={equipmentMode} onChange={e => setEquipmentMode(e.target.value as typeof equipmentMode)}><option value="current">{t('improve.currentGear')}</option><option value="replace">{t('improve.replaceGear')}</option></select></label>}
         {(mode === 'build' || mode === 'slot') && <>
           <label>{t('improve.procMode')}<select value={procMode} onChange={e => setProcMode(e.target.value as ProcMode)}>{(['off', 'active', 'average'] as ProcMode[]).map(value => <option key={value} value={value}>{t(`improve.proc.${value}` as TextKey)}</option>)}</select></label>
@@ -259,7 +260,7 @@ export default function BuildImprovements({ vm, services, onClose, initialSlot }
           <ExcludePicker value={exclude} onChange={setExclude} services={services} />
         </>}
         {(mode === 'build' || mode === 'stats') && <label>{t('improve.hp')}<input type="number" min={0} step={1} value={hp} onChange={e => setHp(Number(e.target.value))} /></label>}
-        {mode !== 'explain' && <>
+        {mode !== 'explain' && mode !== 'leveling' && <>
           <label>{t('improve.depth')}<select value={seconds === 20 ? 'fast' : seconds === 300 ? 'deep' : seconds === 60 ? 'normal' : 'custom'} onChange={e => {
             const [s, n] = ({ fast: [20, 4000], normal: [60, 10000], deep: [300, 40000] } as Record<string, [number, number]>)[e.target.value] ?? [seconds, maxSolves];
             setSeconds(s); setMaxSolves(n);
@@ -306,8 +307,9 @@ export default function BuildImprovements({ vm, services, onClose, initialSlot }
         <label key={key}><input type="checkbox" checked={slots.includes(key)} onChange={e => setSlots(current => e.target.checked ? [...current, key] : current.filter(value => value !== key))} />{slotLabel(key)}</label>)}</fieldset>}
       {mode === 'build' && <details><summary>{t('improve.locks')}</summary><fieldset disabled={busy}><p>{t('improve.locksHint')}</p>{EQUIPMENT_SLOTS.filter(entry => (SLOTS as readonly string[]).includes(entry.key)).map(entry => <fieldset key={entry.key}><legend>{slotLabel(entry.key)}</legend><label><input type="checkbox" checked={lockedSlots.includes(entry.key)} onChange={e => setLockedSlots(current => e.target.checked ? [...current, entry.key] : current.filter(key => key !== entry.key))} />{t('improve.lockSlot')}</label>{[entry.key, ...entry.cardFields, ...entry.enchantFields.filter(Boolean)].map(field => <label key={field}><input type="checkbox" checked={lockedFields.includes(field)} onChange={e => setLockedFields(current => e.target.checked ? [...current, field] : current.filter(key => key !== field))} />{field === entry.key ? t('improve.lockItem') : field}</label>)}</fieldset>)}</fieldset></details>}
       {(mode === 'build' || mode === 'slot') && <p>{t(mode === 'build' && equipmentMode === 'current' ? 'improve.currentHint' : 'improve.levelHint')}</p>}
-      <div className="improve-actions"><button type="submit" className="ui-button" disabled={busy}>{t('improve.run')}</button>{busy && <button type="button" className="ui-button ui-button-outlined" onClick={cancel}>{t('improve.cancel')}</button>}</div>
+      {mode !== 'leveling' && <div className="improve-actions"><button type="submit" className="ui-button" disabled={busy}>{t('improve.run')}</button>{busy && <button type="button" className="ui-button ui-button-outlined" onClick={cancel}>{t('improve.cancel')}</button>}</div>}
     </form>
+    {mode === 'leveling' && <LevelingPanel vm={vm} runner={runner} />}
     {busy && <p role="status">{t('improve.running', { seconds: elapsed })} {result && t('improve.checkpointProgress')}</p>}
     {error && <p role="alert" className="improve-alert">{error}</p>}
     {result && <section aria-label={t('improve.results')} className="improve-results">
