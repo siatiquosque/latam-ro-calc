@@ -1,0 +1,12 @@
+{
+  "type": "patch",
+  "logs": [
+    "Nome do monstro 20603 atualizado para Garimpeiros, conforme o cliente do jogo."
+  ],
+  "logs_es": [
+    "Nombre del monstruo 20603 actualizado a Garimpeiros, según el cliente del juego."
+  ],
+  "logs_en": [
+    "Monster 20603 name updated to Garimpeiros, as in the game client."
+  ]
+}
