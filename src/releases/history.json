@@ -1,5 +1,18 @@
 [
   {
+    "v": "0.1.273-beta",
+    "date": "25-12-2026",
+    "logs": [
+      "Botão próprio \"Onde upar (EXP por hora)\" ao lado de \"Encontrar melhorias\", abrindo direto o ranking de mapas e monstros."
+    ],
+    "logs_es": [
+      "Botón propio \"Onde upar (EXP por hora)\" junto a \"Encontrar melhorias\", que abre directamente el ranking de mapas y monstruos."
+    ],
+    "logs_en": [
+      "Dedicated \"Onde upar (EXP por hora)\" button next to \"Encontrar melhorias\", opening the map and monster ranking directly."
+    ]
+  },
+  {
     "v": "0.1.272-beta",
     "date": "25-12-2026",
     "logs": [
