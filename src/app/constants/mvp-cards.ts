@@ -24,4 +24,9 @@ export const MVP_CARD_IDS: ReadonlySet<number> = new Set([
   27318, 27319, 27321, 27326, 27327, 27329, 27334, 27346, 27362, 27363, 27381, 27383,
   31023, 31026, 300007, 300013, 300014, 300021, 300078, 300079, 300080, 300099, 300100, 300107,
   300145, 300151, 300239, 300248, 300262, 300266, 300280, 300281,
+  // Cards of MVPs the browiki list leaves out (Goblin King, Burning Fang, Schulang, Freyja, the EP 19/20 and Biosphere
+  // bosses, Sakray, Tiara...) and the golden/space/shadow variants. Found by crossing RagnarokDB's mob_drops with every
+  // monster.json record flagged `mvp`; see mvp-cards.spec.ts.
+  4456, 4509, 4647, 4650, 300175, 300192, 300193, 300217, 300227, 300228, 300297, 300377,
+  300378, 300382, 300473, 300474,
 ]);

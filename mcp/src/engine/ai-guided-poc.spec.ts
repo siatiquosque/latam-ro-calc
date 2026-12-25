@@ -38,11 +38,14 @@ it('reproduces the selected agent patch and link with the real engine and constr
   expect(readings).toEqual(link);
   const report = judgeFeasibility({ dataset: data, base: fixture.build, build: final, readings,
     goal: fixture.goal, constraints: fixture.constraints });
-  expect(report.status).toBe('feasible');
+  // The frozen run wears Carta Ultra Limacina, an MVP card the list used to miss, under mvpPolicy 'none'. The list has it now, so the
+  // recorded build is judged invalid for that one card and nothing else; the fixture is not rewritten.
+  expect(report.status).toBe('invalid');
+  expect(report.violations).toEqual([expect.objectContaining({ code: 'MVP_CARD_EXCLUDED', message: expect.stringContaining('Ultra Limacina') })]);
   // The recorded patch socketed Carta Rgan Intermediário (300368, left hand only) in the RIGHT accessory. That was legal
   // to type but a left-hand card does not count there, so the crit it was credited with is gone and the kill is now
   // conditional on crits. The fixture is a frozen run; it is not rewritten.
-  expect(report.kill).toEqual({ damageFeasible: true, constraintsMet: true, reliability: 'conditional' });
+  expect(report.kill).toEqual({ damageFeasible: true, constraintsMet: false, reliability: 'conditional' });
   expect(readings.every((r: any) => r.metrics.hitsToKill <= 2)).toBe(true);
   // A real positive but small margin, not an invented 10% safety guarantee.
   expect(Math.min(...readings.map((r: any) => r.metrics.min * 2 / r.hp - 1))).toBeCloseTo(0.00165707, 5);
