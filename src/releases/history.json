@@ -1,5 +1,24 @@
 [
   {
+    "v": "0.1.274-beta",
+    "date": "26-12-2026",
+    "logs": [
+      "Amuleto Oriental + Amuleto Ocidental agora liberam Bolas de Fogo nível 3 para qualquer classe.",
+      "Otimizador de up detecta sozinho se a skill é de área e estima quantos monstros cada golpe pega pela densidade do mapa (área de referência do rAthena).",
+      "Ranking de up mostra o dano por golpe (mín–máx) e marca com IK quando mata em um golpe; os demais ajustes foram para Opções avançadas."
+    ],
+    "logs_es": [
+      "Amuleto Oriental + Amuleto Occidental ahora habilitan Bolas de Fuego nivel 3 para cualquier clase.",
+      "El optimizador de subida detecta solo si la habilidad es de área y estima cuántos monstruos alcanza cada golpe según la densidad del mapa (área de referencia de rAthena).",
+      "El ranking de subida muestra el daño por golpe (mín–máx) y marca con IK cuando mata de un golpe; los demás ajustes pasaron a Opciones avanzadas."
+    ],
+    "logs_en": [
+      "Amuleto Oriental + Amuleto Ocidental now enable Fire Ball level 3 for any class.",
+      "The leveling optimizer now detects area skills on its own and estimates how many monsters each cast reaches from the map's density (rAthena reference areas).",
+      "The leveling ranking shows damage per hit (min–max) and marks IK when it kills in one hit; the other settings moved to Advanced options."
+    ]
+  },
+  {
     "v": "0.1.273-beta",
     "date": "25-12-2026",
     "logs": [
