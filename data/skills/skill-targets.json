@@ -1,0 +1,2222 @@
+{
+ "Absolute Zephyr": {
+  "id": 8048,
+  "cells": 25
+ },
+ "Abyss Dagger": {
+  "id": 5314,
+  "cells": 49
+ },
+ "Abyss Flame": {
+  "id": 6515,
+  "cells": 25
+ },
+ "Abyss Flame Attack": {
+  "id": 6522,
+  "cells": 25
+ },
+ "Abyss Square": {
+  "id": 5321,
+  "cells": 49
+ },
+ "Acid Breath": {
+  "id": 657,
+  "cells": 49
+ },
+ "Acidified Zone Fire": {
+  "id": 5343,
+  "cells": 25
+ },
+ "Acidified Zone Ground": {
+  "id": 5341,
+  "cells": 25
+ },
+ "Acidified Zone Water": {
+  "id": 5340,
+  "cells": 25
+ },
+ "Acidified Zone Wind": {
+  "id": 5342,
+  "cells": 25
+ },
+ "Acoustic Rhythm": {
+  "id": 313,
+  "cells": 961
+ },
+ "Adoramus": {
+  "id": 2040,
+  "cells": 49
+ },
+ "Age Of Ice": {
+  "id": 8448,
+  "cells": 121
+ },
+ "Aid Condensed Potion": {
+  "id": 478,
+  "cells": 49
+ },
+ "Ain Rhapsody": {
+  "id": 5360,
+  "cells": 361
+ },
+ "All Bloom": {
+  "id": 5222,
+  "cells": 81
+ },
+ "All Bloom Attack": {
+  "id": 5223,
+  "cells": 49
+ },
+ "All Bloom Attack 2": {
+  "id": 5224,
+  "cells": 81
+ },
+ "Angelus": {
+  "id": 33,
+  "cells": 1369
+ },
+ "Ankle Snare": {
+  "id": 117,
+  "cells": 9
+ },
+ "Arbitrium": {
+  "id": 5273,
+  "cells": 81
+ },
+ "Arbitrium Attack": {
+  "id": 5274,
+  "cells": 81
+ },
+ "Arm Cannon": {
+  "id": 2261,
+  "cells": 25
+ },
+ "Arrow Shower": {
+  "id": 47,
+  "cells": 25
+ },
+ "Arrow Storm": {
+  "id": 2233,
+  "cells": 49
+ },
+ "Arrow_Shower": {
+  "id": 8208,
+  "cells": 25
+ },
+ "Arrullo": {
+  "id": 2455,
+  "cells": 25
+ },
+ "Assimilate Power": {
+  "id": 2340,
+  "cells": 25
+ },
+ "Assumptio": {
+  "id": 361,
+  "cells": 9
+ },
+ "Astral Strike": {
+  "id": 5230,
+  "cells": 49
+ },
+ "Attack Machine": {
+  "id": 5298,
+  "cells": 81
+ },
+ "Avalanche": {
+  "id": 8454,
+  "cells": 81
+ },
+ "Axe Stomp": {
+  "id": 5295,
+  "cells": 25
+ },
+ "Axe Tornado": {
+  "id": 2280,
+  "cells": 49
+ },
+ "B.S. Sacramenti": {
+  "id": 69,
+  "cells": 9
+ },
+ "Banding": {
+  "id": 2319,
+  "cells": 121
+ },
+ "Basic Grenade": {
+  "id": 5410,
+  "cells": 9
+ },
+ "Battle Orders": {
+  "id": 10010,
+  "cells": 961
+ },
+ "Battle Theme": {
+  "id": 309,
+  "cells": 961
+ },
+ "Bind Trap": {
+  "id": 2555,
+  "cells": 25
+ },
+ "Bio Explosion": {
+  "id": 8016,
+  "cells": 121
+ },
+ "Blast Forge": {
+  "id": 8044,
+  "cells": 25
+ },
+ "Blast Mine": {
+  "id": 122,
+  "cells": 9
+ },
+ "Blazing And Furious": {
+  "id": 8050,
+  "cells": 25
+ },
+ "Blitz Beat": {
+  "id": 129,
+  "cells": 9
+ },
+ "Bloody Lust": {
+  "id": 2303,
+  "cells": 49
+ },
+ "Body Painting": {
+  "id": 2289,
+  "cells": 25
+ },
+ "Bomb": {
+  "id": 229,
+  "cells": 9
+ },
+ "Book of Creating Star": {
+  "id": 2587,
+  "cells": 25
+ },
+ "Bowling Bash": {
+  "id": 62,
+  "cells": 25
+ },
+ "Bowling_Bash": {
+  "id": 8203,
+  "cells": 9
+ },
+ "Brandish Spear": {
+  "id": 57,
+  "cells": 25
+ },
+ "Brandish_Spear": {
+  "id": 8217,
+  "cells": 25
+ },
+ "Call Baby": {
+  "id": 410,
+  "cells": 49
+ },
+ "Call Homunculus": {
+  "id": 243,
+  "cells": 9
+ },
+ "Call Parent": {
+  "id": 409,
+  "cells": 49
+ },
+ "Cannon Spear": {
+  "id": 2307,
+  "cells": 25
+ },
+ "Canto Candidus": {
+  "id": 2042,
+  "cells": 225
+ },
+ "Cart Cannon": {
+  "id": 2477,
+  "cells": 25
+ },
+ "Cart Revolution": {
+  "id": 153,
+  "cells": 9
+ },
+ "Cart Tornado": {
+  "id": 2476,
+  "cells": 25
+ },
+ "Cast Ninja Spell": {
+  "id": 3020,
+  "cells": 25
+ },
+ "Catnip Meteor": {
+  "id": 5028,
+  "cells": 49
+ },
+ "Catnip Meteor 2": {
+  "id": 5042,
+  "cells": 49
+ },
+ "Catnip Powdering": {
+  "id": 5027,
+  "cells": 25
+ },
+ "Chain Reaction Shot": {
+  "id": 5316,
+  "cells": 49
+ },
+ "Chain Reaction Shot Attack": {
+  "id": 5382,
+  "cells": 49
+ },
+ "Chaos Panic": {
+  "id": 2301,
+  "cells": 25
+ },
+ "Chasing Break": {
+  "id": 6513,
+  "cells": 25
+ },
+ "Chasing Shot": {
+  "id": 6514,
+  "cells": 25
+ },
+ "Cheer Up": {
+  "id": 5065,
+  "cells": 49
+ },
+ "Chulho Battering": {
+  "id": 5506,
+  "cells": 25
+ },
+ "Circle Of Directions And Elementals": {
+  "id": 5431,
+  "cells": 81
+ },
+ "Classical Pluck": {
+  "id": 311,
+  "cells": 81
+ },
+ "Claymore Trap": {
+  "id": 123,
+  "cells": 25
+ },
+ "Cloud Kill": {
+  "id": 739,
+  "cells": 49
+ },
+ "Cluster Bomb": {
+  "id": 2239,
+  "cells": 49
+ },
+ "Cobalt Trap": {
+  "id": 2250,
+  "cells": 25
+ },
+ "Cold Blooded Cannon": {
+  "id": 5489,
+  "cells": 49
+ },
+ "Cold Heart": {
+  "id": 10008,
+  "cells": 25
+ },
+ "Cold Slower": {
+  "id": 2260,
+  "cells": 49
+ },
+ "Coluceo Heal": {
+  "id": 2043,
+  "cells": 225
+ },
+ "Comet": {
+  "id": 2213,
+  "cells": 169
+ },
+ "Comet 2": {
+  "id": 708,
+  "cells": 361
+ },
+ "Competentia": {
+  "id": 5278,
+  "cells": 441
+ },
+ "Conflagration": {
+  "id": 5372,
+  "cells": 81
+ },
+ "Counter Slash": {
+  "id": 2029,
+  "cells": 25
+ },
+ "Crazy Weed": {
+  "id": 2483,
+  "cells": 81
+ },
+ "Crazy Weed Attack": {
+  "id": 2484,
+  "cells": 25
+ },
+ "Crementia": {
+  "id": 2041,
+  "cells": 225
+ },
+ "Crimson Arrow": {
+  "id": 5235,
+  "cells": 9
+ },
+ "Crimson Arrow Attack": {
+  "id": 5236,
+  "cells": 25
+ },
+ "Crimson Rock": {
+  "id": 2211,
+  "cells": 49
+ },
+ "Cross Rain": {
+  "id": 5267,
+  "cells": 25
+ },
+ "Cross Slash": {
+  "id": 6511,
+  "cells": 25
+ },
+ "Crystal Impact": {
+  "id": 5225,
+  "cells": 121
+ },
+ "Curse Explosion": {
+  "id": 2600,
+  "cells": 49
+ },
+ "Cursed Circle": {
+  "id": 730,
+  "cells": 49
+ },
+ "Dance With A Warg": {
+  "id": 2428,
+  "cells": 225
+ },
+ "Dancing Knife": {
+  "id": 5286,
+  "cells": 25
+ },
+ "Dark Dragon - Nightmare": {
+  "id": 5495,
+  "cells": 121
+ },
+ "Dark Piercing": {
+  "id": 715,
+  "cells": 25
+ },
+ "Darkening Cannon": {
+  "id": 5492,
+  "cells": 49
+ },
+ "Darkness Breath": {
+  "id": 658,
+  "cells": 49
+ },
+ "Dawn Break": {
+  "id": 5470,
+  "cells": 49
+ },
+ "Deadly Curse 2": {
+  "id": 779,
+  "cells": 81
+ },
+ "Deadly Poison": {
+  "id": 8457,
+  "cells": 81
+ },
+ "Deep Blind Trap": {
+  "id": 5331,
+  "cells": 25
+ },
+ "Deep Sleep Lullaby": {
+  "id": 2422,
+  "cells": 9
+ },
+ "Deft Stab": {
+  "id": 5320,
+  "cells": 49
+ },
+ "Deluge": {
+  "id": 286,
+  "cells": 49
+ },
+ "Demonic Fire": {
+  "id": 2485,
+  "cells": 25
+ },
+ "Desperado": {
+  "id": 516,
+  "cells": 49
+ },
+ "Destructive Hurricane": {
+  "id": 5215,
+  "cells": 81
+ },
+ "Detect": {
+  "id": 130,
+  "cells": 49
+ },
+ "Detonator": {
+  "id": 2237,
+  "cells": 49
+ },
+ "Diamond Dust": {
+  "id": 2447,
+  "cells": 49
+ },
+ "Diamond Storm": {
+  "id": 5369,
+  "cells": 81
+ },
+ "Dilectio Heal": {
+  "id": 5280,
+  "cells": 25
+ },
+ "Divinus Flos": {
+  "id": 6518,
+  "cells": 49
+ },
+ "Dominion Impulse": {
+  "id": 2417,
+  "cells": 121
+ },
+ "Double Bowling Bash": {
+  "id": 5451,
+  "cells": 81
+ },
+ "Down Tempo": {
+  "id": 308,
+  "cells": 81
+ },
+ "Dragon Breath": {
+  "id": 2008,
+  "cells": 25
+ },
+ "Dragon Breath - Water": {
+  "id": 5004,
+  "cells": 25
+ },
+ "Dragon Fear": {
+  "id": 659,
+  "cells": 289
+ },
+ "Dragon Howling": {
+  "id": 2009,
+  "cells": 121
+ },
+ "Dragon Tail": {
+  "id": 2566,
+  "cells": 9
+ },
+ "Dragonic Breath": {
+  "id": 6001,
+  "cells": 81
+ },
+ "Dust Explosion": {
+  "id": 6510,
+  "cells": 25
+ },
+ "Earth Drive": {
+  "id": 2323,
+  "cells": 25
+ },
+ "Earth Grave": {
+  "id": 2446,
+  "cells": 49
+ },
+ "Earth Insignia": {
+  "id": 2468,
+  "cells": 9
+ },
+ "Earth Shaker": {
+  "id": 2328,
+  "cells": 49
+ },
+ "Earth Strain": {
+  "id": 2216,
+  "cells": 25
+ },
+ "Earthquake": {
+  "id": 653,
+  "cells": 361
+ },
+ "Echo Song": {
+  "id": 2382,
+  "cells": 361
+ },
+ "Electric Shocker": {
+  "id": 2238,
+  "cells": 25
+ },
+ "Elemental Buster Fire": {
+  "id": 5389,
+  "cells": 169
+ },
+ "Elemental Buster Ground": {
+  "id": 5392,
+  "cells": 169
+ },
+ "Elemental Buster Poison": {
+  "id": 5393,
+  "cells": 169
+ },
+ "Elemental Buster Water": {
+  "id": 5390,
+  "cells": 169
+ },
+ "Elemental Buster Wind": {
+  "id": 5391,
+  "cells": 169
+ },
+ "Elemental Shield": {
+  "id": 5008,
+  "cells": 529
+ },
+ "Emergency Escape": {
+  "id": 5010,
+  "cells": 9
+ },
+ "Emergency Move": {
+  "id": 10019,
+  "cells": 961
+ },
+ "Energy Cannonade": {
+  "id": 6508,
+  "cells": 49
+ },
+ "Epiclesis": {
+  "id": 2044,
+  "cells": 25
+ },
+ "Esha": {
+  "id": 2603,
+  "cells": 25
+ },
+ "Eswhoo": {
+  "id": 2604,
+  "cells": 25
+ },
+ "Evil Land": {
+  "id": 670,
+  "cells": 9
+ },
+ "Exorcism Of Malicious Soul": {
+  "id": 5425,
+  "cells": 121
+ },
+ "Explosion Blaster": {
+  "id": 5244,
+  "cells": 49
+ },
+ "Explosive Powder": {
+  "id": 6005,
+  "cells": 49
+ },
+ "Falling Star Attack": {
+  "id": 2594,
+  "cells": 25
+ },
+ "Falling Star Attack 2": {
+  "id": 2595,
+  "cells": 25
+ },
+ "Fatal Menace": {
+  "id": 732,
+  "cells": 49
+ },
+ "Fatal Shadow Crow": {
+  "id": 5294,
+  "cells": 49
+ },
+ "Feint Bomb": {
+  "id": 2304,
+  "cells": 25
+ },
+ "Fire Ball": {
+  "id": 17,
+  "cells": 25
+ },
+ "Fire Bomb": {
+  "id": 8426,
+  "cells": 9
+ },
+ "Fire Bomb Attack": {
+  "id": 8427,
+  "cells": 9
+ },
+ "Fire Breath": {
+  "id": 654,
+  "cells": 49
+ },
+ "Fire Dance": {
+  "id": 2561,
+  "cells": 49
+ },
+ "Fire Expansion Smoke Powder": {
+  "id": 2487,
+  "cells": 25
+ },
+ "Fire Expansion Tear Gas": {
+  "id": 2488,
+  "cells": 25
+ },
+ "Fire Insignia": {
+  "id": 2465,
+  "cells": 9
+ },
+ "Fire Mantle": {
+  "id": 8403,
+  "cells": 9
+ },
+ "Fire Pillar": {
+  "id": 80,
+  "cells": 25
+ },
+ "Fire Rain": {
+  "id": 2567,
+  "cells": 9
+ },
+ "Fire Storm": {
+  "id": 724,
+  "cells": 49
+ },
+ "Fire Wave": {
+  "id": 8428,
+  "cells": 9
+ },
+ "Fire Wave Attack": {
+  "id": 8429,
+  "cells": 9
+ },
+ "Firing Trap": {
+  "id": 2253,
+  "cells": 25
+ },
+ "First Brand": {
+  "id": 5245,
+  "cells": 49
+ },
+ "Flame Launcher": {
+  "id": 2259,
+  "cells": 9
+ },
+ "Flame Rock": {
+  "id": 8445,
+  "cells": 49
+ },
+ "Flame Trap": {
+  "id": 5335,
+  "cells": 25
+ },
+ "Flasher": {
+  "id": 120,
+  "cells": 9
+ },
+ "Floral Flare Road": {
+  "id": 5229,
+  "cells": 49
+ },
+ "Focus Ballet": {
+  "id": 327,
+  "cells": 961
+ },
+ "Focused Arrow Strike": {
+  "id": 382,
+  "cells": 25
+ },
+ "Focused_Arrow_Strike": {
+  "id": 8215,
+  "cells": 9
+ },
+ "Framen": {
+  "id": 5284,
+  "cells": 25
+ },
+ "Freezing Trap": {
+  "id": 121,
+  "cells": 9
+ },
+ "Freezing_Trap": {
+  "id": 8212,
+  "cells": 9
+ },
+ "Frigg's Song": {
+  "id": 5007,
+  "cells": 225
+ },
+ "From The Abyss Attack": {
+  "id": 5383,
+  "cells": 81
+ },
+ "Frost Nova": {
+  "id": 88,
+  "cells": 49
+ },
+ "Frosty Misty": {
+  "id": 2203,
+  "cells": 81
+ },
+ "Frozen Slash": {
+  "id": 5237,
+  "cells": 121
+ },
+ "Full Moon Kick": {
+  "id": 2576,
+  "cells": 49
+ },
+ "Gale Storm": {
+  "id": 5330,
+  "cells": 49
+ },
+ "Ganbantein": {
+  "id": 483,
+  "cells": 49
+ },
+ "Geffenia Nocturn": {
+  "id": 5358,
+  "cells": 361
+ },
+ "Gloria": {
+  "id": 75,
+  "cells": 1369
+ },
+ "Glorious Wounds": {
+  "id": 10007,
+  "cells": 25
+ },
+ "Golden Dragon Cannon": {
+  "id": 5491,
+  "cells": 25
+ },
+ "Grand Judgement": {
+  "id": 5263,
+  "cells": 49
+ },
+ "Gravitation Field": {
+  "id": 484,
+  "cells": 25
+ },
+ "Great Echo": {
+  "id": 2426,
+  "cells": 49
+ },
+ "Great Leadership": {
+  "id": 10006,
+  "cells": 25
+ },
+ "Greed": {
+  "id": 1013,
+  "cells": 25
+ },
+ "Grenades Dropping": {
+  "id": 5412,
+  "cells": 121
+ },
+ "Grimtooth": {
+  "id": 137,
+  "cells": 9
+ },
+ "Ground Drift": {
+  "id": 521,
+  "cells": 9
+ },
+ "Ground Drive": {
+  "id": 770,
+  "cells": 25
+ },
+ "Ground Gravitation": {
+  "id": 5459,
+  "cells": 49
+ },
+ "Guardian Shield": {
+  "id": 5256,
+  "cells": 441
+ },
+ "Gypsy's Kiss": {
+  "id": 330,
+  "cells": 961
+ },
+ "Hack And Slasher": {
+  "id": 5208,
+  "cells": 25
+ },
+ "Hack And Slasher Attack": {
+  "id": 5209,
+  "cells": 25
+ },
+ "Hammer Fall": {
+  "id": 110,
+  "cells": 25
+ },
+ "Hammer of God": {
+  "id": 2571,
+  "cells": 49
+ },
+ "Happy Break": {
+  "id": 423,
+  "cells": 9
+ },
+ "Harmonic Lick": {
+  "id": 310,
+  "cells": 961
+ },
+ "Hasty Fire in the Hole": {
+  "id": 5411,
+  "cells": 25
+ },
+ "Heaven's Drive": {
+  "id": 91,
+  "cells": 25
+ },
+ "Heilige Pferd": {
+  "id": 8057,
+  "cells": 25
+ },
+ "Hell Burning": {
+  "id": 719,
+  "cells": 9
+ },
+ "Hell Inferno": {
+  "id": 2212,
+  "cells": 9
+ },
+ "Hell's Drive": {
+  "id": 5458,
+  "cells": 25
+ },
+ "Hell's Judgement": {
+  "id": 662,
+  "cells": 841
+ },
+ "Hell's Plant Attack": {
+  "id": 2491,
+  "cells": 25
+ },
+ "Help Angel": {
+  "id": 5076,
+  "cells": 225
+ },
+ "Hidden Water": {
+  "id": 538,
+  "cells": 25
+ },
+ "Hip Shaker": {
+  "id": 325,
+  "cells": 81
+ },
+ "Hogogong Strike": {
+  "id": 5437,
+  "cells": 81
+ },
+ "Holy Pole": {
+  "id": 8034,
+  "cells": 25
+ },
+ "Homunculus Resurrection": {
+  "id": 247,
+  "cells": 9
+ },
+ "Howling Mine": {
+  "id": 2562,
+  "cells": 25
+ },
+ "Howling of Chulho": {
+  "id": 5436,
+  "cells": 49
+ },
+ "Howling of Lion": {
+  "id": 2517,
+  "cells": 49
+ },
+ "Howling of Mandragora": {
+  "id": 2492,
+  "cells": 169
+ },
+ "Hundred Spear": {
+  "id": 2004,
+  "cells": 25
+ },
+ "Hurricane Rage": {
+  "id": 8435,
+  "cells": 9
+ },
+ "Huuma Shuriken - Construct": {
+  "id": 5484,
+  "cells": 25
+ },
+ "Huuma Shuriken - Grasp": {
+  "id": 5483,
+  "cells": 49
+ },
+ "Hyunrok Breeze": {
+  "id": 5445,
+  "cells": 49
+ },
+ "Hyunrok Spirit Power": {
+  "id": 5507,
+  "cells": 49
+ },
+ "I miss You": {
+  "id": 336,
+  "cells": 49
+ },
+ "Ice Breath": {
+  "id": 655,
+  "cells": 49
+ },
+ "Ice Meteor": {
+  "id": 539,
+  "cells": 49
+ },
+ "Ice Mine": {
+  "id": 709,
+  "cells": 49
+ },
+ "Icebound Trap": {
+  "id": 2254,
+  "cells": 25
+ },
+ "Ignition Break": {
+  "id": 740,
+  "cells": 121
+ },
+ "Illusion Doping": {
+  "id": 5003,
+  "cells": 121
+ },
+ "Impact Crater": {
+  "id": 5292,
+  "cells": 25
+ },
+ "Imperial Pressure": {
+  "id": 6505,
+  "cells": 49
+ },
+ "Impositio Manus": {
+  "id": 66,
+  "cells": 1369
+ },
+ "Impressive Riff": {
+  "id": 320,
+  "cells": 961
+ },
+ "Improve Concentration": {
+  "id": 45,
+  "cells": 49
+ },
+ "Infiltrate": {
+  "id": 5477,
+  "cells": 961
+ },
+ "Infrared Scan": {
+  "id": 2270,
+  "cells": 225
+ },
+ "Jack Frost": {
+  "id": 2204,
+  "cells": 81
+ },
+ "Jack Frost 2": {
+  "id": 720,
+  "cells": 225
+ },
+ "Jack Frost Nova": {
+  "id": 5457,
+  "cells": 81
+ },
+ "Jawaii Serenade": {
+  "id": 5362,
+  "cells": 361
+ },
+ "Judex": {
+  "id": 2038,
+  "cells": 9
+ },
+ "Jupitel Thunderstorm": {
+  "id": 5456,
+  "cells": 49
+ },
+ "Kamaitachi": {
+  "id": 542,
+  "cells": 9
+ },
+ "Ki Explosion": {
+  "id": 1016,
+  "cells": 9
+ },
+ "Killing Aura": {
+  "id": 783,
+  "cells": 121
+ },
+ "King's Grace": {
+  "id": 5013,
+  "cells": 49
+ },
+ "Kisul Rampage": {
+  "id": 5442,
+  "cells": 49
+ },
+ "Kisul Water Spraying": {
+  "id": 5439,
+  "cells": 81
+ },
+ "Kunai - Distortion": {
+  "id": 5485,
+  "cells": 25
+ },
+ "Kunai - Nightmare": {
+  "id": 5494,
+  "cells": 169
+ },
+ "Kunai - Refraction": {
+  "id": 5487,
+  "cells": 225
+ },
+ "Kunai - Rotation": {
+  "id": 5486,
+  "cells": 49
+ },
+ "Kunai Explosion": {
+  "id": 3006,
+  "cells": 25
+ },
+ "Kunai Splash": {
+  "id": 3007,
+  "cells": 81
+ },
+ "Lady Luck": {
+  "id": 329,
+  "cells": 961
+ },
+ "Land Mine": {
+  "id": 116,
+  "cells": 9
+ },
+ "Lauda Agnus": {
+  "id": 2047,
+  "cells": 961
+ },
+ "Lauda Ramus": {
+  "id": 2048,
+  "cells": 961
+ },
+ "Lava Slide": {
+  "id": 8041,
+  "cells": 49
+ },
+ "Lerad's Dew": {
+  "id": 2431,
+  "cells": 169
+ },
+ "Lex Aeterna 2": {
+  "id": 727,
+  "cells": 289
+ },
+ "Lightning Land": {
+  "id": 5370,
+  "cells": 81
+ },
+ "Lightning Strike of Destruction": {
+  "id": 541,
+  "cells": 25
+ },
+ "Lord of Vermilion": {
+  "id": 85,
+  "cells": 169
+ },
+ "Lullaby": {
+  "id": 306,
+  "cells": 81
+ },
+ "Lunatic Carrot Beat": {
+  "id": 5036,
+  "cells": 25
+ },
+ "Lunatic Carrot Beat 2": {
+  "id": 5043,
+  "cells": 25
+ },
+ "Madness Crusher": {
+  "id": 5211,
+  "cells": 25
+ },
+ "Maelstrom": {
+  "id": 2302,
+  "cells": 25
+ },
+ "Magenta Trap": {
+  "id": 2249,
+  "cells": 25
+ },
+ "Magic Strings": {
+  "id": 321,
+  "cells": 961
+ },
+ "Magma Eruption": {
+  "id": 5006,
+  "cells": 49
+ },
+ "Magma Flow": {
+  "id": 8039,
+  "cells": 9
+ },
+ "Magnetic Earth": {
+  "id": 288,
+  "cells": 81
+ },
+ "Magnetic Field": {
+  "id": 2272,
+  "cells": 25
+ },
+ "Magnificat": {
+  "id": 74,
+  "cells": 1369
+ },
+ "Magnum Break": {
+  "id": 7,
+  "cells": 25
+ },
+ "Magnum_Break": {
+  "id": 8202,
+  "cells": 25
+ },
+ "Magnus Exorcismus": {
+  "id": 79,
+  "cells": 9
+ },
+ "Maize Trap": {
+  "id": 2251,
+  "cells": 25
+ },
+ "Man Hole": {
+  "id": 2299,
+  "cells": 9
+ },
+ "Marine Festival of Kisul": {
+  "id": 5440,
+  "cells": 81
+ },
+ "Massive Flame Blaster": {
+  "id": 5243,
+  "cells": 81
+ },
+ "Max Pain Attack": {
+  "id": 717,
+  "cells": 1369
+ },
+ "Mayhemic Thorns": {
+  "id": 6006,
+  "cells": 81
+ },
+ "Mediale Votum": {
+  "id": 5269,
+  "cells": 81
+ },
+ "Melody of Sink": {
+  "id": 2432,
+  "cells": 169
+ },
+ "Melt Away": {
+  "id": 5476,
+  "cells": 25
+ },
+ "Mental Sensing": {
+  "id": 307,
+  "cells": 961
+ },
+ "Metallic Fury": {
+  "id": 5356,
+  "cells": 25
+ },
+ "Meteor Assault": {
+  "id": 406,
+  "cells": 25
+ },
+ "Meteor Storm": {
+  "id": 83,
+  "cells": 49
+ },
+ "Meteor Storm Buster": {
+  "id": 5455,
+  "cells": 49
+ },
+ "Midnight Fallen": {
+  "id": 5501,
+  "cells": 25
+ },
+ "Midnight Kick": {
+  "id": 5469,
+  "cells": 49
+ },
+ "Mighty Smash": {
+  "id": 6004,
+  "cells": 25
+ },
+ "Mission Bombard": {
+  "id": 5415,
+  "cells": 81
+ },
+ "Moon Slasher": {
+  "id": 2320,
+  "cells": 49
+ },
+ "Moonlight Fantasy Transition Attack": {
+  "id": 3028,
+  "cells": 49
+ },
+ "Musical Interlude": {
+  "id": 5361,
+  "cells": 361
+ },
+ "Mystery Illusion": {
+  "id": 5217,
+  "cells": 121
+ },
+ "Mystery Powder": {
+  "id": 6509,
+  "cells": 25
+ },
+ "NPC Arrow Storm": {
+  "id": 728,
+  "cells": 225
+ },
+ "NPC Coluceo Heal": {
+  "id": 729,
+  "cells": 225
+ },
+ "NPC Dragon Breath": {
+  "id": 731,
+  "cells": 81
+ },
+ "NPC Howling of Mandragora": {
+  "id": 735,
+  "cells": 225
+ },
+ "NPC Magma Eruption": {
+  "id": 733,
+  "cells": 49
+ },
+ "NPC Ray of Genesis": {
+  "id": 737,
+  "cells": 529
+ },
+ "Napalm Beat": {
+  "id": 11,
+  "cells": 9
+ },
+ "Napalm Vulcan": {
+  "id": 400,
+  "cells": 9
+ },
+ "Napalm Vulcan Strike": {
+  "id": 5460,
+  "cells": 49
+ },
+ "Net Repair": {
+  "id": 8603,
+  "cells": 625
+ },
+ "Net Support": {
+  "id": 8604,
+  "cells": 625
+ },
+ "Neutral Barrier": {
+  "id": 2273,
+  "cells": 25
+ },
+ "New Moon Kick": {
+  "id": 2579,
+  "cells": 49
+ },
+ "Nightmare Erasion": {
+  "id": 5478,
+  "cells": 225
+ },
+ "Nipelheim Requiem": {
+  "id": 5363,
+  "cells": 361
+ },
+ "Noon Blast": {
+  "id": 5466,
+  "cells": 25
+ },
+ "Nyang Grass": {
+  "id": 5048,
+  "cells": 49
+ },
+ "Oleum Sanctum": {
+  "id": 5241,
+  "cells": 49
+ },
+ "Omega Abyss Strike": {
+  "id": 5319,
+  "cells": 81
+ },
+ "Oratio": {
+  "id": 2046,
+  "cells": 961
+ },
+ "Over Brand": {
+  "id": 2317,
+  "cells": 49
+ },
+ "Overslash": {
+  "id": 5266,
+  "cells": 49
+ },
+ "Peaceful Break": {
+  "id": 422,
+  "cells": 9
+ },
+ "Perfect Tablature": {
+  "id": 319,
+  "cells": 961
+ },
+ "Petitio": {
+  "id": 5283,
+  "cells": 25
+ },
+ "Phantom Menace": {
+  "id": 2034,
+  "cells": 49
+ },
+ "Piety": {
+  "id": 2322,
+  "cells": 9
+ },
+ "Pneuma": {
+  "id": 25,
+  "cells": 9
+ },
+ "Pneumaticus Procella": {
+  "id": 5279,
+  "cells": 49
+ },
+ "Poem of The Netherworld": {
+  "id": 2419,
+  "cells": 9
+ },
+ "Poison Buster": {
+  "id": 742,
+  "cells": 9
+ },
+ "Poison Mist": {
+  "id": 8020,
+  "cells": 49
+ },
+ "Poison Smoke": {
+  "id": 2032,
+  "cells": 25
+ },
+ "Power Chord": {
+  "id": 312,
+  "cells": 961
+ },
+ "Power of Flock": {
+  "id": 5045,
+  "cells": 81
+ },
+ "Power of Gaia": {
+  "id": 8412,
+  "cells": 9
+ },
+ "Powerful Swing": {
+  "id": 6507,
+  "cells": 25
+ },
+ "Praefatio": {
+  "id": 2045,
+  "cells": 961
+ },
+ "Prominence Kick": {
+  "id": 2593,
+  "cells": 9
+ },
+ "Pron March": {
+  "id": 5364,
+  "cells": 361
+ },
+ "Psychic Stream": {
+  "id": 6517,
+  "cells": 25
+ },
+ "Psychic Wave": {
+  "id": 736,
+  "cells": 121
+ },
+ "Pulse Strike": {
+  "id": 661,
+  "cells": 225
+ },
+ "Pulse Strike 2": {
+  "id": 712,
+  "cells": 121
+ },
+ "Quagmire": {
+  "id": 92,
+  "cells": 25
+ },
+ "Quick Draw Shot": {
+  "id": 2559,
+  "cells": 441
+ },
+ "Radiant Spear": {
+  "id": 6503,
+  "cells": 25
+ },
+ "Raging Fire Dragon": {
+  "id": 536,
+  "cells": 25
+ },
+ "Raging Thrust": {
+  "id": 273,
+  "cells": 25
+ },
+ "Rain Of Crystal": {
+  "id": 5216,
+  "cells": 121
+ },
+ "Rain of Meteor": {
+  "id": 769,
+  "cells": 49
+ },
+ "Rampage Blaster": {
+  "id": 2332,
+  "cells": 49
+ },
+ "Rapid Throw": {
+  "id": 3008,
+  "cells": 9
+ },
+ "Ray of Genesis": {
+  "id": 2321,
+  "cells": 121
+ },
+ "Red Flame Cannon": {
+  "id": 5488,
+  "cells": 49
+ },
+ "Redemptio": {
+  "id": 1014,
+  "cells": 841
+ },
+ "Reflect Damage Reduction": {
+  "id": 2311,
+  "cells": 49
+ },
+ "Regeneration": {
+  "id": 10011,
+  "cells": 961
+ },
+ "Remover": {
+  "id": 222,
+  "cells": 121
+ },
+ "Renovatio": {
+  "id": 2050,
+  "cells": 961
+ },
+ "Restoration": {
+  "id": 10012,
+  "cells": 961
+ },
+ "Reverberation": {
+  "id": 2414,
+  "cells": 25
+ },
+ "Reverberation 2": {
+  "id": 725,
+  "cells": 25
+ },
+ "Reverberation Attack": {
+  "id": 726,
+  "cells": 25
+ },
+ "Reverberation Melee": {
+  "id": 2415,
+  "cells": 25
+ },
+ "Rhythmical Wave": {
+  "id": 6521,
+  "cells": 25
+ },
+ "Ride In Lightening": {
+  "id": 2518,
+  "cells": 25
+ },
+ "Rising Moon": {
+  "id": 5468,
+  "cells": 49
+ },
+ "Rock Down": {
+  "id": 5233,
+  "cells": 25
+ },
+ "Rock Launcher": {
+  "id": 8440,
+  "cells": 9
+ },
+ "Rock Launcher Attack": {
+  "id": 8441,
+  "cells": 9
+ },
+ "Roki Capriccio": {
+  "id": 5359,
+  "cells": 361
+ },
+ "Rolling Cutter": {
+  "id": 2036,
+  "cells": 25
+ },
+ "Rose Blossom Attack": {
+  "id": 5354,
+  "cells": 25
+ },
+ "Round Trip": {
+  "id": 2565,
+  "cells": 81
+ },
+ "Roundhouse Kick": {
+  "id": 417,
+  "cells": 9
+ },
+ "Rush Quake": {
+  "id": 5296,
+  "cells": 25
+ },
+ "Rush Strike": {
+  "id": 6506,
+  "cells": 25
+ },
+ "Ruwach": {
+  "id": 24,
+  "cells": 25
+ },
+ "Sanctuary": {
+  "id": 70,
+  "cells": 9
+ },
+ "Sandman": {
+  "id": 119,
+  "cells": 25
+ },
+ "Sandy Festival of Kisul": {
+  "id": 5441,
+  "cells": 81
+ },
+ "Saturday Night Fever": {
+  "id": 2430,
+  "cells": 121
+ },
+ "Savage Impact": {
+  "id": 5287,
+  "cells": 49
+ },
+ "Scratch": {
+  "id": 5021,
+  "cells": 9
+ },
+ "Second Faith": {
+  "id": 5249,
+  "cells": 49
+ },
+ "Second Flame": {
+  "id": 5248,
+  "cells": 49
+ },
+ "Second Judgement": {
+  "id": 5250,
+  "cells": 49
+ },
+ "Self Destruction": {
+  "id": 2267,
+  "cells": 49
+ },
+ "Sensitive Keen": {
+  "id": 2246,
+  "cells": 121
+ },
+ "Servant Weapon Attack": {
+  "id": 5202,
+  "cells": 81
+ },
+ "Servant Weapon Demolition": {
+  "id": 5205,
+  "cells": 169
+ },
+ "Servant Weapon Phantom": {
+  "id": 5204,
+  "cells": 25
+ },
+ "Severe Rainstorm": {
+  "id": 2418,
+  "cells": 121
+ },
+ "Severe Rainstorm Melee": {
+  "id": 2516,
+  "cells": 121
+ },
+ "Shadow - Nightmare": {
+  "id": 5493,
+  "cells": 169
+ },
+ "Shadow Dance": {
+  "id": 5481,
+  "cells": 49
+ },
+ "Shadow Flash": {
+  "id": 5482,
+  "cells": 49
+ },
+ "Shadow Hunting": {
+  "id": 5480,
+  "cells": 25
+ },
+ "Shadow Trampling": {
+  "id": 3023,
+  "cells": 81
+ },
+ "Sharp Gaze": {
+  "id": 10009,
+  "cells": 25
+ },
+ "Shatter Storm": {
+  "id": 2557,
+  "cells": 25
+ },
+ "Sheltering Bliss": {
+  "id": 395,
+  "cells": 81
+ },
+ "Shield Chain Rush": {
+  "id": 5453,
+  "cells": 81
+ },
+ "Shield Shooting": {
+  "id": 5265,
+  "cells": 25
+ },
+ "Shockwave Trap": {
+  "id": 118,
+  "cells": 9
+ },
+ "Sienna Execrate": {
+  "id": 2207,
+  "cells": 25
+ },
+ "Sight": {
+  "id": 10,
+  "cells": 49
+ },
+ "Sight Blaster": {
+  "id": 1006,
+  "cells": 9
+ },
+ "Sightless Mind": {
+  "id": 214,
+  "cells": 25
+ },
+ "Sightrasher": {
+  "id": 81,
+  "cells": 225
+ },
+ "Signum Crucis": {
+  "id": 32,
+  "cells": 961
+ },
+ "Silentium": {
+  "id": 2057,
+  "cells": 169
+ },
+ "Skid Trap": {
+  "id": 115,
+  "cells": 9
+ },
+ "Skid_Trap": {
+  "id": 8209,
+  "cells": 9
+ },
+ "Sky Moon": {
+  "id": 5503,
+  "cells": 49
+ },
+ "Sky Net Blow": {
+  "id": 2327,
+  "cells": 25
+ },
+ "Sky Sun": {
+  "id": 5502,
+  "cells": 25
+ },
+ "Slow Cast": {
+  "id": 672,
+  "cells": 289
+ },
+ "Slow Grace": {
+  "id": 328,
+  "cells": 81
+ },
+ "Slyness": {
+  "id": 223,
+  "cells": 9
+ },
+ "Solar Burst": {
+  "id": 2592,
+  "cells": 49
+ },
+ "Solid Trap": {
+  "id": 5332,
+  "cells": 25
+ },
+ "Song of Lutie": {
+  "id": 322,
+  "cells": 961
+ },
+ "Song of Mana": {
+  "id": 2427,
+  "cells": 225
+ },
+ "Soul Curse": {
+  "id": 2601,
+  "cells": 49
+ },
+ "Soul Expansion": {
+  "id": 2202,
+  "cells": 9
+ },
+ "Soul Of Heaven And Earth": {
+  "id": 5432,
+  "cells": 529
+ },
+ "Soul Unity": {
+  "id": 2605,
+  "cells": 25
+ },
+ "Soul Vulcan Strike": {
+  "id": 5220,
+  "cells": 49
+ },
+ "Sound of Destruction": {
+  "id": 2429,
+  "cells": 169
+ },
+ "Spark Blaster": {
+  "id": 6002,
+  "cells": 81
+ },
+ "Spiral Shooting": {
+  "id": 5407,
+  "cells": 25
+ },
+ "Spirit of Savage": {
+  "id": 5046,
+  "cells": 9
+ },
+ "Splash attack": {
+  "id": 174,
+  "cells": 49
+ },
+ "Spore Explosion": {
+  "id": 2481,
+  "cells": 49
+ },
+ "Spread Attack": {
+  "id": 520,
+  "cells": 25
+ },
+ "Star Burst": {
+  "id": 5472,
+  "cells": 25
+ },
+ "Star Cannon": {
+  "id": 5473,
+  "cells": 121
+ },
+ "Star Emperor Advent": {
+  "id": 2581,
+  "cells": 49
+ },
+ "Star Light Kick": {
+  "id": 5504,
+  "cells": 25
+ },
+ "Stasis": {
+  "id": 2209,
+  "cells": 529
+ },
+ "Stealth Field": {
+  "id": 2274,
+  "cells": 25
+ },
+ "Stone Rain": {
+  "id": 8442,
+  "cells": 9
+ },
+ "Storm Blast": {
+  "id": 2017,
+  "cells": 49
+ },
+ "Storm Cannon": {
+  "id": 5234,
+  "cells": 9
+ },
+ "Storm Gust": {
+  "id": 89,
+  "cells": 81
+ },
+ "Storm Gust 2": {
+  "id": 723,
+  "cells": 121
+ },
+ "Storm Wind": {
+  "id": 8451,
+  "cells": 25
+ },
+ "Strantum Tremor": {
+  "id": 5221,
+  "cells": 49
+ },
+ "Suffragium": {
+  "id": 67,
+  "cells": 1369
+ },
+ "Suicide bombing": {
+  "id": 173,
+  "cells": 121
+ },
+ "Sunset Blast": {
+  "id": 5467,
+  "cells": 25
+ },
+ "Swift Trap": {
+  "id": 5333,
+  "cells": 25
+ },
+ "Swirling Petal": {
+  "id": 3009,
+  "cells": 49
+ },
+ "Talisman Of Black Tortoise": {
+  "id": 5429,
+  "cells": 81
+ },
+ "Talisman Of Four Bearing God": {
+  "id": 5430,
+  "cells": 81
+ },
+ "Talisman Of Red Phoenix": {
+  "id": 5428,
+  "cells": 25
+ },
+ "Talisman Of White Tiger": {
+  "id": 5427,
+  "cells": 169
+ },
+ "Talkie Box": {
+  "id": 125,
+  "cells": 9
+ },
+ "Terra Drive": {
+  "id": 5373,
+  "cells": 81
+ },
+ "Tetra Vortex": {
+  "id": 2217,
+  "cells": 9
+ },
+ "The One Fighter Rises": {
+  "id": 8051,
+  "cells": 25
+ },
+ "The Vigilante at Night": {
+  "id": 5405,
+  "cells": 25
+ },
+ "The Whole Protection": {
+  "id": 5338,
+  "cells": 225
+ },
+ "Third Consecration": {
+  "id": 5253,
+  "cells": 49
+ },
+ "Third Flame Bomb": {
+  "id": 5252,
+  "cells": 49
+ },
+ "Third Punish": {
+  "id": 5251,
+  "cells": 49
+ },
+ "Thorn Trap": {
+  "id": 2479,
+  "cells": 9
+ },
+ "Throw Huuma Shuriken": {
+  "id": 525,
+  "cells": 9
+ },
+ "Thunder Breath": {
+  "id": 656,
+  "cells": 49
+ },
+ "Thundering Cannon": {
+  "id": 5490,
+  "cells": 49
+ },
+ "Thunderstorm": {
+  "id": 21,
+  "cells": 25
+ },
+ "Tidal Weapon": {
+  "id": 8433,
+  "cells": 9
+ },
+ "Tiger Cannon": {
+  "id": 2330,
+  "cells": 49
+ },
+ "Tornado Kick": {
+  "id": 413,
+  "cells": 25
+ },
+ "Tornado Storm": {
+  "id": 5227,
+  "cells": 49
+ },
+ "Totem Of Tutelary": {
+  "id": 5422,
+  "cells": 49
+ },
+ "Toxin Of Mandara": {
+  "id": 8053,
+  "cells": 25
+ },
+ "Trample": {
+  "id": 2309,
+  "cells": 25
+ },
+ "Twinkling Galaxy": {
+  "id": 5471,
+  "cells": 121
+ },
+ "Typhoon Missile": {
+  "id": 8437,
+  "cells": 9
+ },
+ "Typhoon Missile Attack": {
+  "id": 8438,
+  "cells": 9
+ },
+ "Ultimate Sacrifice": {
+  "id": 5261,
+  "cells": 25
+ },
+ "Unchained Serenade": {
+  "id": 317,
+  "cells": 81
+ },
+ "Unlimited Humming Voice": {
+  "id": 2434,
+  "cells": 169
+ },
+ "Vacuum Extreme": {
+  "id": 2453,
+  "cells": 25
+ },
+ "Vampire Gift": {
+  "id": 679,
+  "cells": 729
+ },
+ "Varetyr Spear": {
+  "id": 2454,
+  "cells": 25
+ },
+ "Venom Dust": {
+  "id": 140,
+  "cells": 9
+ },
+ "Venom Fog": {
+  "id": 706,
+  "cells": 25
+ },
+ "Venom Splasher": {
+  "id": 141,
+  "cells": 25
+ },
+ "Venom Swamp": {
+  "id": 5371,
+  "cells": 81
+ },
+ "Verdure Trap": {
+  "id": 2252,
+  "cells": 25
+ },
+ "Violent Quake": {
+  "id": 5218,
+  "cells": 81
+ },
+ "Violent Quake Attack": {
+  "id": 5219,
+  "cells": 49
+ },
+ "Vituperatum": {
+  "id": 5072,
+  "cells": 9
+ },
+ "Voice of Siren": {
+  "id": 2420,
+  "cells": 81
+ },
+ "Volcanic Ash": {
+  "id": 8043,
+  "cells": 9
+ },
+ "Volcano": {
+  "id": 285,
+  "cells": 49
+ },
+ "Vulcan Arm": {
+  "id": 2258,
+  "cells": 25
+ },
+ "Wall of Thorns": {
+  "id": 2482,
+  "cells": 9
+ },
+ "Wand of Hermode": {
+  "id": 488,
+  "cells": 49
+ },
+ "Warcry of Beyond": {
+  "id": 2433,
+  "cells": 169
+ },
+ "Warg Dash": {
+  "id": 2242,
+  "cells": 9
+ },
+ "Warmer": {
+  "id": 2452,
+  "cells": 49
+ },
+ "Warmth of the Moon": {
+  "id": 429,
+  "cells": 9
+ },
+ "Warmth of the Stars": {
+  "id": 430,
+  "cells": 9
+ },
+ "Warmth of the Sun": {
+  "id": 428,
+  "cells": 9
+ },
+ "Water Ball": {
+  "id": 86,
+  "cells": 25
+ },
+ "Water Barrier": {
+  "id": 8406,
+  "cells": 9
+ },
+ "Water Insignia": {
+  "id": 2466,
+  "cells": 9
+ },
+ "Water Screw": {
+  "id": 8431,
+  "cells": 9
+ },
+ "Water Screw Attack": {
+  "id": 8432,
+  "cells": 9
+ },
+ "Whirlwind": {
+  "id": 287,
+  "cells": 49
+ },
+ "Wide Bleeding": {
+  "id": 665,
+  "cells": 289
+ },
+ "Wide Confusion": {
+  "id": 667,
+  "cells": 289
+ },
+ "Wide Critical Wounds": {
+  "id": 749,
+  "cells": 841
+ },
+ "Wide Curse": {
+  "id": 677,
+  "cells": 289
+ },
+ "Wide Freeze": {
+  "id": 664,
+  "cells": 289
+ },
+ "Wide Petrify": {
+  "id": 666,
+  "cells": 289
+ },
+ "Wide Sight": {
+  "id": 669,
+  "cells": 121
+ },
+ "Wide Silence": {
+  "id": 663,
+  "cells": 289
+ },
+ "Wide Sleep": {
+  "id": 668,
+  "cells": 289
+ },
+ "Wide Soul Drain": {
+  "id": 680,
+  "cells": 729
+ },
+ "Wide Stun": {
+  "id": 678,
+  "cells": 289
+ },
+ "Wide Suck": {
+  "id": 722,
+  "cells": 729
+ },
+ "Wide Web": {
+  "id": 721,
+  "cells": 225
+ },
+ "Wild Fire": {
+  "id": 5409,
+  "cells": 25
+ },
+ "Wild Shot": {
+  "id": 5500,
+  "cells": 25
+ },
+ "Wind Cutter": {
+  "id": 2005,
+  "cells": 25
+ },
+ "Wind Insignia": {
+  "id": 2467,
+  "cells": 9
+ },
+ "Windmill": {
+  "id": 2337,
+  "cells": 25
+ },
+ "Xeno Slasher": {
+  "id": 8025,
+  "cells": 25
+ },
+ "Zephyr": {
+  "id": 8409,
+  "cells": 9
+ }
+}

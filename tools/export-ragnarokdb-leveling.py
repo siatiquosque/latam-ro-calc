@@ -70,8 +70,10 @@ def main():
         raise SystemExit('No farmable monsters found; existing file preserved.')
     areas_file = ROOT / 'data/maps/map-areas.json'
     areas = json.loads(areas_file.read_text(encoding='utf-8')) if areas_file.is_file() else {}
+    skills_file = ROOT / 'data/skills/skill-targets.json'
+    skills = {name: entry['cells'] for name, entry in json.loads(skills_file.read_text(encoding='utf-8')).items()} if skills_file.is_file() else {}
     target = ROOT / 'src/assets/demo/data/leveling-monsters.json'
-    target.write_text(json.dumps({'monsters': out, 'areas': areas}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    target.write_text(json.dumps({'monsters': out, 'areas': areas, 'skills': skills}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(out)} monsters exported to {target.relative_to(ROOT)} ({target.stat().st_size // 1024} KB)')
 
 

@@ -14,7 +14,6 @@ export default function LevelingPanel({ vm, runner }: { vm: CalculatorSession; r
   const t = useText();
   const [level, setLevel] = useState(vm.model.level);
   const [rates, setRates] = useState('');
-  const [packSize, setPackSize] = useState(1);
   const [sortBy, setSortBy] = useState<'base' | 'job'>('base');
   const [minPercent, setMinPercent] = useState(60);
   const [bosses, setBosses] = useState(false);
@@ -35,7 +34,7 @@ export default function LevelingPanel({ vm, runner }: { vm: CalculatorSession; r
       const snapshot = vm.analysisSnapshot();
       const needed = Number(expToNext.replace(/\D/g, ''));
       const output = await runner.run({ mode: 'leveling', maxSearchMs: 60_000, maxSolves: 10_000, args: {
-        build: snapshot.build, effects: snapshot.effects, level, packSize, useDensity, ...(Object.keys(parseRates(rates)).length ? { mobsPerHour: parseRates(rates) } : {}), sortBy, minPercent,
+        build: snapshot.build, effects: snapshot.effects, level, useDensity, ...(Object.keys(parseRates(rates)).length ? { mobsPerHour: parseRates(rates) } : {}), sortBy, minPercent,
         includeBosses: bosses, includeUnreleased: unreleased, limit: 15, ...(needed > 0 ? { expToNext: sortBy === 'job' ? { job: needed } : { base: needed } } : {}),
       } });
       if (active.current && id === runId.current) setResult(output);
@@ -53,7 +52,9 @@ export default function LevelingPanel({ vm, runner }: { vm: CalculatorSession; r
       <fieldset disabled={busy} className="improve-controls">
         <label>{t('level.playerLevel')}<input type="number" min={1} max={260} required value={level} onChange={e => setLevel(Number(e.target.value))} /></label>
         <label>{t('level.sortBy')}<select value={sortBy} onChange={e => setSortBy(e.target.value as typeof sortBy)}><option value="base">{t('level.sort.base')}</option><option value="job">{t('level.sort.job')}</option></select></label>
-        <label>{t('level.packSize')}<input type="number" min={1} max={20} step={1} required value={packSize} onChange={e => setPackSize(Number(e.target.value))} /></label>
+      </fieldset>
+      <details><summary>{t('level.advanced')}</summary>
+      <fieldset disabled={busy} className="improve-controls">
         <label>{t('level.minPercent')}<input type="number" min={1} max={200} required value={minPercent} onChange={e => setMinPercent(Number(e.target.value))} /></label>
         <label>{t('level.expToNext')}<input inputMode="numeric" value={expToNext} onChange={e => setExpToNext(e.target.value)} placeholder="1000000000" /></label>
         <label className="improve-check"><input type="checkbox" checked={useDensity} onChange={e => setUseDensity(e.target.checked)} />{t('level.useDensity')}</label>
@@ -61,6 +62,7 @@ export default function LevelingPanel({ vm, runner }: { vm: CalculatorSession; r
         <label className="improve-check"><input type="checkbox" checked={unreleased} onChange={e => setUnreleased(e.target.checked)} />{t('level.unreleased')}</label>
       </fieldset>
       <label>{t('level.rates')}<textarea rows={3} value={rates} onChange={e => setRates(e.target.value)} placeholder={'jor_back2 1800\nbl_grass 2400'} /></label>
+      </details>
       <div className="improve-actions"><button type="submit" className="ui-button" disabled={busy}>{t('level.run')}</button></div>
     </form>
     {busy && <p role="status">{t('level.running')}</p>}
@@ -74,16 +76,16 @@ export default function LevelingPanel({ vm, runner }: { vm: CalculatorSession; r
         <div className="improve-table"><table><thead><tr><th>{t('level.col.map')}</th><th>{t('level.col.monster')}</th><th>{t('level.col.density')}</th><th>{t('level.col.killsHour')}</th><th>{t('level.col.baseHour')}</th><th>{t('level.col.jobHour')}</th></tr></thead><tbody>
           {(result['maps'] as any[]).map(row => <tr key={row.map}><th scope="row">{row.map}</th><td>{row.name}</td><td>{density(row)}</td><td>{format(row.killsPerHour)}</td><td>{format(row.baseExpPerHour)}</td><td>{format(row.jobExpPerHour)}</td></tr>)}</tbody></table></div>
         <h4>{t('level.byMonster')}</h4>
-        <div className="improve-table"><table><thead><tr><th>{t('level.col.monster')}</th><th>{t('level.col.level')}</th><th>{t('level.col.percent')}</th><th>{t('level.col.killSeconds')}</th><th>{t('level.col.density')}</th><th>{t('level.col.killsHour')}</th><th>{t('level.col.baseHour')}</th><th>{t('level.col.jobHour')}</th>{result['monsters'][0][hoursKey] != null && <th>{t('level.col.hours')}</th>}<th>{t('level.col.maps')}</th></tr></thead><tbody>
+        <div className="improve-table"><table><thead><tr><th>{t('level.col.monster')}</th><th>{t('level.col.level')}</th><th>{t('level.col.percent')}</th><th>{t('level.col.damage')}</th><th>{t('level.col.pack')}</th><th>{t('level.col.killSeconds')}</th><th>{t('level.col.density')}</th><th>{t('level.col.killsHour')}</th><th>{t('level.col.baseHour')}</th><th>{t('level.col.jobHour')}</th>{result['monsters'][0][hoursKey] != null && <th>{t('level.col.hours')}</th>}<th>{t('level.col.maps')}</th></tr></thead><tbody>
           {monsters.map(row => <tr key={row.id}>
             <th scope="row">{row.name} <small>({row.element}, {row.race})</small>{row.unreleased && <> <span className="improve-alert">{t('level.unreleasedTag')}</span></>}</th>
-            <td>{row.level}</td><td>{row.percent}%</td><td>{format(row.killSeconds)}{row.hitsToKill > 1 ? ` (${row.hitsToKill}×)` : ''}</td><td>{density(row)}</td>
+            <td>{row.level}</td><td>{row.percent}%</td><td>{format(row.hitAvg)} <small>({format(row.hitMin)}–{format(row.hitMax)})</small> {row.oneHitKill !== 'no' && <strong title={t(`level.ik.${row.oneHitKill}` as any)}>IK{row.oneHitKill === 'sometimes' ? '?' : ''}</strong>}</td><td>{format(row.packSize)}</td><td>{format(row.killSeconds)}{row.hitsToKill > 1 ? ` (${row.hitsToKill}×)` : ''}</td><td>{density(row)}</td>
             <td>{format(row.killsPerHour)}{row.supplyLimited ? ' ⚑' : ''}{row.measuredMobsPerHour ? ' ✎' : ''}</td><td>{format(row.baseExpPerHour)}</td><td>{format(row.jobExpPerHour)}</td>
             {result['monsters'][0][hoursKey] != null && <td>{format(row[hoursKey])}</td>}
             <td>{[row.map, ...row.maps.map((spawn: any) => spawn.map).filter((map: string) => map !== row.map)].join(', ')}</td></tr>)}</tbody></table></div>
         <p>{t('level.supplyNote')}</p>
       </>}
-      <p>{t('level.assumptions', { pack: result['assumptions'].packSize })}</p>
+      <p>{t('level.assumptions', { skill: result['assumptions'].skill, cells: result['assumptions'].skillCells })}</p>
       <p className="text-color-secondary">{t('level.notModelled')}</p>
     </section>}
   </section>;

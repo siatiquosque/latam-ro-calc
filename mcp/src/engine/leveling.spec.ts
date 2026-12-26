@@ -47,8 +47,10 @@ describe('leveling ranking', () => {
   }, 120_000);
 
   it('weights a map by its density, so a denser map can beat one that pays more EXP per kill', async () => {
-    const weighted = await ops.rankLeveling(catalog, { build, level: 200, limit: 100 });
-    const plain = await ops.rankLeveling(catalog, { build, level: 200, limit: 100, useDensity: false });
+    // Only a single-target skill is weighted: the fixture's own skill reaches an area.
+    const single = { ...catalog, skills: {} };
+    const weighted = await ops.rankLeveling(single, { build, level: 200, limit: 100 });
+    const plain = await ops.rankLeveling(single, { build, level: 200, limit: 100, useDensity: false });
     const rows = weighted.maps.filter((row: any) => row.densityPer1000Cells != null) as any[];
     expect(rows.length).toBeGreaterThan(1);
     for (const row of rows) {
@@ -59,10 +61,11 @@ describe('leveling ranking', () => {
       // Same map and monster: the weight is the only difference.
       if (flat && flat.id === row.id) expect(Math.abs(row.baseExpPerHour / (flat.baseExpPerHour * row.densityWeight) - 1)).toBeLessThan(0.01);
     }
+    expect(rows.some((row) => row.densityWeight !== 1)).toBe(true);
     expect(plain.maps.every((row: any) => row.densityWeight === 1)).toBe(true);
     // A measured rate already carries the density.
     const top = weighted.maps[0] as any;
-    const measured = await ops.rankLeveling(catalog, { build, level: 200, limit: 100, mobsPerHour: { [top.map]: 100000 } });
+    const measured = await ops.rankLeveling(single, { build, level: 200, limit: 100, mobsPerHour: { [top.map]: 100000 } });
     expect((measured.maps.find((row: any) => row.map === top.map) as any).densityWeight).toBe(1);
   }, 120_000);
 
@@ -77,5 +80,26 @@ describe('leveling ranking', () => {
   it('reports the hours to level when the EXP needed is given', async () => {
     const result = await ops.rankLeveling(catalog, { build, level: 200, limit: 1, expToNext: { base: 1_000_000_000 } });
     expect(result.monsters[0].hoursToBaseLevel).toBeCloseTo(1_000_000_000 / result.monsters[0].baseExpPerHour, 1);
+  }, 120_000);
+});
+
+describe('area skills', () => {
+  it('reaches more monsters per cast on a dense map and none on a single-target skill', async () => {
+    const single = await ops.rankLeveling({ ...catalog, skills: {} }, { build, level: 200, limit: 5 });
+    expect(single.assumptions.skillCells).toBe(1);
+    expect(single.monsters.every((row) => row.packSize === 1)).toBe(true);
+
+    // The build carries `Name==level`; the area table is keyed by the name.
+    const area = await ops.rankLeveling({ ...catalog, skills: { [(single.assumptions.skill as string).split('==')[0]]: 169 } }, { build, level: 200, limit: 200 });
+    expect(area.assumptions.skillCells).toBe(169);
+    // Density counts once: through the pack, never through the map weight as well.
+    expect(area.monsters.every((row) => row.densityWeight === 1)).toBe(true);
+    const packs = area.monsters.map((row) => row.packSize);
+    expect(Math.max(...packs)).toBeGreaterThan(1);
+    // Never more monsters than the map holds, and never fewer than the one aimed at.
+    for (const row of area.monsters) {
+      expect(row.packSize).toBeGreaterThanOrEqual(1);
+      expect(row.packSize).toBeLessThanOrEqual(row.quantity);
+    }
   }, 120_000);
 });

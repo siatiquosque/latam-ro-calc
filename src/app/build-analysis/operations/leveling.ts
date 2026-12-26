@@ -8,7 +8,7 @@
  * The rate is the build's own kill speed, capped by what the map can supply, then weighted by the map's monster density
  * (monsters per walkable cell against a typical map), because a denser map shows more monsters at each teleport. What it does NOT model: walking between
  * monsters, routes, teleport, other players sharing the map, drops, party or EXP-event bonuses, SP and potion costs, and
- * area damage beyond the flat `packSize` factor.
+ * area damage beyond the cells a skill reaches (monsters of the map's density inside them).
  */
 import { z } from 'zod';
 import { Dataset } from '../data/dataset';
@@ -51,6 +51,8 @@ export type LevelingMonsters = Record<string, LevelingMonster>;
 export interface LevelingCatalog {
   monsters: LevelingMonsters;
   areas: Record<string, [number, number, number]>;
+  /** Cells each area skill reaches, by English skill name (`tools/export-skill-targets.py`). A skill that is not here hits one target. */
+  skills?: Record<string, number>;
 }
 
 export const levelingArgsSchema = {
@@ -60,8 +62,6 @@ export const levelingArgsSchema = {
   useDensity: z.boolean().optional(),
   /** Kills an hour measured on a map (for example in LaroTools), by map code; replaces the respawn-table estimate for that map. */
   mobsPerHour: z.record(z.string(), z.number().positive()).optional(),
-  /** Monsters killed per cast of the build's skill: 1 for single target; raise it for an area skill on a dense pack. */
-  packSize: z.number().min(1).max(20).optional(),
   /** What to sort by. */
   sortBy: z.enum(['base', 'job']).optional(),
   /** Count only EXP paid at least this percent of the monster's table (default 60). */
@@ -116,12 +116,14 @@ const round = (value: number, digits = 0) => { const k = 10 ** digits; return Ma
 export function createLevelingOperations(dataset: Dataset, config: AnalysisRuntime, shortener?: Shortener) {
   const { normalizeShare } = createBuildContext(config, shortener);
 
-  async function rankLeveling({ monsters, areas }: LevelingCatalog, args: LevelingArgs) {
-    const { build, effects = [], mobsPerHour, useDensity = true, packSize = 1, sortBy = 'base', minPercent = 60, includeBosses = false, includeUnreleased = false,
+  async function rankLeveling({ monsters, areas, skills = {} }: LevelingCatalog, args: LevelingArgs) {
+    const { build, effects = [], mobsPerHour, useDensity = true, sortBy = 'base', minPercent = 60, includeBosses = false, includeUnreleased = false,
       maps, expToNext, limit = 15, maxMonsters = 600 } = args;
     const input = await normalizeShare(build, shortener);
-    const model = resolveBuild(input, dataset).model as { level: number };
+    const model = resolveBuild(input, dataset).model as { level: number; selectedAtkSkill?: string };
     const level = args.level ?? model.level;
+    // Cells the build's skill reaches: 1 for a single-target skill. An area skill hits as many monsters as sit in those cells.
+    const skillCells = skills[(model.selectedAtkSkill ?? '').split('==')[0]] ?? 1;
     const mapFilter = maps?.length ? new Set(maps) : undefined;
 
     const candidates = Object.entries(monsters).flatMap(([key, entry]) => {
@@ -136,14 +138,14 @@ export function createLevelingOperations(dataset: Dataset, config: AnalysisRunti
     candidates.sort((a, b) => Math.abs(a.entry.l - level) - Math.abs(b.entry.l - level));
     const measured = candidates.slice(0, maxMonsters);
 
-    const wanted: Metric[] = ['dps', 'avgHit'];
+    const wanted: Metric[] = ['dps', 'avgHit', 'min', 'max'];
     const skipped = { noDamage: 0, overCap: candidates.length - measured.length };
     // Kills an hour the map can supply: the measured rate when the caller gives one, else quantity respawning every `respawnMs`.
     // Density weight: the chance of finding more monsters at each teleport grows with how many of them share how little
     // map. Each map is weighted by its density against that of a typical map (the median of the candidates), within 0.25x
     // and 4x so one tiny map cannot swamp the list. No time or cost is guessed: a denser map simply counts for more, so
     // it can beat a map that pays more EXP per kill but has few monsters. A measured rate already includes it (weight 1),
-    // and a map without a known area counts as typical.
+    // and a map without a known area counts as typical. Only single-target skills are weighted.
     const density = (map: string, quantity: number) => (areas[map]?.[2] ? quantity / areas[map][2] : undefined);
     const densities = measured.flatMap(({ spawns }) => spawns.flatMap(([map, quantity]) => density(map, quantity) ?? [])).sort((x, y) => x - y);
     const typical = densities[Math.floor(densities.length / 2)];
@@ -157,18 +159,24 @@ export function createLevelingOperations(dataset: Dataset, config: AnalysisRunti
       const { metrics } = evaluate(input, undefined, dataset, levelingRecord(id, entry), effects, wanted);
       const dps = metrics['dps'] ?? 0;
       const hit = metrics['avgHit'] ?? 0;
+      // IK: one hit always kills when even the weakest hit covers the HP, sometimes when only the strongest does.
+      const oneHitKill = (metrics['min'] ?? 0) >= entry.hp ? 'always' : (metrics['max'] ?? 0) >= entry.hp ? 'sometimes' : 'no';
       if (!(dps > 0) || !(hit > 0)) { skipped.noDamage++; return []; }
       // Overkill is wasted: the last hit pays a whole cycle however little of it was needed.
       const hits = Math.ceil(entry.hp / hit);
       const cycle = hit / dps;
-      const killSeconds = Math.max(hits * cycle, cycle) / packSize;
+      const perTarget = Math.max(hits * cycle, cycle);
       const [baseExp, jobExp] = entry.x.map((value) => value * percent / 100);
       return spawns.map(([map, quantity, respawnMs]) => {
-        // Pure kill speed: nothing else is added, so two builds are compared on damage and nothing more.
+        // Monsters one cast reaches here: the map's density of this monster times the skill's cells, at least the one aimed at.
+        const cells = areas[map]?.[2];
+        const packSize = cells && skillCells > 1 ? Math.min(quantity, Math.max(1, 1 + (skillCells - 1) * quantity / cells)) : 1;
+        const killSeconds = perTarget / packSize;
         const perHour = 3600 / killSeconds;
         const measuredRate = mobsPerHour?.[map];
         const killsPerHour = Math.min(perHour, measuredRate ?? supply(quantity, respawnMs));
-        const weight = measuredRate ? 1 : weightOf(map, quantity);
+        // Density counts once: an area skill already gains it through the monsters each cast reaches.
+        const weight = measuredRate || skillCells > 1 ? 1 : weightOf(map, quantity);
         const baseHour = killsPerHour * weight * baseExp;
         const jobHour = killsPerHour * weight * jobExp;
         const area = areas[map]?.[2];
@@ -177,7 +185,7 @@ export function createLevelingOperations(dataset: Dataset, config: AnalysisRunti
           ...(entry.u ? { unreleased: true } : {}),
           map, quantity, respawnSeconds: round(respawnMs / 1000, 1),
           ...(area ? { walkableCells: area, densityPer1000Cells: round(quantity * 1000 / area, 2) } : {}),
-          percent, hitsToKill: hits, killSeconds: round(killSeconds, 2), killsPerHour: round(killsPerHour),
+          percent, packSize: round(packSize, 2), hitsToKill: hits, oneHitKill, hitMin: round(metrics['min'] ?? 0), hitMax: round(metrics['max'] ?? 0), hitAvg: round(hit), killSeconds: round(killSeconds, 2), killsPerHour: round(killsPerHour),
           densityWeight: round(weight, 4),
           supplyLimited: killsPerHour < perHour,
           ...(measuredRate ? { measuredMobsPerHour: measuredRate } : {}),
@@ -203,7 +211,7 @@ export function createLevelingOperations(dataset: Dataset, config: AnalysisRunti
 
     return {
       level, sortBy,
-      assumptions: { packSize, useDensity, minPercent, includeBosses, includeUnreleased },
+      assumptions: { skill: model.selectedAtkSkill, skillCells, useDensity, minPercent, includeBosses, includeUnreleased },
       measured: measured.length, skipped,
       monsters: [...byMonster.values()].slice(0, limit).map((row) => ({ ...strip(row), maps: otherMaps(row.id) })),
       maps: [...byMap.values()].slice(0, limit).map(strip),
