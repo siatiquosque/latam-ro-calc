@@ -1,3 +1,4 @@
+import { grantedAtkSkills } from '../../app/constants/item-granted-skills';
 import { Store } from '../state/store';
 import { Locale } from '../../app/core/i18n';
 import { normalizeClassLimits } from '../../app/core/class-limits';
@@ -445,6 +446,8 @@ export class CalculatorSession extends Store<number> {
   selectedCharacter: CharacterBase;
   isShowSelectableSkillLevel = true;
   atkSkills: AtkSkillModel[] = [];
+  /** Which item-granted skills the picker was built with. */
+  private grantedSkillKey = '';
   passiveSkills: PassiveSkillModel[] = [];
   activeSkills: ActiveSkillModel[] = [];
   consumableList: DropdownModel[] = [];
@@ -1737,6 +1740,14 @@ await ((_event?: unknown) => {
   }
 
   private calculate() {
+    // A set that grants a skill was put on or taken off: the pickers follow.
+    if (this.selectedCharacter && grantedAtkSkills(this.model).map(skill => skill.value).join() !== this.grantedSkillKey) {
+      this.setClassSkill();
+      this.pruneRotationTabsForClass();
+      if (!pruneRotationForClass([this.model.selectedAtkSkill], this.atkSkills).length) {
+        this.model.selectedAtkSkill = defaultAtkSkill(this.atkSkills);
+      }
+    }
     const calc = this.prepare(this.calculator);
 
     this.totalSummary = calc.getTotalSummary();
@@ -3148,7 +3159,9 @@ await ((_event?: unknown) => {
     // Atk skills can repeat the same name with different fixed properties (e.g. Adoramus
     // cast as Holy vs Neutral). The rule that keeps two picker rows from reading the same
     // lives in core/atk-skill-picker-label.ts, where a spec holds every class to it.
-    const catalog = this.selectedCharacter.getAtkSkills(this.model.skillFormulaVersion).filter(skill => this.isSkillVisible(skill));
+    const granted = grantedAtkSkills(this.model);
+    this.grantedSkillKey = granted.map(skill => skill.value).join();
+    const catalog = [...this.selectedCharacter.getAtkSkills(this.model.skillFormulaVersion).filter(skill => this.isSkillVisible(skill)), ...granted];
     this.atkSkills = disambiguateAtkSkillLabels(catalog.map(localize));
     // Utility entries (Esconderijo, Infiltrar) exist for the rotation only: the old
     // single-skill panel asks "how much does this skill hit for", which they never answer.

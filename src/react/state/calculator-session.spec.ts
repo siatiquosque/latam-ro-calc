@@ -705,6 +705,24 @@ describe('rotation tabs', () => {
     return { ...made, first: [skills[0], '__basic'], second: [skills[1]] };
   }
 
+  it('offers Fire Ball while the amulet set is worn, and drops it when one comes off', async () => {
+    const { session } = await booted();
+    const wear = async (accLeft: number | undefined, accRight: number | undefined) => {
+      Object.assign(session.model, { accLeft, accRight });
+      session.updateItemEvent.next(true);
+      await vi.advanceTimersByTimeAsync(1500);
+    };
+
+    await wear(490150, 490151);
+    expect(session.atkSkills.map(skill => skill.value)).toContain('Fire Ball==3');
+    session.model.selectedAtkSkill = 'Fire Ball==3';
+    await wear(490150, undefined);
+    expect(session.atkSkills.map(skill => skill.value)).not.toContain('Fire Ball==3');
+    expect(session.model.selectedAtkSkill).not.toBe('Fire Ball==3');
+
+    session.dispose();
+  });
+
   it('starts on a single rotation, which costs the saved build nothing', async () => {
     const { session, storage } = await booted();
 

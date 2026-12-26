@@ -6,6 +6,7 @@
  * Order matters — `loadItemSet` runs clamp before job bonus, because the bonus is a
  * function of the clamped jobLevel.
  */
+import { grantedAtkSkills } from '../../constants/item-granted-skills';
 import { JobBuffs } from 'src/app/constants/job-buffs';
 import { CharacterBase } from 'src/app/jobs/_character-base.abstract';
 import { MainModel } from 'src/app/models/main.model';
@@ -79,7 +80,7 @@ const foldName = (text: unknown) => String(text ?? '').normalize('NFD').replace(
  * asked for it by name): calculating another skill without a word is how an Explosion Blaster request came back as Asura Strike.
  */
 export function resolveAtkSkill(model: MainModel, char: CharacterBase): { unresolved: string; usedInstead: string } | undefined {
-  const atkSkills = char.atkSkills;
+  const atkSkills = [...char.atkSkills, ...grantedAtkSkills(model)];
   const fallback = defaultAtkSkill(atkSkills);
   const wanted = model.selectedAtkSkill;
   if (!wanted) {

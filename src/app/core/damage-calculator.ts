@@ -1,3 +1,4 @@
+import { ITEM_GRANTED_SKILLS } from '../constants/item-granted-skills';
 import { ElementMapper, ElementType, ItemTypeEnum, SizePenaltyMapper, localizeRequirement } from 'src/app/constants';
 import { SKILL_NAME } from 'src/app/constants/skill-name';
 import { elementPtBr, racePtBr } from 'src/app/constants/monster-i18n';
@@ -2886,7 +2887,7 @@ export class DamageCalculator {
     // leg such a rotation row resolves to nothing, which `isValidSkill` below reads as
     // "basic attack only" — the row would silently stop dealing damage.
     let skillData = args.skillData ? applyPreviewBuffs(resolveRebalancedSkill(args.skillData, this.infoForClass.model.skillFormulaVersion))
-      : findRotationSkill(this._class.getAtkSkills(this.infoForClass.model.skillFormulaVersion), skillValue);
+      : findRotationSkill(this._class.getAtkSkills(this.infoForClass.model.skillFormulaVersion), skillValue) ?? findRotationSkill(ITEM_GRANTED_SKILLS, skillValue);
     const isValidSkill = !!_skillName && !!skillLevelStr && typeof skillData?.formula === 'function';
 
     if (!isValidSkill) return { basicDmg, misc, basicAspd };
