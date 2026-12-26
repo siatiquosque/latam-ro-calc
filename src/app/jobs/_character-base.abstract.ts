@@ -74,6 +74,8 @@ export interface AtkSkillModel extends StackLimits {
    *  uncapped `100 + HIT − (HIT for 100%)`; the engine caps the result to 5..100 and rolls
    *  perfect hit afterwards, as rAthena does. */
   accuracy?: (input: AtkSkillFormulaInput & { accuracy: number }) => number;
+  /** Share of the skill ratio that targets at the edge of its splash take (magic skills only). */
+  splashEdgeRatio?: number;
   /** Flat skill damage added after the ATK ratio, before defenses and skill bonuses. */
   flatDamage?: (input: AtkSkillFormulaInput) => number;
   /** "How the ratio was produced", for a skill whose ratio is reshaped by class state

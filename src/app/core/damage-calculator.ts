@@ -3158,7 +3158,13 @@ export class DamageCalculator {
     const label = calculated.canCri ? 'SkillCri' : 'Skill';
     const { totalPeneRes, totalPeneMres } = this.getPeneResMres();
 
+    // Fire Ball: the splash's outer ring takes a smaller ratio, truncated like the ratio itself.
+    const edge = skillData.splashEdgeRatio && isMatk
+      ? this.calcMagicalSkillDamage({ ...params, baseSkillDamage: Math.floor(baseSkillDamage * skillData.splashEdgeRatio) })
+      : undefined;
+
     const skillDmg: SkillDamageSummaryModel = {
+      ...(edge ? { skillSplashEdge: { min: edge.minDamage, max: edge.maxDamage } } : {}),
       skillDamageLabel: `${label}` + (stackCount > 0 ? ` ${stackCount} stacks` : ''),
       skillNoStackDamageLabel: `${label} 0 stack`,
       baseSkillDamage,

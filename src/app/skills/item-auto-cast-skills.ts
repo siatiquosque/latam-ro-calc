@@ -24,7 +24,7 @@ export const ITEM_AUTO_CAST_SKILLS: AtkSkillModel[] = [
   skill('Bash', 10, ElementType.Neutral, ({ skillLevel }) => 100 + 30 * skillLevel, { isMelee: true }),
   skill('Magnum Break', 10, ElementType.Fire, ({ skillLevel }) => 100 + 20 * skillLevel, { isMelee: true }),
   skill('Napalm Beat', 10, ElementType.Ghost, ({ skillLevel }) => 70 + 10 * skillLevel, { isMatk: true }),
-  skill('Fire Ball', 10, ElementType.Fire, ({ skillLevel }) => 140 + 20 * skillLevel, { isMatk: true }),
+  skill('Fire Ball', 10, ElementType.Fire, ({ skillLevel }) => 140 + 20 * skillLevel, { isMatk: true, splashEdgeRatio: 0.75 }),
   skill('Thunderstorm', 10, ElementType.Wind, () => 100, {
     isMatk: true, totalHit: ({ skillLevel }) => skillLevel,
   }),

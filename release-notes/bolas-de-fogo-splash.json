@@ -1,0 +1,12 @@
+{
+  "type": "patch",
+  "logs": [
+    "Bolas de Fogo mostra o dano na borda do splash, onde o alvo recebe 75% (referência do rAthena)."
+  ],
+  "logs_es": [
+    "Bolas de Fuego muestra el daño en el borde del splash, donde el objetivo recibe el 75% (referencia de rAthena)."
+  ],
+  "logs_en": [
+    "Fire Ball now shows the damage at the splash edge, where targets take 75% (rAthena reference)."
+  ]
+}

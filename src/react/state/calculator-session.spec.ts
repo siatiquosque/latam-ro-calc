@@ -716,6 +716,10 @@ describe('rotation tabs', () => {
     await wear(490150, 490151);
     expect(session.atkSkills.map(skill => skill.value)).toContain('Fire Ball==3');
     session.model.selectedAtkSkill = 'Fire Ball==3';
+    await wear(490150, 490151);
+    const dmg = (session.totalSummary as any).dmg;
+    expect(dmg.skillSplashEdge.max).toBeGreaterThan(0);
+    expect(dmg.skillSplashEdge.max).toBeLessThan(dmg.skillMaxDamage);
     await wear(490150, undefined);
     expect(session.atkSkills.map(skill => skill.value)).not.toContain('Fire Ball==3');
     expect(session.model.selectedAtkSkill).not.toBe('Fire Ball==3');

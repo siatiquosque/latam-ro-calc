@@ -22,6 +22,7 @@ const skillDetails = (context: any) => {  return <><Render tag="div" props={{"cl
 "activateWithKeys": true}}>{interpolate(["",""], [displayPipe("number", vm.skillDamageMin, ["1.0-0"], services)])}
 {(() => { const __condition1 = (vm.skillDamageMax !== vm.skillDamageMin);  return __condition1 ? <><Render tag="span" props={{}}>{interpolate([" – ",""], [displayPipe("number", vm.skillDamageMax, ["1.0-0"], services)])}</Render></> : null; })()}</Render></Render>
 {(() => { const __condition2 = vm.skillIsCritWeighted;  return __condition2 ? <><Render tag="div" props={{"className": ["pd-dmg-cap"].filter(Boolean).join(' ')}}>{t('skd.withCrit')}</Render></> : null; })()}
+{vm.dmg?.skillSplashEdge ? <Render tag="div" props={{"className": ["pd-perhit"].filter(Boolean).join(' ')}}>{t('skd.splashEdge', { min: displayPipe("number", vm.dmg.skillSplashEdge.min, ["1.0-0"], services), max: displayPipe("number", vm.dmg.skillSplashEdge.max, ["1.0-0"], services) })}</Render> : null}
 <Render tag="div" props={{"className": ["pstats one tight"].filter(Boolean).join(' ')}}>{damageComponents({})}
 {(() => { const __condition3 = vm.dmg?.skillCanCri;  return __condition3 ? <><Render tag="div" props={{"className": ["kv"].filter(Boolean).join(' ')}}><Render tag="span" props={{}}>{t('skd.noCriDamage')}</Render>
 <Render tag="span" props={{"role": "button",

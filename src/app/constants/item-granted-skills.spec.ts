@@ -8,3 +8,9 @@ describe('item-granted skills', () => {
     expect(grantedAtkSkills({ accRight: 490151 })).toEqual([]);
   });
 });
+
+describe('Fire Ball splash edge', () => {
+  it('takes 75% of the ratio', () => {
+    expect(grantedAtkSkills({ accLeft: 490150, accRight: 490151 })[0].splashEdgeRatio).toBe(0.75);
+  });
+});

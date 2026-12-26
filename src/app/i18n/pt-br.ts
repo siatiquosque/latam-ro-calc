@@ -1411,6 +1411,7 @@ export const ptBR = {
   'skd.part.destructiveHurricane2': 'Golpe adicional',
   'skd.part.hellInferno1': 'Fogo',
   'skd.part.hellInferno2': 'Sombrio',
+  'skd.splashEdge': 'Borda do splash: {min} – {max} (75%)',
   'skd.noCriDamage': 'Dano sem crít.',
   'skd.criRate': 'Tx. Crít.',
   'skd.criDamage': 'Dano Crít.',

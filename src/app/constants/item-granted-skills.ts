@@ -4,13 +4,13 @@ import { ElementType } from './element-type.const';
 /**
  * Attack skills an equipment set lets the wearer cast, whatever the class. Today only the Amuleto Oriental (490150) +
  * Amuleto Ocidental (490151) set: Bolas de Fogo level 3. Ratio as in the client table (140% + 20% per level);
- * cast, after-cast delay and area are rAthena's MG_FIREBALL (kRO reference, not measured on LATAM).
+ * cast, after-cast delay, area and the 75% splash edge are rAthena's MG_FIREBALL (kRO reference, not measured on LATAM).
  */
 const FIRE_BALL_SET: AtkSkillModel = {
   name: 'Fire Ball', label: 'Fire Ball Lv3', value: 'Fire Ball==3',
   levelList: [{ label: 'Fire Ball Nv3', value: 'Fire Ball==3' }],
   acd: 0.7, fct: 0.2, vct: 0.8, cd: 0,
-  element: ElementType.Fire, isMatk: true,
+  element: ElementType.Fire, isMatk: true, splashEdgeRatio: 0.75,
   formula: ({ skillLevel }) => 140 + 20 * skillLevel,
 };
 

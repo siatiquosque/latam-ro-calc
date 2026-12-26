@@ -184,6 +184,8 @@ export interface SkillDamageSummaryModel {
   isAutoSpell: boolean;
   skillSizePenalty: number;
   skillCanCri: boolean;
+  /** Damage on a target at the edge of the splash, for a skill that hits it for less than the one aimed at. */
+  skillSplashEdge?: { min: number; max: number };
   skillPropertyAtk: ElementType;
   skillPropertyMultiplier: number;
   skillTotalPene: number;

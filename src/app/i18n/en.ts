@@ -1370,6 +1370,7 @@ export const catalog: TranslatedCatalog = {
   'skd.part.destructiveHurricane2': 'Additional hit',
   'skd.part.hellInferno1': 'Fire',
   'skd.part.hellInferno2': 'Shadow',
+  'skd.splashEdge': 'Splash edge: {min} – {max} (75%)',
   'skd.noCriDamage': 'Non-critical damage',
   'skd.criRate': 'Crit rate',
   'skd.criDamage': 'Critical damage',
