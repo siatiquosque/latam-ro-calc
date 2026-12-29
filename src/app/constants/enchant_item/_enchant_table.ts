@@ -233,7 +233,8 @@ const racing3rd = [EA._1, EA._2, FS._1, FS._2, Sharp._1, Sharp._2, Fatal._1, Fat
  * Encantos Ilusión — one const per column of the Módulo table on browiki's Equipamentos
  * Ilusión page. The five pieces (Colete, Motor, Perna, Soquete and Turbina) take 3
  * encantos each, and every socket offers that piece's whole column; the per-module
- * "x1/x2/x3" repeat cap the wiki prints is a rule of the NPC, not of the list.
+ * "x1/x2/x3" repeat cap the wiki prints is a rule of the NPC, not of the list
+ * (see core/equipment-rules.ts).
  *
  * The "Módulo de ..." items (25670-25705) are the NPC's input, not the socket's content:
  * the table's Encanto column names what actually lands in the gear, and that is what these
@@ -261,7 +262,7 @@ const illusionBootOrbs = [
 ];
 const illusionArmor = [...illusionNormalDef, ...illusionArmorOrbs];
 const illusionGarment = [...illusionNormalDef, ...illusionGarmentOrbs];
-// S-SPMax (29530) is the Perna's alone — the Escudo borrows the rest of the orb list.
+// S-SPMax (29530) is the Perna's alone among the Elyumina pieces.
 const illusionBoot = [...illusionNormalDef, ...illusionBootOrbs, '마력석_파랑'];
 /** The four encantos every Ilusión accessory column opens with. */
 const illusionAccShared = [EA._5, Spell._5, AttackDelay._4, Fatal._4];
@@ -283,21 +284,26 @@ const illusionAccL = [
   '마법석풍', // U-Alma (29544)
   '마법석암', // U-Mana (29546)
 ];
-// The Escudo Ilusión has no column on the wiki — it is not one of the five pieces Elyumina
-// hands out. Its pool stays the union it has always been, spelled out against the orb lists
-// so completing the five real columns does not silently widen a list with no source.
+// The Escudo Ilusión comes from the Passe de Batalha, with its own module table (A and B alike):
+// @see https://browiki.org/wiki/Passe_de_Batalha_1
 const illusionShield = [
-  ...illusionArmorOrbs,
-  ...illusionBootOrbs.filter((a) => a !== 'Improve_Orb_Fix'),
-  ...illusionGarmentOrbs.filter((a) => a !== 'Improve_Orb_Above'),
-  ...illusionAcc,
+  ...illusionNormalDef,
+  'Improve_Orb_Health', // S-HPMax
+  '마력석_파랑', // S-SPMax
+  'Improve_Orb_Heal',
+  'Improve_Orb_Atk',
+  'Improve_Orb_Matk',
+  'Improve_Orb_Archer',
+  'Improve_Orb_Speed',
+  'Improve_Orb_Cast',
+  'Improve_Orb_Cri',
 ];
 
 /**
  * Automódulos — one const per column of the Automódulo table on browiki's Equipamentos
  * Automatron page. Every Automatron piece has 3 sockets and each of them offers that
  * piece's whole column; the per-module "x1/x2/x3" repeat cap the wiki prints is a rule
- * of the NPC, not of the list, and is not modelled here.
+ * of the NPC, not of the list: see core/equipment-rules.ts.
  *
  * Every column is complete, but nine of the modules carry an **empty script**: the engine
  * has no key for a heal, a regeneration or a reflected-damage effect, so they change no
@@ -1306,7 +1312,7 @@ export const EnchantTable: EntTable[] = [
   { name: 'Corrupt_P_R_Cloth', enchants: [null, corruptedPoisonArmor2, corruptedPoisonArmor3, corruptedPoisonArmor4] },
   { name: 'Corrupt_P_R_Cloth2', enchants: [null, corruptedPoisonArmor2, corruptedPoisonArmor3, corruptedPoisonArmor4] },
 
-  { name: "Mad_Bunny_K_LT", enchants: [null, null, madBunnyLt4, madBunnyLt4] },
+  { name: "Mad_Bunny_K_LT", enchants: [null, null, null, madBunnyLt4] },
 
   { name: 'Cannon_Rapier_AD', enchants: [null, null, oasdWeapon3, oasdWeapon4] },
   { name: 'Kuroiro_AD', enchants: [null, null, oasdWeapon3, oasdWeapon4] },

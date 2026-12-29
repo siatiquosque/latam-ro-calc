@@ -199,17 +199,10 @@ describe('the client decides which accessory takes a módulo', () => {
 });
 
 describe('Escudo Ilusión', () => {
-  it('keeps the unsourced union it has always had', () => {
-    // The wiki has no Escudo column — it is not one of Elyumina's five pieces — so
-    // completing the five real columns must not widen this one. If the Escudo ever gets
-    // a table of its own, this is the test to replace.
+  it('offers the eleven modules of the Passe de Batalha table', () => {
     const [, ...sockets] = getEnchants('Illusion_Shield_A') || [];
     expect(labels(sockets[0] as string[]).sort()).toEqual([
-      'AGI +3', 'DES +3', 'FOR +3', 'INT +3', 'SOR +3', 'VIT +3',
-      'Anti-Atraso 4', 'Fatal 4', 'Mira Apurada 5', 'Pedra de Encantamento 5',
-      'L-Astúcia', 'L-Eternidade', 'L-Fortuna', 'L-Lampejo', 'L-Sortilégio', 'L-Superpoder',
-      'S-ATQ', 'S-ATQM', 'S-CRIT', 'S-Cura', 'S-HPMax', 'S-Magia', 'S-Rapidez', 'S-Tiro',
-      'U-Pós',
-    ].sort());
+      'N-DEF', 'N-DEFM', 'S-ATQ', 'S-ATQM', 'S-CRIT', 'S-Cura', 'S-HPMax', 'S-Magia', 'S-Rapidez', 'S-SPMax', 'S-Tiro',
+    ]);
   });
 });

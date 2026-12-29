@@ -1,18 +1,18 @@
 {
   "fogueira": {
     "solves": 600,
-    "final": 156679738
+    "final": 153657371
   },
   "b1": {
     "solves": 600,
-    "final": 531153294
+    "final": 520328676
   },
   "b2": {
     "solves": 600,
-    "final": 186891193
+    "final": 177951132
   },
   "weak": {
     "solves": 600,
-    "final": 508173376
+    "final": 494210499
   }
 }

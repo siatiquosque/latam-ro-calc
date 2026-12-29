@@ -6,7 +6,7 @@ import { ItemModel } from '../models/item.model';
 import { isCustomItem } from './custom-items';
 import { createNumberDropdownList } from '../utils/create-number-dropdown-list';
 import { getGradeList } from '../utils/to-grade-list';
-import { enchantCombinationError } from './equipment-rules';
+import { enchantCombinationError, hasEnchantLimits } from './equipment-rules';
 
 /**
  * What a slot offers once an item is in it: how many card sockets, which enchants each
@@ -25,6 +25,8 @@ export interface SlotDerivation {
   refineList: DropdownModel[];
   /** Bônus Aleatório chips to draw. */
   optionSlots: number;
+  /** Why the enchants already in the piece break its repeat limits. They are kept: the warning is the fix's only job. */
+  enchantError?: string;
 }
 
 export interface DeriveSlotInput {
@@ -117,7 +119,7 @@ export function deriveSlot(input: DeriveSlotInput): SlotDerivation {
   // slotted and unslotted Carburador share one. It overrides their old incomplete pools.
   const enchants = enchantPoolsFor(item);
   const positions = Array.isArray(enchants) ? enchants : [];
-  const selectedById = input.currentEnchants && /^Auto_/.test(item?.aegisName ?? '')
+  const selectedById = input.currentEnchants && hasEnchantLimits(item)
     ? new Map([...mapEnchant.values()].map(enchant => [enchant.id, enchant])) : undefined;
 
   return {
@@ -130,6 +132,7 @@ export function deriveSlot(input: DeriveSlotInput): SlotDerivation {
     gradeList: descriptor.grade && canGrade ? GRADE_OPTIONS : [],
     refineList: refineListFor(input),
     optionSlots: optionSlotsFor(descriptor, item),
+    enchantError: selectedById && enchantCombinationError(item, input.currentEnchants.map(id => selectedById.get(Number(id)))),
   };
 }
 

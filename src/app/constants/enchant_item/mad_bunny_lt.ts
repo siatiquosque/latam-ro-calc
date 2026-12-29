@@ -1,4 +1,5 @@
-// The Coelho Macabro-LT (escudo 460020) enchant pool: ten lines at three levels each,
+// The Coelho Macabro-LT (escudo 460020) enchant pool, a single socket (Slot 4, per
+// https://browiki.org/wiki/Predefini%C3%A7%C3%A3o:Coelho_Macabro): ten lines at three levels each,
 // per https://hazyforest.com/enchants:mad_bunny-lt. A name with no item.json record is
 // dropped from the dropdown in silence, so a line missing here looks like nothing at all.
 //

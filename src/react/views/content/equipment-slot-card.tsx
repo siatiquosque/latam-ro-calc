@@ -50,6 +50,7 @@ const compare = context["compare"]; return <><Render tag="div" props={{"classNam
 {(() => { const __condition10 = vm.occupiedBy;  return __condition10 ? <><Render tag="div" props={{"className": ["eq-card__occupied"].filter(Boolean).join(' ')}}>{t('eq.occupied', { item: vm.occupiedBy })}</Render></> : null; })()}
 {(() => { const __condition11 = !(vm.occupiedBy);  return __condition11 ? <><>{vm.mainBlocked ? <Render tag="div" props={{"className": ["eq-card__occupied"].filter(Boolean).join(' '),
 "tooltip": {text: vm.mainBlocked.tooltip, position: "top", className: '', showDelay: 300, hideDelay: 0, escape: true, disabled: false}}}>{vm.mainBlocked.note}</Render> : body({"rows": vm.mainRows,"entry": vm.item,"compare": false})}
+{vm.derivation?.enchantError ? <div className="eq-card__enchant-error" role="alert">{vm.derivation.enchantError}</div> : null}
 {(() => { const __condition12 = vm.compareRows.length;  return __condition12 ? <><Render tag="div" props={{"className": ["eq-card__compare-row"].filter(Boolean).join(' ')}}><Render tag="div" props={{"className": ["eq-card__compare-actions"].filter(Boolean).join(' ')}}>{(() => { const __condition13 = vm.canSwap;  return __condition13 ? <><Render tag="button" props={{"type": "button",
 "aria-label": t('eq.swap'),
 "tooltipPosition": "left",
@@ -62,6 +63,7 @@ const compare = context["compare"]; return <><Render tag="div" props={{"classNam
 "click": (event: any) => vm.action(() => { const $event = event; vm.clearCompare.emit() }),
 "className": ["eq-card__clear eq-card__clear--compare"].filter(Boolean).join(' '),
 "tooltip": {text: t('eq.clearSlotCompare'), position: "left", className: '', showDelay: 300, hideDelay: 0, escape: true, disabled: false}}}>{" ✕ "}</Render></> : null; })()}</Render>
-{body({"rows": vm.compareRows,"entry": vm.compareItem,"compare": true})}</Render></> : null; })()}</></> : null; })()}</Render>
+{body({"rows": vm.compareRows,"entry": vm.compareItem,"compare": true})}
+{vm.compareDerivation?.enchantError ? <div className="eq-card__enchant-error" role="alert">{vm.compareDerivation.enchantError}</div> : null}</Render></> : null; })()}</></> : null; })()}</Render>
 </>; })()}</>;
 }

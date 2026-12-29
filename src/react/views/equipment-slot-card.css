@@ -251,3 +251,8 @@ app-equipment-slot-card{
   border-color: rgb(253 216 125 / 45%);
   color: #fdd87d;
 }}
+:is(app-equipment-slot-card, .ui-scope-app-equipment-slot-card) .eq-card__enchant-error{
+  padding: 4px 12px 8px;
+  color: #ff9d9d;
+  font-size: 12px;
+}

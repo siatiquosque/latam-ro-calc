@@ -230,7 +230,11 @@ export function resolveBuild(input: BuildInput, dataset: Dataset): ResolvedBuild
       model[`${slot}Refine`] = cap;
     }
     const error = enchantCombinationError(item, descriptor.enchantFields.map(field => field ? items[model[field]] : undefined));
-    if (error) throw new Error(`${slot}: ${error}`);
+    if (error) {
+      // What the request itself asks for is refused; what a saved link already carries still calculates, with a warning.
+      if ([slot, ...descriptor.enchantFields].some(field => field && input.gear?.[field] !== undefined)) throw new Error(`${slot}: ${error}`);
+      warnings.push(`${slot}: ${error} Combinação impossível no jogo; o dano está inflado.`);
+    }
     const pools = enchantPoolsFor(item);
     descriptor.enchantFields.forEach((field, position) => {
       if (!field || !input.gear?.[field] || !pools) return;

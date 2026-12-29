@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getEnchants } from './_enchant_table';
+import { madBunnyLt4 } from './mad_bunny_lt';
 
 /**
  * Encantos do Coelho Macabro-LT (escudo 460020).
@@ -53,7 +54,7 @@ const allElementResistance = (id: number): number | undefined => {
 };
 
 describe('Encantos do Coelho Macabro-LT', () => {
-  it('gives the shield one shared pool in its last two enchant positions', () => {
+  it('gives the shield a single enchant socket, the 4th', () => {
     const pools = getEnchants(SHIELD_AEGIS);
 
     expect(pools, `${SHIELD_AEGIS} has no EnchantTable entry`).toBeDefined();
@@ -63,13 +64,14 @@ describe('Encantos do Coelho Macabro-LT', () => {
     const [slot1, slot2, slot3, slot4] = pools!;
     expect(slot1).toBeNull();
     expect(slot2).toBeNull();
-    expect(slot3).toBe(slot4);
+    expect(slot3).toBeNull();
+    expect(slot4).toBe(madBunnyLt4);
   });
 
   it('resolves every enchant it offers to a reachable enchant record', () => {
-    const [, , slot3] = getEnchants(SHIELD_AEGIS)!;
+    const [, , , slot4] = getEnchants(SHIELD_AEGIS)!;
 
-    for (const name of slot3 as string[]) {
+    for (const name of slot4 as string[]) {
       const enchant = byAegis.get(name);
 
       expect(enchant, `the pool offers "${name}", which no item.json record carries`).toBeDefined();
@@ -79,12 +81,12 @@ describe('Encantos do Coelho Macabro-LT', () => {
   });
 
   it.each(DEFENSE_STONES)('offers %i (%s) with the DEF the client states', (id, aegisName) => {
-    const [, , slot3] = getEnchants(SHIELD_AEGIS)!;
+    const [, , , slot4] = getEnchants(SHIELD_AEGIS)!;
     const item = items[id];
 
     // Both halves of the reported gap: the pool never named the stone, and no record
     // carried it. Either one alone is enough to make the line vanish from the dropdown.
-    expect(slot3, `the pool has to name ${aegisName}`).toContain(aegisName);
+    expect(slot4, `the pool has to name ${aegisName}`).toContain(aegisName);
     expect(item, `item ${id} is missing from item.json`).toBeDefined();
     expect(item.aegisName).toBe(aegisName);
     expect(item.itemTypeId).toBe(ITEM_TYPE_ID_ENCHANT);

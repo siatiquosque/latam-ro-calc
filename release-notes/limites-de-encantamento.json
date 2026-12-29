@@ -1,0 +1,18 @@
+{
+  "type": "patch",
+  "logs": [
+    "Corrigido o limite de encantamentos repetidos: Automatron (incluindo [Apoio]), Ilusión, Escudo Ilusión, Excelion e Motor Desbravador agora respeitam o máximo de cada encanto. Builds salvas com combinações impossíveis mostram um aviso.",
+    "Escudo Ilusión agora oferece somente os 11 módulos do Passe de Batalha.",
+    "Coelho Macabro-LT agora aceita somente 1 encantamento."
+  ],
+  "logs_es": [
+    "Corregido el límite de encantamientos repetidos: Automatron (incluido [Apoio]), Ilusión, Escudo Ilusión, Excelion y Motor Desbravador ahora respetan el máximo de cada encantamiento. Las builds guardadas con combinaciones imposibles muestran un aviso.",
+    "El Escudo Ilusión ahora ofrece solo los 11 módulos del Passe de Batalha.",
+    "Coelho Macabro-LT ahora acepta solo 1 encantamiento."
+  ],
+  "logs_en": [
+    "Fixed the limit on repeated enchants: Automatron (including [Apoio]), Ilusión, Escudo Ilusión, Excelion and Motor Desbravador now respect each enchant's maximum. Saved builds with impossible combinations show a warning.",
+    "Escudo Ilusión now offers only the 11 modules of the Passe de Batalha.",
+    "Coelho Macabro-LT now accepts only 1 enchant."
+  ]
+}

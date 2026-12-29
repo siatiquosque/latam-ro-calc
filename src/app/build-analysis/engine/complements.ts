@@ -10,7 +10,7 @@ import { ItemOptionMap } from 'src/app/constants/item-options-table';
 import { ItemTypeEnum } from 'src/app/constants/item-type.enum';
 import { canGradeItem } from 'src/app/utils/can-grade';
 import { isUndefended } from './dummies';
-import { refineLimitFor } from 'src/app/core/equipment-rules';
+import { enchantCombinationError, refineLimitFor } from 'src/app/core/equipment-rules';
 import { skillSynergyKeys } from 'src/app/core/skill-synergy';
 
 const indexes = new WeakMap<Dataset, { byAegis: Map<string, number>; cards: Map<string, number[]> }>();
@@ -258,6 +258,7 @@ export function keptSockets(dataset: Dataset, rb: ResolvedBuild, slot: string, i
   const clear: string[] = [];
   const dropped: string[] = [];
   let cards = 0;
+  const enchants: (ResolvedBuild['items'][number] | undefined)[] = [];
 
   for (const key of relatedItemKeys(slot)) {
     const carried = (rb.model as any)[key];
@@ -266,7 +267,9 @@ export function keptSockets(dataset: Dataset, rb: ResolvedBuild, slot: string, i
     const isEnchant = /Enchant(\d)$/.exec(key);
     const fits = isEnchant
       ? !!pools?.[Number(isEnchant[1])]?.includes(dataset.items[carried]?.aegisName)
+        && !enchantCombinationError(item, [...enchants, dataset.items[carried]])
       : ++cards <= (item?.slots ?? 0);
+    if (isEnchant && fits) enchants.push(dataset.items[carried]);
     if (!fits) {
       clear.push(key);
       dropped.push(dataset.itemIndex.get(carried)?.name ?? String(carried));
